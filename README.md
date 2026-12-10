@@ -112,3 +112,7 @@ charts/                   exported charts
 data/processed/           cleaned CSVs (checked in)
 ask/ask.py                plain-English Q&A over the data
 ```
+
+## Copyright
+
+© 2026 Eduardo Bonilla. All rights reserved. The report, analysis, writing and design are my own work. The underlying data comes from the public sources listed above. You may share the report unchanged with credit to the author.
