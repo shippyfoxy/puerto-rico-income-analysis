@@ -213,11 +213,14 @@ page(f"""
   <div><b>{pr.poverty_rate:.0f}%</b><span>of people live below the federal poverty line</span><small>US {us.poverty_rate:.0f}%; highest state, {NAMES[extreme('poverty_rate')[0]]}, {extreme('poverty_rate')[1]:.0f}%</small></div>
   <div><b>{pr.snap_nap_pct:.0f}%</b><span>of households received food assistance (NAP)</span><small>US {us.snap_nap_pct:.0f}% (SNAP); highest state {extreme('snap_nap_pct')[1]:.0f}%</small></div>
   <div><b>{pr.lfpr:.0f}%</b><span>of adults 16 and over are working or looking for work</span><small>US {us.lfpr:.0f}%; lowest state, {NAMES[extreme('lfpr', False)[0]]}, {extreme('lfpr', False)[1]:.0f}%</small></div>
+  <div><b>{money(pr.median_housing_cost)}</b><span>typical monthly housing cost, the one big cost that is far lower</span><small>US {money(us.median_housing_cost)}; lowest state {money(states.median_housing_cost.min())}</small></div>
+  <div><b>{money(pr.median_hh_income - 12 * pr.median_housing_cost)}</b><span>a year left after housing for the typical household</span><small>US {money(us.median_hh_income - 12 * us.median_housing_cost)}; lowest state, {NAMES[(states.median_hh_income - 12 * states.median_housing_cost).idxmin()]}, {money((states.median_hh_income - 12 * states.median_housing_cost).min())}</small></div>
 </div>
 <div class="toc">
   <div><b>Income</b>Every way of measuring income against the 50 states and DC, how income is spread, and the trend since 2021</div>
   <div><b>Safety net and work</b>Poverty, food and health assistance, and how many adults are in the labor force</div>
-  <div><b>Context</b>College degrees, the 78 municipios, and how Puerto Rico compares with countries around the world</div>
+  <div><b>Cost of living</b>Housing, electricity and transportation, and what is left after housing</div>
+  <div><b>Context</b>College degrees, the 78 municipios, and countries around the world</div>
 </div>""", f"Sources: U.S. Census Bureau (ACS and Puerto Rico Community Survey, {YEAR}) and World Bank. Full list on the last page. All figures are medians, averages or shares, so places of any size compare fairly.", "cover")
 
 # 2 median household income vs states
@@ -317,6 +320,97 @@ page(f"""
 {takeaway(f"The bigger gap is in participation, not unemployment: if Puerto Rico had the US share of adults at work, about {fmt(round((us.employment_rate - pr.employment_rate) / 100 * pr.pop_16plus, -4) / 1000)},000 more people would have jobs (a rough estimate from the two employment rates). Possible reasons, not measured here, include an older population, migration of working-age adults to the states, and informal work that surveys miss.")}""",
      f"{ACS_SRC}, table B23025. Unemployment = unemployed / civilian labor force. Jobs estimate = (US employment rate minus Puerto Rico's) times Puerto Rico's population 16 and over.")
 
+# ---------- cost of living ----------
+st["after_housing"] = st.median_hh_income - 12 * st.median_housing_cost
+st["electric_pct_income"] = st.electric_bill_month * 12 / st.median_hh_income * 100
+st["home_value_x_income"] = st.median_home_value / st.median_hh_income
+states = st.drop(index=["US", "PR"])
+pr, us = st.loc["PR"], st.loc["US"]
+
+# C1 housing costs
+rows = state_rows("median_housing_cost", list(states.median_housing_cost.sort_values().index[:10]) + ["US", "PR"])
+fc_k, fc_v = extreme("owned_free_clear_pct")
+page(f"""
+<div class="kicker">Cost of living · housing</div>
+<h2>Housing is the one big cost that is far lower in Puerto Rico: about a quarter of the US typical monthly cost</h2>
+<p class="dek">Median monthly housing cost for all households, owners and renters, {YEAR}. It includes rent or mortgage, utilities, property tax and insurance. The ten lowest states, Puerto Rico and the US.</p>
+{ranked(rows, money, us.median_housing_cost * 1.05, gap_after=0)}
+<div class="row3">
+  <div><b>{money(pr.median_gross_rent)}</b>median rent with utilities, against {money(us.median_gross_rent)} in the US and {money(states.median_gross_rent.min())} in the lowest state</div>
+  <div><b>{pr.owned_free_clear_pct:.0f}%</b>of owned homes have no mortgage, the highest share anywhere (US {us.owned_free_clear_pct:.0f}%; highest state, {NAMES[fc_k]}, {fc_v:.0f}%)</div>
+  <div><b>{money(pr.median_owner_cost_no_mortgage)}</b>a month: typical cost for an owner with no mortgage (US {money(us.median_owner_cost_no_mortgage)})</div>
+</div>
+{takeaway(f"The typical household in Puerto Rico spends {money(pr.median_housing_cost)} a month on housing, {pr.median_housing_cost / us.median_housing_cost * 100:.0f}% of the US figure, while its income is {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US. The main reason is ownership without debt: {pr.owner_pct:.0f}% of households own their home and most of those homes are paid off, often passed down in the family (an inference; the survey does not ask how a home was acquired).")}""",
+     f"{ACS_SRC}, tables B25105, B25064, B25081, B25088, B25003. Costs are as reported by residents.")
+
+# C2 burden
+page(f"""
+<div class="kicker">Cost of living · housing burden</div>
+<h2>Measured against income, housing is not a heavier burden in Puerto Rico than in the states, but buying a home is harder</h2>
+<p class="dek">Share of households paying 30% or more of their income on housing, the standard federal measure of being cost burdened, {YEAR}.</p>
+<div class="panels">
+  <div class="pair"><h3>All households paying 30%+ of income on housing</h3>
+    {compare([("Puerto Rico", pr.housing_burdened_pct, "PR"), (NAMES[extreme('housing_burdened_pct', False)[0]] + " (lowest)", extreme('housing_burdened_pct', False)[1], "o"), (NAMES[extreme('housing_burdened_pct')[0]] + " (highest)", extreme('housing_burdened_pct')[1], "o"), ("US", us.housing_burdened_pct, "US")], 70, lambda v: pct(v, 0))}</div>
+  <div class="pair"><h3>Renters paying 30%+ of income on rent</h3>
+    {compare([("Puerto Rico", pr.rent_burdened_pct, "PR"), (NAMES[extreme('rent_burdened_pct', False)[0]] + " (lowest)", extreme('rent_burdened_pct', False)[1], "o"), (NAMES[extreme('rent_burdened_pct')[0]] + " (highest)", extreme('rent_burdened_pct')[1], "o"), ("US", us.rent_burdened_pct, "US")], 70, lambda v: pct(v, 0))}</div>
+</div>
+<div class="row3">
+  <div><b>{pr.rent_severe_pct:.0f}%</b>of renters pay half or more of their income on rent (US {us.rent_severe_pct:.0f}%)</div>
+  <div><b>{money(pr.median_home_value)}</b>median home value, against {money(us.median_home_value)} in the US</div>
+  <div><b>{pr.home_value_x_income:.1f}x</b>median income: what a typical home costs (US {us.home_value_x_income:.1f}x). Only {int((states.home_value_x_income > pr.home_value_x_income).sum())} states are higher</div>
+</div>
+{takeaway(f"Rents in Puerto Rico have stayed roughly in line with local incomes, and most owners have no mortgage, so the share of cost-burdened households ({pr.housing_burdened_pct:.0f}%) is below the US ({us.housing_burdened_pct:.0f}%). The pressure falls on anyone trying to buy: a typical home costs {pr.home_value_x_income:.1f} years of median income, more than in most states.")}""",
+     f"{ACS_SRC}, tables B25070, B25091, B25077, B19013. Households whose burden could not be computed (no income or no cash rent) are left out.")
+
+# C3 electricity
+rows = state_rows("electric_pct_income", list(states.electric_pct_income.sort_values(ascending=False).index[:10]) + ["US", "PR"])
+page(f"""
+<div class="kicker">Cost of living · electricity</div>
+<h2>Electricity takes a bigger bite of income in Puerto Rico than in any state: {pr.electric_pct_income:.1f}% of the median household's income</h2>
+<p class="dek">Average residential electricity bill over a year, as a share of median household income, {YEAR}. The ten highest states, Puerto Rico and the US.</p>
+{ranked(rows, lambda v: pct(v, 1), pr.electric_pct_income * 1.03)}
+<div class="row3">
+  <div><b>{money(pr.electric_bill_month)}</b>average monthly bill in Puerto Rico, against {money(us.electric_bill_month)} in the US</div>
+  <div><b>{pr.electric_cents_kwh:.1f}¢</b>per kWh, against {us.electric_cents_kwh:.1f}¢ in the US</div>
+  <div><b>{pr.electric_kwh_month:.0f} kWh</b>used per home per month, against {us.electric_kwh_month:.0f} in the US</div>
+</div>
+{takeaway(f"Homes in Puerto Rico use about half as much electricity as US homes, yet the bill is {pr.electric_bill_month / us.electric_bill_month * 100:.0f}% of the US bill because each kWh costs more. Set against an income about a third of the US, power costs the typical household about {pr.electric_pct_income / us.electric_pct_income:.1f} times as large a share of its income. My Puerto Rico power report covers prices and outages in detail.")}""",
+     f"Sources: EIA-861M (residential revenue / customers, calendar {YEAR}) and {ACS_SRC[8:]}, table B19013. The bill is an average per customer and the income a median, so the share is an approximation.")
+
+# C4 transportation
+nv_rank = int(st.drop(index="US").no_vehicle_pct.rank(ascending=False)["PR"])
+page(f"""
+<div class="kicker">Cost of living · transportation</div>
+<h2>Getting to work in Puerto Rico means a car: {pr.commute_car_pct:.0f}% of commuters drive, and 1 in {round(100 / pr.no_vehicle_pct)} households has no vehicle</h2>
+<p class="dek">{YEAR}. Puerto Rico, the US, and the state with the most public transit use for comparison.</p>
+<div class="panels">
+  <div class="pair"><h3>Workers who commute by car, truck or van</h3>
+    {compare([("Puerto Rico", pr.commute_car_pct, "PR"), ("New York", st.at['NY', 'commute_car_pct'], "o"), ("US", us.commute_car_pct, "US")], 100, lambda v: pct(v, 0))}</div>
+  <div class="pair"><h3>Workers who commute by public transit</h3>
+    {compare([("Puerto Rico", pr.commute_transit_pct, "PR"), ("New York", st.at['NY', 'commute_transit_pct'], "o"), ("US", us.commute_transit_pct, "US")], 40, lambda v: pct(v, 1))}</div>
+  <div class="pair"><h3>Households with no vehicle</h3>
+    {compare([("Puerto Rico", pr.no_vehicle_pct, "PR"), ("New York", st.at['NY', 'no_vehicle_pct'], "o"), ("US", us.no_vehicle_pct, "US")], 40, lambda v: pct(v, 1))}</div>
+  <div class="pair"><h3>Average one-way commute, minutes</h3>
+    {compare([("Puerto Rico", pr.commute_minutes, "PR"), ("New York", st.at['NY', 'commute_minutes'], "o"), ("US", us.commute_minutes, "US")], 40, lambda v: fmt(v, 1))}</div>
+</div>
+{takeaway(f"Puerto Rico is as car-dependent as the most rural states, but {pr.no_vehicle_pct:.1f}% of its households have no vehicle, more than any state except {" and ".join(NAMES[k] for k in st.drop(index=["US", "PR"]).no_vehicle_pct.sort_values(ascending=False).index[:nv_rank - 1])}. Without a car and with almost no transit ({pr.commute_transit_pct:.1f}% of commuters), reaching a job is hard, which may add to the low labor force participation on page 7 (an inference, not tested here). Federal data does not publish gasoline, car or insurance prices for Puerto Rico, so their cost is not compared.")}""",
+     f"{ACS_SRC}, tables B08301, B25044, B08013, B08303. Commute shares exclude people who work from home.")
+
+# C5 what's left
+rows = state_rows("after_housing", list(states.after_housing.sort_values().index[:7]) + list(states.after_housing.sort_values().index[-2:]) + ["US", "PR"])
+page(f"""
+<div class="kicker">Cost of living · the bottom line</div>
+<h2>Even after its cheaper housing, the typical Puerto Rico household has about half as much left as in the poorest state</h2>
+<p class="dek">Median household income minus 12 months of median housing cost (which includes utilities such as electricity), {YEAR}. The seven lowest states, the two highest, Puerto Rico and the US.</p>
+{ranked(rows, money, states.after_housing.max() * 1.02, gap_after=1)}
+<div class="row3">
+  <div><b>{money(pr.after_housing)}</b>a year left in Puerto Rico, about {money(pr.after_housing / 12)} a month</div>
+  <div><b>{pr.after_housing / us.after_housing * 100:.0f}%</b>of what is left for the typical US household ({money(us.after_housing)})</div>
+  <div><b>{pr.after_housing / extreme('after_housing', False)[1] * 100:.0f}%</b>of what is left in {NAMES[extreme('after_housing', False)[0]]}, the lowest state ({money(extreme('after_housing', False)[1])})</div>
+</div>
+{takeaway(f"Is Puerto Rico better or worse off than the poorest states? Housing is cheaper and fewer households are cost burdened, but it closes only a small part of the income gap: what is left for food, transportation, health and everything else is {pr.after_housing / us.after_housing * 100:.0f}% of the US level, well below every state. Whether other prices are lower enough to make up the rest cannot be checked with federal data.")}""",
+     f"{ACS_SRC}, tables B19013 and B25105. A median minus a median approximates what the typical household has left. Federal spending surveys (BLS Consumer Expenditure Survey, BEA spending by state) do not cover Puerto Rico.")
+
 # 8 education
 sim = states[(states.bachelors_pct - pr.bachelors_pct).abs() <= 2]
 page(f"""
@@ -332,7 +426,7 @@ page(f"""
   <div><b>${sim.median_hh_income.min() // 1000:.0f}K+</b>median income in each of the {len(sim)} states within 2 points of Puerto Rico's degree share</div>
   <div><b>{money(pr.median_earnings_fulltime)}</b>median pay of a full-time worker in Puerto Rico; US {money(us.median_earnings_fulltime)}</div>
 </div>
-{takeaway("Education levels alone do not explain the gap: states with a similar share of graduates have more than twice Puerto Rico's median income. This shows a pattern, not a cause; lower pay and the low share of adults in the labor force (previous page) fit the data better.")}""",
+{takeaway("Education levels alone do not explain the gap: states with a similar share of graduates have more than twice Puerto Rico's median income. This shows a pattern, not a cause; lower pay and the low share of adults in the labor force (page 7) fit the data better.")}""",
      f"{ACS_SRC}, tables B15003 and B19013.")
 
 # 9 trend
@@ -404,11 +498,12 @@ page(f"""
 # 13 summary
 page(f"""
 <div class="kicker">Summary</div>
-<h2>Five things to take away</h2>
+<h2>Six things to take away</h2>
 <ol class="sum">
   <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
   <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. Income is also more unequal than in any state.</div></li>
   <li><div><b>The safety net carries more weight.</b> {pr.poverty_rate:.0f}% of residents are in poverty, {pr.snap_nap_pct:.0f}% of households get food assistance and {pr.medicaid_pct:.0f}% of people have Medicaid-type coverage, under program rules that differ from the states.</div></li>
+  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, and fewer households are cost burdened. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, and electricity takes {pr.electric_pct_income:.1f}% of income, more than in any state.</div></li>
   <li><div><b>Too few adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US, lower than every state and almost every country.</div></li>
   <li><div><b>Degrees do not close the gap.</b> {pr.bachelors_pct:.0f}% of adults have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
 </ol>""", "Figures from the pages above. Sources and definitions on the next page.")
@@ -420,21 +515,24 @@ page(f"""
 <div class="src">
   <div><h3>U.S. Census Bureau</h3>
   <p><b>American Community Survey (ACS), 1-year estimates, 2021 to {YEAR}.</b> Income, poverty, assistance, health coverage, labor force and education for the 50 states, DC and the US. Table-based summary files, www2.census.gov/programs-surveys/acs/summary_file</p>
-  <p><b>Puerto Rico Community Survey (PRCS).</b> The ACS as run in Puerto Rico, same questions and methods, published in the same files. 1-year estimates for the island and 2020-2024 5-year estimates for the 78 municipios.</p></div>
+  <p><b>Puerto Rico Community Survey (PRCS).</b> The ACS as run in Puerto Rico, same methods and files. 1-year estimates for the island, 2020-2024 5-year estimates for the municipios.</p></div>
   <div><h3>World Bank</h3>
   <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) for every country. api.worldbank.org</p>
-  <h3 style="margin-top:22px">Program rules</h3>
+  <h3 style="margin-top:14px">U.S. Energy Information Administration</h3>
+  <p><b>EIA-861M.</b> Residential electricity revenue, sales and customers by state and for Puerto Rico, for the average bill. eia.gov</p>
+  <h3 style="margin-top:14px">Program rules</h3>
   <p>USDA Food and Nutrition Service, Nutrition Assistance Program for Puerto Rico. Social Security Administration, SSI eligibility in the territories.</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
   <li><b>Median household income:</b> the middle value; half of households earn more. <b>Average (mean):</b> total income divided by households, pulled up by high earners. <b>Per capita:</b> total income divided by all residents.</li>
   <li><b>Income</b> is cash income before taxes, from all sources, as reported by residents. It does not include the value of non-cash help such as food assistance or health coverage.</li>
+  <li><b>Housing cost</b> includes rent or mortgage, utilities, property tax and insurance. <b>Cost burdened:</b> paying 30% or more of income on housing. No federal survey of total household spending or prices covers Puerto Rico, so food, fuel and other goods are not compared.</li>
   <li><b>Poverty line:</b> the official federal thresholds, the same in Puerto Rico and the states. <b>Labor force participation:</b> share of people 16+ (Census) or 15+ (ILO) working or looking for work.</li>
-  <li>Survey figures carry margins of error. Differences of a point or two between states may not be meaningful; the Puerto Rico gaps in this report are far larger than the margins. Statements marked as inferences are interpretation, not measured by this data.</li>
+  <li>Survey figures carry margins of error; the Puerto Rico gaps here are far larger. Statements marked as inferences are interpretation, not measured by this data.</li>
 </ul>
 <h3 class="sub">How it was built</h3>
-<p class="note">Python (pandas, DuckDB) pipeline and analysis, built with Claude Code as a pair programmer. I set the questions and checked the figures against the source tables. The repository also includes a tool where Claude answers plain-English questions by writing and running SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-income-analysis</p>
+<p class="note">Python (pandas, DuckDB), built with Claude Code as a pair programmer. I set the questions and checked the figures against the source tables. Includes a tool where Claude answers plain-English questions with SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-income-analysis</p>
 """, f"Data downloaded December 2026. Report generated by report/build_report.py.")
 
 CSS = f"""
@@ -456,7 +554,7 @@ h3{{font-size:21px;font-weight:700}}
 .kpis div:nth-child(odd){{border-right:1px solid {RULE}}}.kpis div:nth-child(even){{padding-left:28px}}
 .kpis b{{font-size:76px;line-height:1;letter-spacing:-.03em;color:{PR};font-weight:800}}
 .kpis span{{font-size:22px;font-weight:600}}.kpis small{{font-size:19px;color:{INK2}}}
-.toc{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:auto}}
+.toc{{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:auto}}
 .toc div{{font-size:19px;line-height:1.4;color:{INK2};border-top:2px solid {PR};padding-top:10px}}.toc b{{display:block;color:{INK};font-size:22px}}
 .row3{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto;border-top:2px solid {INK};padding-top:18px}}
 .row3.two{{grid-template-columns:1fr 1fr}}
@@ -474,9 +572,9 @@ h3{{font-size:21px;font-weight:700}}
 ul{{padding-left:24px;display:flex;flex-direction:column;gap:10px}}li{{font-size:19px;line-height:1.5;color:{INK2}}}
 footer{{margin-top:auto;display:flex;justify-content:space-between;gap:40px;font-size:15px;line-height:1.4;color:{INK2};border-top:1px solid {RULE};padding-top:10px}}
 footer span:first-child{{max-width:720px}}.row3+footer,.toc+footer{{margin-top:22px}}footer span:last-child{{white-space:nowrap}}
-.cover h1{{margin-top:8px;font-size:60px}}
+.cover h1{{margin-top:4px;font-size:52px}}.cover .kpis div{{padding-top:18px;padding-bottom:18px}}.cover .kpis b{{font-size:64px}}
 ol.sum{{padding-left:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:0;border-top:2px solid {INK}}}
-ol.sum li{{counter-increment:n;display:grid;grid-template-columns:64px 1fr;font-size:24px;line-height:1.45;color:{INK2};padding:22px 0;border-bottom:1px solid {RULE}}}
+ol.sum li{{counter-increment:n;display:grid;grid-template-columns:64px 1fr;font-size:22px;line-height:1.42;color:{INK2};padding:18px 0;border-bottom:1px solid {RULE}}}
 ol.sum li::before{{content:counter(n);font-size:44px;font-weight:800;color:{PR};line-height:1}}
 ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .take{{background:#fff4f0;border-left:6px solid {PR};padding:18px 22px;font-size:21px;line-height:1.45;margin-top:auto}}

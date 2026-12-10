@@ -8,6 +8,9 @@ Sources
     * 1-year estimates, 2021 to 2025: states, Puerto Rico and the US.
     * 5-year estimates, 2020 to 2024: Puerto Rico's 78 municipios.
   The summary files need no API key (api.census.gov now does).
+- U.S. Energy Information Administration, EIA-861M sales_revenue.xlsx: monthly
+  residential electricity revenue and customers for every state and Puerto Rico,
+  used for the average monthly electricity bill.
 - World Bank, World Development Indicators API (api.worldbank.org): income per
   person and labor force participation for every country, Puerto Rico included.
 
@@ -39,6 +42,20 @@ TABLES = {
     "C27007": "Medicaid / means-tested public health coverage",
     "B23025": "Employment status (labor force)",
     "B15003": "Educational attainment, 25 and over",
+    # cost of living
+    "B25003": "Tenure (owners vs renters)",
+    "B25064": "Median gross rent (rent plus utilities paid by the renter)",
+    "B25071": "Median gross rent as a share of household income",
+    "B25070": "Gross rent as a share of household income, brackets",
+    "B25091": "Owner costs as a share of household income, brackets",
+    "B25088": "Median monthly owner costs, with and without a mortgage",
+    "B25105": "Median monthly housing costs, all households",
+    "B25077": "Median home value",
+    "B25081": "Mortgage status",
+    "B25044": "Vehicles available per household",
+    "B08301": "How workers get to work",
+    "B08013": "Aggregate travel time to work",
+    "B08303": "Workers by travel time to work",
 }
 ONE_YEAR = range(2021, 2026)  # 2020 1-year was not released as standard estimates
 FIVE_YEAR = 2024             # 2020-2024 5-year, latest released at time of writing
@@ -85,6 +102,12 @@ def fetch_acs() -> None:
         (out / name).write_bytes(get(url))
 
 
+def fetch_eia() -> None:
+    out = RAW / "eia861m_sales_revenue.xlsx"
+    out.write_bytes(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx"))
+    print(f"EIA-861M -> {out.name}")
+
+
 def fetch_world_bank() -> None:
     out = RAW / "worldbank"
     out.mkdir(parents=True, exist_ok=True)
@@ -98,4 +121,5 @@ def fetch_world_bank() -> None:
 
 if __name__ == "__main__":
     fetch_acs()
+    fetch_eia()
     fetch_world_bank()

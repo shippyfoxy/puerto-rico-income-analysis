@@ -2,6 +2,7 @@
 
 Tables
 - states:          one row per year (2021-2025) and place: 50 states, DC, Puerto Rico, US.
+                   Includes housing, transportation and EIA electricity bill columns.
 - municipios:      Puerto Rico's 78 municipios, ACS 5-year 2020-2024.
 - states_5y:       the states, Puerto Rico and the US for the same 5-year period.
 - income_brackets: households by income bracket, 2025, every place.
@@ -71,6 +72,32 @@ def metrics(prefix: str, keep) -> pd.DataFrame:
     # The 2025 table has 23 lines (bachelor's on line 20); earlier years have 25 (line 22).
     first_ba = 20 if ed.columns.max() == 23 else 22
     m["bachelors_pct"] = ed[[c for c in ed.columns if c >= first_ba]].sum(axis=1) / ed[1] * 100
+    # ---- cost of living ----
+    ten = T("B25003")
+    m["owner_pct"] = ten[2] / ten[1] * 100
+    mort = T("B25081")
+    m["owned_free_clear_pct"] = mort[9] / mort[1] * 100          # share of owned homes with no mortgage
+    m["median_gross_rent"] = T("B25064")[1]                       # rent plus utilities the renter pays
+    m["median_rent_pct_income"] = T("B25071")[1]
+    m["median_housing_cost"] = T("B25105")[1]                     # monthly, owners and renters together
+    oc = T("B25088")
+    m["median_owner_cost_mortgage"] = oc[2]
+    m["median_owner_cost_no_mortgage"] = oc[3]
+    m["median_home_value"] = T("B25077")[1]
+    r = T("B25070")
+    m["rent_burdened_pct"] = r[[7, 8, 9, 10]].sum(axis=1) / (r[1] - r[11]) * 100   # paying 30%+ of income on rent
+    m["rent_severe_pct"] = r[10] / (r[1] - r[11]) * 100                             # paying 50%+
+    o = T("B25091")
+    m["owner_burdened_pct"] = o[[8, 9, 10, 11, 19, 20, 21, 22]].sum(axis=1) / (o[1] - o[12] - o[23]) * 100
+    m["housing_burdened_pct"] = ((r[[7, 8, 9, 10]].sum(axis=1) + o[[8, 9, 10, 11, 19, 20, 21, 22]].sum(axis=1))
+                                 / (r[1] - r[11] + o[1] - o[12] - o[23]) * 100)
+    v = T("B25044")
+    m["no_vehicle_pct"] = (v[3] + v[10]) / v[1] * 100
+    w = T("B08301")
+    m["commute_car_pct"] = w[2] / (w[1] - w[21]) * 100            # of workers who do not work from home
+    m["commute_transit_pct"] = w[10] / (w[1] - w[21]) * 100
+    m["work_from_home_pct"] = w[21] / w[1] * 100
+    m["commute_minutes"] = T("B08013")[1] / T("B08303")[1]
     m.insert(0, "name", m.index.map(NAME))
     return m
 
@@ -118,6 +145,35 @@ series = pd.DataFrame(rows).merge(meta, on="iso3")  # drops aggregates such as "
 series = series[["iso3", "country", "region", "income_level", "indicator", "year", "value"]].sort_values(["indicator", "iso3", "year"])
 latest = series.sort_values("year").groupby(["iso3", "indicator"]).tail(1).sort_values(["indicator", "value"], ascending=[True, False])
 latest = latest.rename(columns={"year": "latest_year"})
+
+# EIA-861M: average residential electricity bill per month, by state, calendar year
+SECTORS = ["residential", "commercial", "industrial", "transportation", "total"]
+FIELDS = ["revenue_thousand_usd", "sales_mwh", "customers", "price_cents_kwh"]
+
+
+def eia_sheet(sheet: str, state_col: bool) -> pd.DataFrame:
+    """EIA sheets have a 3-row header (sector / measure / unit); keep residential revenue and customers."""
+    df = pd.read_excel(RAW / "eia861m_sales_revenue.xlsx", sheet, header=None, skiprows=3)
+    df.columns = (["year", "month", "state", "status"] if state_col else ["year", "month", "status"]) + \
+                 [f"{a}|{f}" for a in SECTORS for f in FIELDS]
+    df = df[pd.to_numeric(df.year, errors="coerce").notna() & pd.to_numeric(df.month, errors="coerce").notna()]
+    if not state_col:
+        df["state"] = "US"
+    out = pd.DataFrame({"year": df.year.astype(int), "abbr": df.state,
+                        "rev": pd.to_numeric(df["residential|revenue_thousand_usd"], errors="coerce"),
+                        "mwh": pd.to_numeric(df["residential|sales_mwh"], errors="coerce"),
+                        "cust": pd.to_numeric(df["residential|customers"], errors="coerce")})
+    return out
+
+
+eia = pd.concat([eia_sheet("Monthly-States", True), eia_sheet("Monthly-Ter", True), eia_sheet("US-YTD", False)])
+eia = eia[eia.abbr.isin(states.abbr)]
+g = eia.groupby(["year", "abbr"]).agg(rev=("rev", "sum"), mwh=("mwh", "sum"), cust=("cust", "mean"), n=("rev", "size")).reset_index()
+g = g[g.n == 12]
+g["electric_bill_month"] = g.rev * 1000 / g.cust / 12
+g["electric_cents_kwh"] = g.rev / g.mwh * 100
+g["electric_kwh_month"] = g.mwh * 1000 / g.cust / 12
+states = states.merge(g[["year", "abbr", "electric_bill_month", "electric_cents_kwh", "electric_kwh_month"]], on=["year", "abbr"], how="left")
 
 tables = {"states": states, "municipios": muni, "states_5y": states5, "income_brackets": brackets, "world": latest, "world_series": series}
 con = duckdb.connect(str(ROOT / "data" / "pr_income.duckdb"))

@@ -33,7 +33,13 @@ METRICS = ("Metric columns (same in states, states_5y and municipios): populatio
            "receiving SNAP, or NAP in Puerto Rico); cash_assistance_pct and ssi_pct (% of households); medicaid_pct (% of people with "
            "Medicaid or other means-tested public coverage); pop_16plus; lfpr (labor force participation, % of people 16+); "
            "employment_rate (% of people 16+ employed); unemployment_rate (% of civilian labor force); bachelors_pct (% of people 25+ "
-           "with a bachelor's degree or higher). Dollar figures are in each survey year's dollars.")
+           "with a bachelor's degree or higher). Cost of living: owner_pct; owned_free_clear_pct (% of owned homes with no mortgage); "
+           "median_gross_rent (monthly, includes utilities paid by renter); median_rent_pct_income; median_housing_cost (monthly, all "
+           "households, includes utilities, taxes and insurance); median_owner_cost_mortgage / _no_mortgage; median_home_value; "
+           "rent_burdened_pct, rent_severe_pct, owner_burdened_pct, housing_burdened_pct (% paying 30%+, or 50%+ for severe, of income on "
+           "housing); no_vehicle_pct (% of households); commute_car_pct and commute_transit_pct (% of workers not working from home); "
+           "work_from_home_pct; commute_minutes (average one-way). The states table also has electric_bill_month, electric_cents_kwh "
+           "and electric_kwh_month from EIA-861M (residential, calendar year). Dollar figures are in each survey year's dollars.")
 
 TABLE_NOTES = {
     "states": "Census ACS 1-year estimates, years 2021 to 2025, one row per year and place. abbr is the postal code: 50 states, "
