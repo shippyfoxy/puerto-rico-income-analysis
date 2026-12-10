@@ -6,6 +6,10 @@ Tables
 - municipios:      Puerto Rico's 78 municipios, ACS 5-year 2020-2024.
 - states_5y:       the states, Puerto Rico and the US for the same 5-year period.
 - income_brackets: households by income bracket, 2025, every place.
+- migration:       moves between Puerto Rico and the states in the past year, by age, 2021-2025.
+- gdp:             GDP per person by state (BEA) and for Puerto Rico (World Bank), 2021-2025.
+- federal:         federal spending by state, fiscal years 2024-2025 (USAspending), per resident and per recipient.
+- gas:             monthly average regular gasoline price, Puerto Rico (DACO) and US (EIA).
 - world:           latest World Bank value per country and indicator.
 - world_series:    World Bank values 2015-2025.
 
@@ -98,6 +102,22 @@ def metrics(prefix: str, keep) -> pd.DataFrame:
     m["commute_transit_pct"] = w[10] / (w[1] - w[21]) * 100
     m["work_from_home_pct"] = w[21] / w[1] * 100
     m["commute_minutes"] = T("B08013")[1] / T("B08303")[1]
+    # ---- top incomes ----
+    qm = T("B19081")
+    for i, k in enumerate(["q1", "q2", "q3", "q4", "q5", "top5"], 1):
+        m[f"mean_income_{k}"] = qm[i]
+    qs = T("B19082")
+    m["share_top20_pct"] = qs[5]  # already a percent
+    m["share_top5_pct"] = qs[6]
+    m["share_bottom40_pct"] = qs[1] + qs[2]
+    m["top5_lower_limit"] = T("B19080")[5]
+    # ---- who lives here ----
+    m["median_age"] = T("B01002")[1]
+    a = T("B01001")
+    m["under18_pct"] = a[[3, 4, 5, 6, 27, 28, 29, 30]].sum(axis=1) / a[1] * 100
+    m["age65plus_pct"] = a[[20, 21, 22, 23, 24, 25, 44, 45, 46, 47, 48, 49]].sum(axis=1) / a[1] * 100
+    m["age25to44_pct"] = a[[11, 12, 13, 14, 35, 36, 37, 38]].sum(axis=1) / a[1] * 100
+    m["avg_household_size"] = T("B25010")[1]
     m.insert(0, "name", m.index.map(NAME))
     return m
 
@@ -175,10 +195,70 @@ g["electric_cents_kwh"] = g.rev / g.mwh * 100
 g["electric_kwh_month"] = g.mwh * 1000 / g.cust / 12
 states = states.merge(g[["year", "abbr", "electric_bill_month", "electric_cents_kwh", "electric_kwh_month"]], on=["year", "abbr"], how="left")
 
-tables = {"states": states, "municipios": muni, "states_5y": states5, "income_brackets": brackets, "world": latest, "world_series": series}
+# Migration between Puerto Rico and the 50 states + DC (Puerto Rico Community Survey; PR only)
+AGES = ["1-4", "5-17", "18-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70-74", "75+"]
+mig = []
+for y in range(2021, 2026):
+    inn = load(f"1y{y}", "B07001PR", lambda g: g == "0400000US72").iloc[0]
+    out = load(f"1y{y}", "B07401PR", lambda g: g == "0400000US72").iloc[0]
+    for i, age in enumerate(AGES):
+        mig.append({"year": y, "age_group": age, "age_order": i, "moved_in_from_us": inn[66 + i], "moved_out_to_us": out[66 + i]})
+migration = pd.DataFrame(mig)
+migration["net"] = migration.moved_in_from_us - migration.moved_out_to_us
+
+# BEA GDP by state (current dollars) and Puerto Rico GDP from the World Bank
+bea = pd.read_csv(RAW / "bea_sagdp1.csv", encoding="latin1")
+bea = bea[bea.LineCode == 3]
+name_to_abbr = {v: ABBR[k] for k, v in NAME.items() if k.startswith("0400000US") or k == "0100000US"} | {"United States": "US"}
+years = [c for c in bea.columns if c.strip().isdigit()]
+gdp = bea.melt(id_vars="GeoName", value_vars=years, var_name="year", value_name="gdp_millions")
+gdp["abbr"] = gdp.GeoName.str.strip().map(name_to_abbr)
+gdp = gdp.dropna(subset=["abbr"])
+gdp["year"] = gdp.year.astype(int)
+gdp["gdp_millions"] = pd.to_numeric(gdp.gdp_millions, errors="coerce")
+gdp = gdp[gdp.year >= 2021][["year", "abbr", "gdp_millions"]]
+wb_rows = [json.loads((RAW / "worldbank" / "NY.GDP.MKTP.CD.json").read_text())]
+prg = [{"year": int(r["date"]), "abbr": "PR", "gdp_millions": r["value"] / 1e6} for r in wb_rows[0]
+       if r["countryiso3code"] == "PRI" and r["value"] is not None and int(r["date"]) >= 2021]
+gdp = pd.concat([gdp, pd.DataFrame(prg)])
+gdp = gdp.merge(states[["year", "abbr", "population"]], on=["year", "abbr"], how="inner")
+gdp["gdp_per_person"] = gdp.gdp_millions * 1e6 / gdp.population
+gdp["source"] = gdp.abbr.map(lambda a: "World Bank (Puerto Rico Planning Board)" if a == "PR" else "BEA")
+
+# Federal spending by state (USAspending, obligations by place of performance)
+fed = []
+for f in sorted((RAW / "usaspending").glob("fy*.json")):
+    fy, prog = f.stem.split("_", 1)
+    for r in json.loads(f.read_text())["results"]:
+        fed.append({"fiscal_year": int(fy[2:]), "program": prog, "abbr": r["shape_code"], "amount_usd": r["aggregated_amount"]})
+federal = pd.DataFrame(fed)
+federal = federal[federal.abbr.isin(states.abbr)]
+pop = states[["year", "abbr", "population", "households", "medicaid_pct", "snap_nap_pct"]].rename(columns={"year": "fiscal_year"})
+federal = federal.merge(pop, on=["fiscal_year", "abbr"], how="left")
+federal["per_resident"] = federal.amount_usd / federal.population
+federal["per_medicaid_enrollee"] = (federal.amount_usd / (federal.population * federal.medicaid_pct / 100)).where(federal.program == "medicaid")
+federal["per_snap_nap_household"] = (federal.amount_usd / (federal.households * federal.snap_nap_pct / 100)).where(federal.program == "snap_nap")
+federal = federal.drop(columns=["medicaid_pct", "snap_nap_pct", "households"])
+# Sum over the states only (exclude PR) for the US row
+st_only = federal[~federal.abbr.isin(["PR", "US"])].groupby(["fiscal_year", "program"]).amount_usd.sum().reset_index()
+us_row = st_only.merge(pop[pop.abbr == "US"], on="fiscal_year").assign(abbr="US")
+us_row["per_resident"] = us_row.amount_usd / us_row.population
+us_row["per_medicaid_enrollee"] = (us_row.amount_usd / (us_row.population * us_row.medicaid_pct / 100)).where(us_row.program == "medicaid")
+us_row["per_snap_nap_household"] = (us_row.amount_usd / (us_row.households * us_row.snap_nap_pct / 100)).where(us_row.program == "snap_nap")
+federal = pd.concat([federal[federal.abbr != "US"], us_row[federal.columns]]).sort_values(["fiscal_year", "program", "abbr"])
+
+# Gasoline: Puerto Rico (DACO, cents per gallon) and US average (EIA, $ per gallon), regular grade
+g = pd.read_excel(RAW / "daco_gas_prices.xlsx", header=None, skiprows=2)
+g = g[pd.to_datetime(g[0], errors="coerce").notna()]
+prgas = pd.DataFrame({"month": pd.to_datetime(g[0]).dt.to_period("M").dt.to_timestamp(), "pr_regular": pd.to_numeric(g[2]) / 100})
+e = pd.read_excel(RAW / "eia_us_regular_gasoline.xls", sheet_name="Data 1", header=None, skiprows=3)
+usgas = pd.DataFrame({"month": pd.to_datetime(e[0]).dt.to_period("M").dt.to_timestamp(), "us_regular": pd.to_numeric(e[1], errors="coerce")})
+gas = prgas.merge(usgas, on="month", how="inner").sort_values("month")
+
+tables = {"states": states, "municipios": muni, "states_5y": states5, "income_brackets": brackets, "migration": migration, "gdp": gdp, "federal": federal, "gas": gas, "world": latest, "world_series": series}
 con = duckdb.connect(str(ROOT / "data" / "pr_income.duckdb"))
 for name, df in tables.items():
-    df = df.round(3)
+    df = df.round(3) if "month" not in df else df
     df.to_csv(OUT / f"{name}.csv", index=False)
     con.register("tmp", df)
     con.execute(f"create or replace table {name} as select * from tmp")

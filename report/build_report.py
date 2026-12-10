@@ -87,6 +87,10 @@ muni = sql("select * from municipios order by median_hh_income desc").set_index(
 s5 = sql("select * from states_5y").set_index("abbr")
 world = sql("select * from world")
 wser = sql("select * from world_series where iso3 = 'PRI'")
+mig = sql("select * from migration order by year, age_order")
+gdp = sql(f"select * from gdp where year = {YEAR}").set_index("abbr")
+fed = sql("select * from federal where fiscal_year = 2025")
+gas = sql("select * from gas order by month")
 wb = lambda ind, iso: world[(world.indicator == ind) & (world.iso3 == iso)].value.iloc[0]
 pr_gdp = wser[(wser.indicator == "NY.GDP.PCAP.CD") & (wser.year == YEAR)].value.iloc[0]
 pr_gni = wser[(wser.indicator == "NY.GNP.PCAP.CD") & (wser.year == YEAR)].value.iloc[0]
@@ -189,6 +193,23 @@ def compare(rows, maxv, fmt_v):
     return out
 
 
+def diverging_bars(cats, vals, h, val_fmt):
+    left, right, top, bot = 10, W - 10, 30, h - 64
+    pos, neg = max(max(vals), 0) * 1.15 + 1, max(-min(vals), 0) * 1.15 + 1
+    mid = top + (bot - top) * pos / (pos + neg)
+    ys = lambda v: mid - v / (pos + neg) * (bot - top)
+    body = f'<line x1="{left}" x2="{right}" y1="{mid:.1f}" y2="{mid:.1f}" stroke="{INK2}" stroke-width="1.5"/>'
+    n = len(cats); slot = (right - left) / n; bw = slot * 0.62
+    for i, (cat, v) in enumerate(zip(cats, vals)):
+        bx = left + i * slot + (slot - bw) / 2; y = ys(v)
+        c = PR if v < 0 else US
+        body += f'<rect x="{bx:.1f}" y="{min(y, mid):.1f}" width="{bw:.1f}" height="{abs(y - mid):.1f}" rx="3" fill="{c}"/>'
+        body += text(bx + bw / 2, (y + 20) if v < 0 else (y - 8), val_fmt(v), 15, INK, "middle", 700)
+        for k, ln in enumerate(cat.split("\n")):
+            body += text(bx + bw / 2, h - 36 + k * 20, ln, 16, INK2, "middle")
+    return svg(W, h, body)
+
+
 # ---------- pages ----------
 pages = []
 footer = lambda src: f'<footer><span>{src}</span><span>Eduardo Bonilla · Puerto Rico income, {YEAR} data</span></footer>'
@@ -254,6 +275,26 @@ page(f"""
 </div>""",
      f"{ACS_SRC}, tables B19013, B19025, B19301, B06011 (B06011PR for Puerto Rico), B20018, B19083. Average household income = aggregate income / households. Gini: 0 = everyone has the same income, 1 = one household has it all.")
 
+
+# 3b the top 5% vs everyone
+groups5 = ["Bottom\n20%", "Second\n20%", "Middle\n20%", "Fourth\n20%", "Top\n20%", "Top\n5%"]
+qa = [pr[f"mean_income_{k}"] for k in ("q1", "q2", "q3", "q4", "q5", "top5")]
+qb = [us[f"mean_income_{k}"] for k in ("q1", "q2", "q3", "q4", "q5", "top5")]
+ratio_k = (st.drop(index="US").mean_income_top5 / st.drop(index="US").mean_income_q1)
+page(f"""
+<div class="kicker">Income · the top vs everyone else</div>
+<h2>The top 5% of Puerto Rico households average {pr.mean_income_top5 / pr.mean_income_q1:.0f} times the income of the bottom 20%, a wider gap than in any state but DC</h2>
+<p class="dek">Average household income in each fifth of households, from lowest to highest, and in the top 5%, {YEAR}.</p>
+<div class="chart">{grouped_bars(groups5, qa, qb, 370, 600000, [0, 200000, 400000, 600000], lambda t: f"${t // 1000:.0f}K", lambda v: f"${v / 1000:.0f}K")}</div>
+<div class="legend"><i style="background:{PR}"></i>Puerto Rico <i style="background:{US}"></i>US</div>
+<div class="row3">
+  <div><b>{pr.share_top20_pct:.0f}%</b>of all household income goes to the top 20% in Puerto Rico, the highest share anywhere (US {us.share_top20_pct:.0f}%)</div>
+  <div><b>{pr.share_bottom40_pct:.1f}%</b>goes to the bottom 40% of households (US {us.share_bottom40_pct:.1f}%)</div>
+  <div><b>+{(pr.mean_hh_income / pr.median_hh_income - 1) * 100:.0f}%</b>how far the average sits above the median (US +{(us.mean_hh_income / us.median_hh_income - 1) * 100:.0f}%): the median is the better guide to a typical household</div>
+</div>
+{takeaway(f"A household needs {money(pr.top5_lower_limit)} a year to join Puerto Rico's top 5%, against {money(us.top5_lower_limit)}+ in the US. The Census publishes the top 5% as its finest cut, so the top 1% cannot be shown here; federal tax data misses most island income, which is filed with Hacienda.")}""",
+     f"{ACS_SRC}, tables B19080, B19081, B19082. The published US top-5% threshold is capped at $250,001.")
+
 # 4 distribution
 groups = [("Under\n$10K", [0]), ("$10K to\n$25K", [1, 2, 3]), ("$25K to\n$50K", [4, 5, 6, 7, 8]), ("$50K to\n$75K", [9, 10]),
           ("$75K to\n$100K", [11]), ("$100K to\n$150K", [12, 13]), ("$150K to\n$200K", [14]), ("$200K\nor more", [15])]
@@ -304,6 +345,27 @@ page(f"""
 {takeaway(f"Use of food and health assistance tracks the income gap. The programs are not identical: Puerto Rico's food program (NAP) is a fixed federal block grant with its own eligibility rules, unlike SNAP in the states, and federal SSI is generally not available to Puerto Rico residents, which is why that share is near zero ({pr.ssi_pct:.1f}%). Puerto Rico instead has a smaller local program for aged, blind and disabled residents (AABD).")}""",
      f"{ACS_SRC}, tables B22001, C27007, B19057, B19056. Program rules: USDA Food and Nutrition Service (NAP summary) and Social Security Administration (SSI).")
 
+
+# 6b federal aid
+F = fed.pivot(index="abbr", columns="program")
+fv = lambda prog, col, k: F.at[k, (col, prog)]
+page(f"""
+<div class="kicker">Safety net · federal dollars</div>
+<h2>Federal Medicaid spends about {money(fv('medicaid', 'per_medicaid_enrollee', 'PR'))} per enrolled person in Puerto Rico, against {money(fv('medicaid', 'per_medicaid_enrollee', 'US'))} in the states</h2>
+<p class="dek">Federal spending in fiscal year 2025 (October 2024 to September 2025), per resident or per person or household served. Puerto Rico, the poorest state and the states combined.</p>
+<div class="panels">
+  <div class="pair"><h3>Federal Medicaid dollars per person covered</h3>
+    {compare([("Puerto Rico", fv('medicaid', 'per_medicaid_enrollee', 'PR'), "PR"), (NAMES[poor_k], fv('medicaid', 'per_medicaid_enrollee', poor_k), "o"), ("US", fv('medicaid', 'per_medicaid_enrollee', 'US'), "US")], 13000, money)}</div>
+  <div class="pair"><h3>All federal grants per resident (health, education, housing, roads and more)</h3>
+    {compare([("Puerto Rico", fv('grants_all', 'per_resident', 'PR'), "PR"), (NAMES[poor_k], fv('grants_all', 'per_resident', poor_k), "o"), ("US", fv('grants_all', 'per_resident', 'US'), "US")], 5000, money)}</div>
+  <div class="pair"><h3>Food assistance per receiving household (NAP / SNAP)</h3>
+    {compare([("Puerto Rico", fv('snap_nap', 'per_snap_nap_household', 'PR'), "PR"), (NAMES[poor_k], fv('snap_nap', 'per_snap_nap_household', poor_k), "o"), ("US", fv('snap_nap', 'per_snap_nap_household', 'US'), "US")], 7000, money)}</div>
+  <div class="pair"><h3>Social Security benefits per resident</h3>
+    {compare([("Puerto Rico", fv('social_security', 'per_resident', 'PR'), "PR"), (NAMES[poor_k], fv('social_security', 'per_resident', poor_k), "o"), ("US", fv('social_security', 'per_resident', 'US'), "US")], 6000, money)}</div>
+</div>
+{takeaway(f"Puerto Rico's federal Medicaid money is capped by law, while in the states it grows with enrollment, so the island gets about {fv('medicaid', 'per_medicaid_enrollee', 'PR') / fv('medicaid', 'per_medicaid_enrollee', 'US') * 100:.0f}% of the per-person amount with a far larger share of residents enrolled. Grants per resident are {fv('grants_all', 'per_resident', 'PR') / fv('grants_all', 'per_resident', 'US') * 100:.0f}% of the states' level. Social Security is earned through payroll taxes, which island workers pay; most residents do not pay federal income tax on island income.")}""",
+     "Source: USAspending.gov, obligations by place of performance, FY2025: Medicaid (93.778), SNAP (10.551, 10.561) and NAP (10.566), Social Security (96.001, 96.002, 96.004), all grants. Per person served uses ACS 2025 counts (C27007, B22001). Obligations are not the same as cash paid out.")
+
 # 7 work
 lk, lv = extreme("lfpr", False)
 rows = state_rows("lfpr", list(states.lfpr.sort_values().index[:9]) + list(states.lfpr.sort_values().index[-2:]) + ["US", "PR"])
@@ -319,6 +381,27 @@ page(f"""
 </div>
 {takeaway(f"The bigger gap is in participation, not unemployment: if Puerto Rico had the US share of adults at work, about {fmt(round((us.employment_rate - pr.employment_rate) / 100 * pr.pop_16plus, -4) / 1000)},000 more people would have jobs (a rough estimate from the two employment rates). Possible reasons, not measured here, include an older population, migration of working-age adults to the states, and informal work that surveys miss.")}""",
      f"{ACS_SRC}, table B23025. Unemployment = unemployed / civilian labor force. Jobs estimate = (US employment rate minus Puerto Rico's) times Puerto Rico's population 16 and over.")
+
+LF_PAGE = len(pages)
+
+# 7b who lives here
+p_first = s_all[s_all.abbr == "PR"].set_index("year").population
+net5 = mig.groupby(["age_order", "age_group"]).net.sum().reset_index()
+bands = [("Under\n18", [0, 1]), ("18 to\n24", [2, 3]), ("25 to\n34", [4, 5]), ("35 to\n44", [6, 7]), ("45 to\n54", [8, 9]), ("55 to\n64", [10, 11]), ("65 and\nover", [12, 13, 14])]
+bv = [net5[net5.age_order.isin(ix)].net.sum() for _, ix in bands]
+mig_y = mig.groupby("year")[["moved_in_from_us", "moved_out_to_us", "net"]].sum()
+page(f"""
+<div class="kicker">Context · who lives here</div>
+<h2>Puerto Rico is older than any state, and its young adults keep leaving for the states</h2>
+<p class="dek">Net moves between Puerto Rico and the 50 states and DC by age, {mig_y.index[0]} to {mig_y.index[-1]} combined: people who arrived from the states minus people who left for them.</p>
+<div class="chart">{diverging_bars([b for b, _ in bands], bv, 360, lambda v: f"{v / 1000:+.0f}K")}</div>
+<div class="row3">
+  <div><b>{pr.median_age:.1f}</b>median age, older than every state (oldest state, {NAMES[extreme('median_age')[0]]}, {extreme('median_age')[1]:.1f}; US {us.median_age:.1f})</div>
+  <div><b>{pr.age65plus_pct:.0f}%</b>of residents are 65 or older (US {us.age65plus_pct:.0f}%); {pr.under18_pct:.0f}% are under 18 (US {us.under18_pct:.0f}%)</div>
+  <div><b>{fmt(-mig_y.net.sum() / 1000)}K</b>net loss to the states over five years; the population fell from {p_first.iloc[0] / 1e6:.2f} to {p_first.iloc[-1] / 1e6:.2f} million</div>
+</div>
+{takeaway(f"The net outflow slowed, from {fmt(-mig_y.net.iloc[0])} people in {mig_y.index[0]} to {fmt(-mig_y.net.iloc[-1])} in {mig_y.index[-1]}, but it is concentrated among people at the start of their working lives. An older population with fewer working-age adults helps explain the low labor force participation (page {LF_PAGE}) and the large role of Social Security and Medicaid (an inference from the age data, not a measured effect).")}""",
+     f"Sources: Puerto Rico Community Survey 1-year estimates {mig_y.index[0]} to {mig_y.index[-1]}, tables B07001PR (moved from the states) and B07401PR (moved to the states, measured by the ACS in the states), B01001, B01002. Moves to and from other countries are not included.")
 
 # ---------- cost of living ----------
 st["after_housing"] = st.median_hh_income - 12 * st.median_housing_cost
@@ -393,8 +476,29 @@ page(f"""
   <div class="pair"><h3>Average one-way commute, minutes</h3>
     {compare([("Puerto Rico", pr.commute_minutes, "PR"), ("New York", st.at['NY', 'commute_minutes'], "o"), ("US", us.commute_minutes, "US")], 40, lambda v: fmt(v, 1))}</div>
 </div>
-{takeaway(f"Puerto Rico is as car-dependent as the most rural states, but {pr.no_vehicle_pct:.1f}% of its households have no vehicle, more than any state except {" and ".join(NAMES[k] for k in st.drop(index=["US", "PR"]).no_vehicle_pct.sort_values(ascending=False).index[:nv_rank - 1])}. Without a car and with almost no transit ({pr.commute_transit_pct:.1f}% of commuters), reaching a job is hard, which may add to the low labor force participation on page 7 (an inference, not tested here). Federal data does not publish gasoline, car or insurance prices for Puerto Rico, so their cost is not compared.")}""",
+{takeaway(f"Puerto Rico is as car-dependent as the most rural states, but {pr.no_vehicle_pct:.1f}% of its households have no vehicle, more than any state except {" and ".join(NAMES[k] for k in st.drop(index=["US", "PR"]).no_vehicle_pct.sort_values(ascending=False).index[:nv_rank - 1])}. Without a car and with almost no transit ({pr.commute_transit_pct:.1f}% of commuters), reaching a job is hard, which may add to the low labor force participation on page {LF_PAGE} (an inference, not tested here). Federal data does not publish gasoline, car or insurance prices for Puerto Rico, so their cost is not compared.")}""",
      f"{ACS_SRC}, tables B08301, B25044, B08013, B08303. Commute shares exclude people who work from home.")
+
+
+# C4b gasoline
+gy = gas.assign(y=gas.month.dt.year).groupby("y")[["pr_regular", "us_regular"]].mean().loc[2019:]
+gy = gy[gas.assign(y=gas.month.dt.year).groupby("y").size().loc[2019:] == 12]
+g25 = gy.loc[YEAR]
+tank_pr = 12 * g25.pr_regular / (pr.median_hh_income / 52) * 100
+tank_us = 12 * g25.us_regular / (us.median_hh_income / 52) * 100
+page(f"""
+<div class="kicker">Cost of living · gasoline</div>
+<h2>Gas costs about the same per gallon as in the US, so filling the tank takes almost three times the share of a week's income</h2>
+<p class="dek">Average retail price of a gallon of regular gasoline, by year. 2020 is left out because DACO skipped two months of its survey during COVID-19.</p>
+<div class="chart">{grouped_bars([str(y) for y in gy.index], list(gy.pr_regular), list(gy.us_regular), 380, 5, [0, 1, 2, 3, 4, 5], lambda t: f"${t}", lambda v: f"${v:.2f}")}</div>
+<div class="legend"><i style="background:{PR}"></i>Puerto Rico <i style="background:{US}"></i>US average</div>
+<div class="row3">
+  <div><b>${g25.pr_regular:.2f}</b>per gallon in Puerto Rico in {YEAR}, against ${g25.us_regular:.2f} in the US</div>
+  <div><b>{tank_pr:.1f}%</b>of a week's median household income to fill a 12-gallon tank, against {tank_us:.1f}% in the US</div>
+  <div><b>${gas.pr_regular.iloc[-1]:.2f}</b>latest Puerto Rico price ({gas.month.iloc[-1]:%B %Y}); US ${gas.us_regular.iloc[-1]:.2f}</div>
+</div>
+{takeaway(f"Fuel is priced on world markets, so a gallon costs about the same on the island as in the states, but Puerto Rico households have about a third of the income to pay for it. With {pr.commute_car_pct:.0f}% of commuters driving, that weighs on most working families. The 12-gallon tank is an illustration, not a measured spending figure.")}""",
+     "Sources: Puerto Rico Department of Consumer Affairs (DACO), monthly average retail prices; EIA, US regular retail price (EMM_EPMR_PTE_NUS_DPG). Week's income = median household income / 52.")
 
 # C5 what's left
 rows = state_rows("after_housing", list(states.after_housing.sort_values().index[:7]) + list(states.after_housing.sort_values().index[-2:]) + ["US", "PR"])
@@ -426,7 +530,7 @@ page(f"""
   <div><b>${sim.median_hh_income.min() // 1000:.0f}K+</b>median income in each of the {len(sim)} states within 2 points of Puerto Rico's degree share</div>
   <div><b>{money(pr.median_earnings_fulltime)}</b>median pay of a full-time worker in Puerto Rico; US {money(us.median_earnings_fulltime)}</div>
 </div>
-{takeaway("Education levels alone do not explain the gap: states with a similar share of graduates have more than twice Puerto Rico's median income. This shows a pattern, not a cause; lower pay and the low share of adults in the labor force (page 7) fit the data better.")}""",
+{takeaway(f"Education levels alone do not explain the gap: states with a similar share of graduates have more than twice Puerto Rico's median income. This shows a pattern, not a cause; lower pay and the low share of adults in the labor force (page {LF_PAGE}) fit the data better.")}""",
      f"{ACS_SRC}, tables B15003 and B19013.")
 
 # 9 trend
@@ -475,12 +579,31 @@ page(f"""
 <h2>Against other countries, Puerto Rico ranks {r_gni} of {n_gni} in income per person, close to Chile and Uruguay</h2>
 <p class="dek">Gross national income (GNI) per person, {YEAR}, adjusted for differences in prices between countries (PPP, international dollars). Selected countries.</p>
 {ranked(wrows, money, sel.value.max() * 1.02)}
-<div class="row3 two">
-  <div><b>{money(pr_gdp)}</b>GDP per person: the value of everything produced in Puerto Rico</div>
-  <div><b>{(1 - gni_t / gdp_t) * 100:.0f}% of GDP</b>is paid out as income to owners and lenders outside Puerto Rico (GDP minus GNI), which is why GNI per person is lower: {money(pr_gni)}</div>
+{takeaway(f"The World Bank classifies Puerto Rico as {wlevel.lower()}, above most of Latin America and the Caribbean but well below the US. The next page shows why income per person is far below what the island produces.")}""",
+     f"Source: World Bank, World Development Indicators, NY.GNP.PCAP.PP.CD. Rank among {n_gni} countries and territories with data for {YEAR - 2} or later.")
+
+
+# 11b where the money goes
+gg = sql("""with g as (select iso3, country, year, max(case when indicator = 'NY.GDP.MKTP.CD' then value end) gdp,
+            max(case when indicator = 'NY.GNP.MKTP.CD' then value end) gni from world_series
+            where indicator in ('NY.GDP.MKTP.CD', 'NY.GNP.MKTP.CD') group by all)
+            select iso3, country, gni / gdp * 100 as kept from g where year = 2024 and gdp > 0 and gni > 0 order by kept""")
+gk = list(gg.head(6).iso3) + ["CHE", "DEU", "MEX", "USA"]
+gsel = gg[gg.iso3.isin(gk)].sort_values("kept", ascending=False)
+grows = [(("Puerto Rico" if i == "PRI" else c), v, "PR" if i == "PRI" else ("US" if i == "USA" else "o")) for i, c, v in zip(gsel.iso3, gsel.country, gsel.kept)]
+g_low = gdp.drop(index=["US", "PR"]).gdp_per_person
+page(f"""
+<div class="kicker">Context · where the money goes</div>
+<h2>About a third of what Puerto Rico produces leaves the island: only Luxembourg keeps a smaller share</h2>
+<p class="dek">National income (GNI) as a share of output (GDP), 2024. GDP counts what is produced in a place; GNI counts the income its residents and businesses keep, after profits and interest paid to owners elsewhere. The lowest countries with 2024 data, and some comparisons.</p>
+{ranked(grows, lambda v: f"{v:.0f}%", 110)}
+<div class="row3">
+  <div><b>{money(gdp.at['PR', 'gdp_per_person'])}</b>GDP per person in Puerto Rico, below every state (lowest, {NAMES[g_low.idxmin()]}, {money(g_low.min())}; US {money(gdp.at['US', 'gdp_per_person'])})</div>
+  <div><b>{money(pr_gni)}</b>GNI per person once the outflow is taken out</div>
+  <div><b>{money(pr.per_capita_income)}</b>cash income per resident (Census), what households actually report receiving</div>
 </div>
-{takeaway(f"The World Bank classifies Puerto Rico as {wlevel.lower()}, above most of Latin America and the Caribbean but well below the US. Much of the GDP gap is likely profit of foreign-owned manufacturers, mainly pharmaceuticals, booked on the island (an inference; this data does not break it down).")}""",
-     f"Source: World Bank, World Development Indicators: NY.GNP.PCAP.PP.CD, NY.GDP.PCAP.CD, NY.GNP.PCAP.CD, NY.GDP.MKTP.CD, NY.GNP.MKTP.CD. Rank among {n_gni} countries and territories with data for {YEAR - 2} or later.")
+{takeaway("Puerto Rico's pattern matches Ireland and Luxembourg, places where multinational companies book large profits. On the island this is mostly manufacturing, led by pharmaceuticals and medical devices (an inference from the industry mix, not shown in this data). The output counts in GDP, but the profits belong to owners outside Puerto Rico. Even before the outflow, output per person is below every state.")}""",
+     "Sources: World Bank, World Development Indicators (NY.GDP.MKTP.CD, NY.GNP.MKTP.CD, NY.GNP.PCAP.CD), 2024 for the country ranking; BEA SAGDP1 (current-dollar GDP by state, 2025) with ACS population; ACS table B19301.")
 
 # 12 world labor force
 r_l, n_l, d_l = world_rank("SL.TLF.CACT.ZS")
@@ -492,7 +615,7 @@ page(f"""
 <h2>Puerto Rico's labor force participation is among the lowest in the world: {r_l} of {n_l}</h2>
 <p class="dek">Share of people 15 and over working or looking for work, {YEAR}, International Labour Organization modeled estimates. Selected countries and the three lowest.</p>
 {ranked(lrows, pct, 75, gap_after=len(lrows) - 4)}
-{takeaway(f"Only {n_l - r_l} of {n_l} countries and territories with data have a lower rate, among them Yemen and Djibouti. Italy ({wb('SL.TLF.CACT.ZS', 'ITA'):.0f}%) and Greece ({wb('SL.TLF.CACT.ZS', 'GRC'):.0f}%), among the lowest in Europe, are both above Puerto Rico. This uses the ILO's age 15+ definition, so the Puerto Rico figure ({wb('SL.TLF.CACT.ZS', 'PRI'):.1f}%) differs from the Census figure ({pr.lfpr:.1f}%, age 16+) on page 7.")}""",
+{takeaway(f"Only {n_l - r_l} of {n_l} countries and territories with data have a lower rate, among them Yemen and Djibouti. Italy ({wb('SL.TLF.CACT.ZS', 'ITA'):.0f}%) and Greece ({wb('SL.TLF.CACT.ZS', 'GRC'):.0f}%), among the lowest in Europe, are both above Puerto Rico. This uses the ILO's age 15+ definition, so the Puerto Rico figure ({wb('SL.TLF.CACT.ZS', 'PRI'):.1f}%) differs from the Census figure ({pr.lfpr:.1f}%, age 16+) on page {LF_PAGE}.")}""",
      "Source: World Bank, World Development Indicators, SL.TLF.CACT.ZS (ILO modeled estimate).")
 
 # 13 summary
@@ -501,10 +624,10 @@ page(f"""
 <h2>Six things to take away</h2>
 <ol class="sum">
   <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
-  <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. Income is also more unequal than in any state.</div></li>
-  <li><div><b>The safety net carries more weight.</b> {pr.poverty_rate:.0f}% of residents are in poverty, {pr.snap_nap_pct:.0f}% of households get food assistance and {pr.medicaid_pct:.0f}% of people have Medicaid-type coverage, under program rules that differ from the states.</div></li>
-  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, and fewer households are cost burdened. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, and electricity takes {pr.electric_pct_income:.1f}% of income, more than in any state.</div></li>
-  <li><div><b>Too few adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US, lower than every state and almost every country.</div></li>
+  <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. The top 5% average {pr.mean_income_top5 / pr.mean_income_q1:.0f} times the bottom 20%, and about a third of what the island produces leaves as income to owners elsewhere.</div></li>
+  <li><div><b>The safety net carries more weight, with less federal money.</b> {pr.poverty_rate:.0f}% of residents are in poverty and {pr.medicaid_pct:.0f}% have Medicaid-type coverage, yet federal Medicaid spends about {fv('medicaid', 'per_medicaid_enrollee', 'PR') / fv('medicaid', 'per_medicaid_enrollee', 'US') * 100:.0f}% as much per person covered as in the states.</div></li>
+  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, and fewer households are cost burdened. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
+  <li><div><b>Too few adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US. Puerto Rico is older than any state and keeps losing young adults to the states.</div></li>
   <li><div><b>Degrees do not close the gap.</b> {pr.bachelors_pct:.0f}% of adults have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
 </ol>""", "Figures from the pages above. Sources and definitions on the next page.")
 
@@ -518,22 +641,22 @@ page(f"""
   <p><b>Puerto Rico Community Survey (PRCS).</b> The ACS as run in Puerto Rico, same methods and files. 1-year estimates for the island, 2020-2024 5-year estimates for the municipios.</p></div>
   <div><h3>World Bank</h3>
   <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) for every country. api.worldbank.org</p>
-  <h3 style="margin-top:14px">U.S. Energy Information Administration</h3>
-  <p><b>EIA-861M.</b> Residential electricity revenue, sales and customers by state and for Puerto Rico, for the average bill. eia.gov</p>
+  <h3 style="margin-top:14px">Other federal and local sources</h3>
+  <p><b>EIA:</b> electricity bills (EIA-861M) and US gasoline prices. <b>BEA:</b> GDP by state. <b>USAspending.gov:</b> federal spending by state, FY2025. <b>DACO:</b> Puerto Rico gasoline prices.</p>
   <h3 style="margin-top:14px">Program rules</h3>
   <p>USDA Food and Nutrition Service, Nutrition Assistance Program for Puerto Rico. Social Security Administration, SSI eligibility in the territories.</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
   <li><b>Median household income:</b> the middle value; half of households earn more. <b>Average (mean):</b> total income divided by households, pulled up by high earners. <b>Per capita:</b> total income divided by all residents.</li>
-  <li><b>Income</b> is cash income before taxes, from all sources, as reported by residents. It does not include the value of non-cash help such as food assistance or health coverage.</li>
-  <li><b>Housing cost</b> includes rent or mortgage, utilities, property tax and insurance. <b>Cost burdened:</b> paying 30% or more of income on housing. No federal survey of total household spending or prices covers Puerto Rico, so food, fuel and other goods are not compared.</li>
+  <li><b>Income</b> is cash income before taxes, as reported by residents; non-cash help such as food assistance or health coverage is not included.</li>
+  <li><b>Housing cost</b> includes rent or mortgage, utilities, property tax and insurance. <b>Cost burdened:</b> paying 30% or more of income on housing. No federal spending or price survey covers Puerto Rico, so food and other goods are not compared.</li>
   <li><b>Poverty line:</b> the official federal thresholds, the same in Puerto Rico and the states. <b>Labor force participation:</b> share of people 16+ (Census) or 15+ (ILO) working or looking for work.</li>
   <li>Survey figures carry margins of error; the Puerto Rico gaps here are far larger. Statements marked as inferences are interpretation, not measured by this data.</li>
 </ul>
 <h3 class="sub">How it was built</h3>
 <p class="note">Python (pandas, DuckDB), built with Claude Code as a pair programmer. I set the questions and checked the figures against the source tables. Includes a tool where Claude answers plain-English questions with SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-income-analysis</p>
-""", f"Data downloaded December 2026. Report generated by report/build_report.py.")
+""", f"Data downloaded December 2026. Report generated by report/build_report.py.", "srcpage")
 
 CSS = f"""
 @page{{size:1080px 1350px;margin:0}}
@@ -589,6 +712,7 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .calc-row{{font-size:30px}}.calc-row b{{font-size:44px;font-weight:800;letter-spacing:-.02em}}.calc-row .who{{font-size:22px;font-weight:700}}
 .calc-row.pr .tot{{color:{PR}}}.calc-row.us .tot{{color:{US}}}.tot{{font-size:48px;font-weight:800}}.op{{color:{INK2}}}
 .calc-head{{font-size:17px;color:{INK2};order:-1}}
+.srcpage li,.srcpage .src p,.srcpage .note{{font-size:17px}}.srcpage{{gap:16px}}
 .rk.gap{{color:{INK2};font-size:22px;line-height:.6}}
 .mtab{{border-top:2px solid {INK}}}
 .ms{{display:grid;grid-template-columns:270px 120px 120px 130px 1fr;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid {RULE};font-size:21px}}

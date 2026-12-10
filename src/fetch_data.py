@@ -11,6 +11,10 @@ Sources
 - U.S. Energy Information Administration, EIA-861M sales_revenue.xlsx: monthly
   residential electricity revenue and customers for every state and Puerto Rico,
   used for the average monthly electricity bill.
+- U.S. Bureau of Economic Analysis (BEA), SAGDP.zip: GDP by state.
+- USAspending.gov API: federal grants and program spending by state and territory.
+- Puerto Rico Department of Consumer Affairs (DACO): monthly average gasoline
+  prices in Puerto Rico; EIA monthly US average regular gasoline price.
 - World Bank, World Development Indicators API (api.worldbank.org): income per
   person and labor force participation for every country, Puerto Rico included.
 
@@ -56,6 +60,15 @@ TABLES = {
     "B08301": "How workers get to work",
     "B08013": "Aggregate travel time to work",
     "B08303": "Workers by travel time to work",
+    # top incomes and who lives here
+    "B19080": "Household income quintile upper limits and top 5% lower limit",
+    "B19081": "Mean household income of each quintile and the top 5%",
+    "B19082": "Share of all household income by quintile and top 5%",
+    "B01002": "Median age",
+    "B01001": "Population by sex and age",
+    "B25010": "Average household size",
+    "B07001PR": "Movers into Puerto Rico in the past year, by age (Puerto Rico only)",
+    "B07401PR": "Movers out of Puerto Rico in the past year, by age (Puerto Rico only)",
 }
 ONE_YEAR = range(2021, 2026)  # 2020 1-year was not released as standard estimates
 FIVE_YEAR = 2024             # 2020-2024 5-year, latest released at time of writing
@@ -108,6 +121,48 @@ def fetch_eia() -> None:
     print(f"EIA-861M -> {out.name}")
 
 
+def fetch_bea() -> None:
+    import io
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(get("https://apps.bea.gov/regional/zip/SAGDP.zip")))
+    name = next(n for n in z.namelist() if n.startswith("SAGDP1__ALL_AREAS"))
+    (RAW / "bea_sagdp1.csv").write_bytes(z.read(name))
+    print(f"BEA -> bea_sagdp1.csv ({name})")
+
+
+# Federal fiscal years and the programs compared (Assistance Listing numbers)
+USASPENDING_FY = [2024, 2025]
+USASPENDING_QUERIES = {
+    "grants_all": {"award_type_codes": ["02", "03", "04", "05"]},
+    "medicaid": {"program_numbers": ["93.778"]},
+    "snap_nap": {"program_numbers": ["10.551", "10.561", "10.566"]},  # SNAP benefits and admin; NAP for Puerto Rico
+    "social_security": {"program_numbers": ["96.001", "96.002", "96.004"]},
+    "ssi": {"program_numbers": ["96.006"]},
+}
+
+
+def fetch_usaspending() -> None:
+    out = RAW / "usaspending"
+    out.mkdir(parents=True, exist_ok=True)
+    for fy in USASPENDING_FY:
+        for name, f in USASPENDING_QUERIES.items():
+            body = {"scope": "place_of_performance", "geo_layer": "state",
+                    "filters": {"time_period": [{"start_date": f"{fy - 1}-10-01", "end_date": f"{fy}-09-30"}], **f}}
+            req = urllib.request.Request("https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+                                         data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
+                                                                                   "User-Agent": "pr-income-analysis"})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                (out / f"fy{fy}_{name}.json").write_bytes(r.read())
+    print(f"USAspending: {len(USASPENDING_QUERIES)} queries x {len(USASPENDING_FY)} fiscal years")
+
+
+def fetch_gas() -> None:
+    (RAW / "daco_gas_prices.xlsx").write_bytes(get(
+        "https://docs.pr.gov/files/DACO/Gasolina/Precios%20Promedio%20Mensual%20al%20Consumidor/Precios-Promedios-de-Gasolina-y-Diesel.xlsx"))
+    (RAW / "eia_us_regular_gasoline.xls").write_bytes(get("https://www.eia.gov/dnav/pet/hist_xls/EMM_EPMR_PTE_NUS_DPGm.xls"))
+    print("Gas prices: DACO (Puerto Rico) and EIA (US)")
+
+
 def fetch_world_bank() -> None:
     out = RAW / "worldbank"
     out.mkdir(parents=True, exist_ok=True)
@@ -122,4 +177,7 @@ def fetch_world_bank() -> None:
 if __name__ == "__main__":
     fetch_acs()
     fetch_eia()
+    fetch_bea()
+    fetch_usaspending()
+    fetch_gas()
     fetch_world_bank()

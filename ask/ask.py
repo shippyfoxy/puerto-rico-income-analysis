@@ -38,7 +38,9 @@ METRICS = ("Metric columns (same in states, states_5y and municipios): populatio
            "households, includes utilities, taxes and insurance); median_owner_cost_mortgage / _no_mortgage; median_home_value; "
            "rent_burdened_pct, rent_severe_pct, owner_burdened_pct, housing_burdened_pct (% paying 30%+, or 50%+ for severe, of income on "
            "housing); no_vehicle_pct (% of households); commute_car_pct and commute_transit_pct (% of workers not working from home); "
-           "work_from_home_pct; commute_minutes (average one-way). The states table also has electric_bill_month, electric_cents_kwh "
+           "work_from_home_pct; commute_minutes (average one-way). Top incomes: mean_income_q1..q5 and mean_income_top5 (average household "
+           "income of each fifth and the top 5%), share_top20_pct, share_top5_pct, share_bottom40_pct, top5_lower_limit. People: median_age, "
+           "under18_pct, age65plus_pct, age25to44_pct, avg_household_size. The states table also has electric_bill_month, electric_cents_kwh "
            "and electric_kwh_month from EIA-861M (residential, calendar year). Dollar figures are in each survey year's dollars.")
 
 TABLE_NOTES = {
@@ -48,6 +50,13 @@ TABLE_NOTES = {
     "states_5y": "Census ACS 5-year estimates for 2020-2024, same places and metrics as states. Use it when comparing with municipios.",
     "municipios": "Puerto Rico's 78 municipios, Puerto Rico Community Survey 5-year estimates 2020-2024. Same metric columns.",
     "income_brackets": "Share of households in each of 16 income brackets (bracket, ordered by bracket_order), 2025, for every place in states (abbr).",
+    "migration": "Moves between Puerto Rico and the 50 states + DC in the past year, by age_group (ordered by age_order), 2021-2025, "
+                 "from PRCS tables B07001PR (moved_in_from_us) and B07401PR (moved_out_to_us). net = in minus out. Puerto Rico only.",
+    "gdp": "GDP per person by state, 2021-2025: BEA current-dollar GDP (states, US) and World Bank GDP (Puerto Rico), divided by ACS population.",
+    "federal": "Federal obligations by state from USAspending.gov (place of performance), fiscal_year 2024 and 2025. program is grants_all "
+               "(all grants), medicaid (93.778), snap_nap (SNAP 10.551/10.561, Puerto Rico NAP 10.566), social_security, ssi. "
+               "per_resident, per_medicaid_enrollee and per_snap_nap_household use ACS counts. abbr 'US' = sum of the 50 states and DC.",
+    "gas": "Monthly average retail price of regular gasoline in $ per gallon: pr_regular (DACO, Puerto Rico) and us_regular (EIA, US).",
     "world": "World Bank World Development Indicators, the latest value per country (latest_year) for each indicator: "
              "NY.GDP.PCAP.CD GDP per person (current US$), NY.GNP.PCAP.CD GNI per person (Atlas, US$), NY.GNP.PCAP.PP.CD GNI per person "
              "(PPP, international $), NY.GDP.MKTP.CD and NY.GNP.MKTP.CD totals, SL.TLF.CACT.ZS labor force participation 15+ "
