@@ -1,0 +1,131 @@
+"""Clean the raw downloads into tidy tables: data/processed/*.csv and data/pr_income.duckdb.
+
+Tables
+- states:          one row per year (2021-2025) and place: 50 states, DC, Puerto Rico, US.
+- municipios:      Puerto Rico's 78 municipios, ACS 5-year 2020-2024.
+- states_5y:       the states, Puerto Rico and the US for the same 5-year period.
+- income_brackets: households by income bracket, 2025, every place.
+- world:           latest World Bank value per country and indicator.
+- world_series:    World Bank values 2015-2025.
+
+Run:  python src/build_dataset.py
+"""
+import json
+import pathlib
+
+import duckdb
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "processed"
+ACS = RAW / "acs"
+OUT.mkdir(parents=True, exist_ok=True)
+
+geos = pd.read_csv(ACS / "geos_5y2024.txt", sep="|", dtype=str, usecols=["STUSAB", "GEO_ID", "NAME"])
+NAME = dict(zip(geos.GEO_ID, geos.NAME.str.replace(" Municipio, Puerto Rico", "", regex=False)))
+ABBR = dict(zip(geos.GEO_ID, geos.STUSAB))
+ABBR["0100000US"] = "US"
+
+
+def load(prefix: str, table: str, keep) -> pd.DataFrame:
+    df = pd.read_csv(ACS / f"{prefix}_{table.lower()}.dat", sep="|", dtype={"GEO_ID": str})
+    df = df[df.GEO_ID.map(keep)].set_index("GEO_ID")
+    est = df[[c for c in df.columns if "_E" in c]].apply(pd.to_numeric, errors="coerce")
+    est.columns = [int(c.split("_E")[1]) for c in est.columns]  # line number
+    return est
+
+
+def metrics(prefix: str, keep) -> pd.DataFrame:
+    T = lambda t: load(prefix, t, keep)
+    m = pd.DataFrame(index=T("B01003").index)
+    m["population"] = T("B01003")[1]
+    inc = T("B19001")
+    m["households"] = inc[1]
+    m["median_hh_income"] = T("B19013")[1]
+    moe = pd.read_csv(ACS / f"{prefix}_b19013.dat", sep="|", dtype={"GEO_ID": str}).set_index("GEO_ID")["B19013_M001"]
+    m["median_hh_income_moe"] = pd.to_numeric(moe, errors="coerce")  # 90% margin of error
+    m["mean_hh_income"] = T("B19025")[1] / inc[1]
+    m["per_capita_income"] = T("B19301")[1]
+    # B06011 covers the states; Puerto Rico's equivalent is B06011PR.
+    m["median_personal_income"] = T("B06011")[1].combine_first(T("B06011PR")[1])
+    m["median_earnings"] = T("B20002")[1]
+    m["median_earnings_fulltime"] = T("B20018")[1]
+    m["gini"] = T("B19083")[1]
+    pov = T("B17001")
+    m["people_in_poverty"] = pov[2]
+    m["poverty_rate"] = pov[2] / pov[1] * 100
+    snap = T("B22001")
+    m["snap_nap_pct"] = snap[2] / snap[1] * 100
+    pa = T("B19057")
+    m["cash_assistance_pct"] = pa[2] / pa[1] * 100
+    ssi = T("B19056")
+    m["ssi_pct"] = ssi[2] / ssi[1] * 100
+    med = T("C27007")
+    m["medicaid_pct"] = med[[4, 7, 10, 14, 17, 20]].sum(axis=1) / med[1] * 100
+    emp = T("B23025")
+    m["pop_16plus"] = emp[1]
+    m["lfpr"] = emp[2] / emp[1] * 100
+    m["employment_rate"] = emp[4] / emp[1] * 100
+    m["unemployment_rate"] = emp[5] / emp[3] * 100
+    ed = T("B15003")
+    # The 2025 table has 23 lines (bachelor's on line 20); earlier years have 25 (line 22).
+    first_ba = 20 if ed.columns.max() == 23 else 22
+    m["bachelors_pct"] = ed[[c for c in ed.columns if c >= first_ba]].sum(axis=1) / ed[1] * 100
+    m.insert(0, "name", m.index.map(NAME))
+    return m
+
+
+is_state = lambda g: g == "0100000US" or (g.startswith("0400000US") and len(g) == 11)
+frames = []
+for y in range(2021, 2026):
+    m = metrics(f"1y{y}", is_state)
+    m.insert(0, "year", y)
+    frames.append(m)
+states = pd.concat(frames).reset_index().rename(columns={"GEO_ID": "geo_id"})
+states.insert(2, "abbr", states.geo_id.map(ABBR))
+states.loc[states.abbr == "US", "name"] = "United States"
+
+muni = metrics("5y2024", lambda g: g.startswith("0500000US72")).reset_index().rename(columns={"GEO_ID": "geo_id", "name": "municipio"})
+muni.insert(0, "period", "2020-2024")
+# Same 5-year period for the states, so municipios can be compared with them fairly.
+states5 = metrics("5y2024", is_state).reset_index().rename(columns={"GEO_ID": "geo_id"})
+states5.insert(1, "abbr", states5.geo_id.map(ABBR))
+states5.insert(0, "period", "2020-2024")
+
+b = load("1y2025", "B19001", is_state)
+labels = ["Under $10K", "$10K-15K", "$15K-20K", "$20K-25K", "$25K-30K", "$30K-35K", "$35K-40K", "$40K-45K",
+          "$45K-50K", "$50K-60K", "$60K-75K", "$75K-100K", "$100K-125K", "$125K-150K", "$150K-200K", "$200K+"]
+br = b[list(range(2, 18))]
+br.columns = labels
+brackets = (br.div(b[1], axis=0) * 100).reset_index().melt(id_vars="GEO_ID", var_name="bracket", value_name="pct_households")
+brackets.insert(0, "abbr", brackets.GEO_ID.map(ABBR))
+brackets["bracket_order"] = brackets.bracket.map({l: i for i, l in enumerate(labels)})
+brackets = brackets.drop(columns="GEO_ID").assign(year=2025)
+
+# World Bank
+WB = RAW / "worldbank"
+meta = pd.DataFrame([{"iso3": c["id"], "country": c["name"], "region": c["region"]["value"],
+                      "income_level": c["incomeLevel"]["value"]} for c in json.loads((WB / "countries.json").read_text())])
+meta = meta[meta.region != "Aggregates"]
+rows = []
+for f in WB.glob("*.json"):
+    if f.name == "countries.json":
+        continue
+    for r in json.loads(f.read_text()):
+        if r["value"] is not None:
+            rows.append({"iso3": r["countryiso3code"], "indicator": r["indicator"]["id"], "year": int(r["date"]), "value": r["value"]})
+series = pd.DataFrame(rows).merge(meta, on="iso3")  # drops aggregates such as "World"
+series = series[["iso3", "country", "region", "income_level", "indicator", "year", "value"]].sort_values(["indicator", "iso3", "year"])
+latest = series.sort_values("year").groupby(["iso3", "indicator"]).tail(1).sort_values(["indicator", "value"], ascending=[True, False])
+latest = latest.rename(columns={"year": "latest_year"})
+
+tables = {"states": states, "municipios": muni, "states_5y": states5, "income_brackets": brackets, "world": latest, "world_series": series}
+con = duckdb.connect(str(ROOT / "data" / "pr_income.duckdb"))
+for name, df in tables.items():
+    df = df.round(3)
+    df.to_csv(OUT / f"{name}.csv", index=False)
+    con.register("tmp", df)
+    con.execute(f"create or replace table {name} as select * from tmp")
+    con.unregister("tmp")
+    print(f"{name}: {len(df):,} rows")
+con.close()

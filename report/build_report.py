@@ -1,0 +1,524 @@
+"""Build the LinkedIn report: report/pr_income_report.html -> PDF + page PNGs.
+
+Pages are 1080 x 1350 px (LinkedIn document/carousel size). Every number on a
+page is computed here from data/pr_income.duckdb, so rerunning after a data
+refresh updates the report.
+
+Run:  python report/build_report.py   (needs Google Chrome for the PDF)
+"""
+import html
+import pathlib
+import shutil
+import subprocess
+
+import duckdb
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "report"
+con = duckdb.connect(str(ROOT / "data" / "pr_income.duckdb"), read_only=True)
+sql = lambda q: con.sql(q).df()
+
+# Palette (newspaper graphics desk), shared with the Puerto Rico power report:
+# Puerto Rico in claret, the US in teal, other states in a muted tone.
+BG, INK, INK2, RULE = "#ffe3dc", "#1a1817", "#5a4e4a", "#e8c3b8"
+PR, US, PALE, OTHER = "#990f3d", "#0d7680", "#f2b8a8", "#c9a59b"
+W = 952  # chart width inside a page (1080 - 2 * 64 margin)
+
+esc = html.escape
+
+
+def fmt(v, d=0):
+    return f"{v:,.{d}f}"
+
+
+money = lambda v: f"${v:,.0f}"
+pct = lambda v, d=1: f"{v:.{d}f}%"
+
+# ---------- svg helpers ----------
+def scale(v, d0, d1, r0, r1):
+    return r0 + (v - d0) / (d1 - d0) * (r1 - r0)
+
+
+def svg(w, h, body):
+    return f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
+
+
+def text(x, y, s, size=20, fill=INK, anchor="start", weight=400, extra="", halo=BG):
+    # The halo is a separate copy drawn underneath, not paint-order CSS: some PDF viewers
+    # ignore paint-order and draw the stroke over the letters, which makes them unreadable.
+    attrs = (f'x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+             f'font-weight="{weight}" {extra}')
+    under = (f'<text {attrs} fill="{halo}" stroke="{halo}" stroke-width="4" stroke-linejoin="round" '
+             f'aria-hidden="true">{esc(str(s))}</text>') if halo else ""
+    return under + f'<text {attrs} fill="{fill}">{esc(str(s))}</text>'
+
+
+def yaxis(x0, x1, ys, ticks, label_fmt, y_of):
+    out = ""
+    for t in ticks:
+        y = y_of(t)
+        out += f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="{2 if t == 0 else 1}"/>'
+        out += text(x0, y - 8, label_fmt(t), 18, INK2)
+    return out
+
+
+# ---------- data ----------
+YEAR = 2025
+s_all = sql("select * from states order by year")
+st = s_all[s_all.year == YEAR].set_index("abbr")
+NAMES = st.name.to_dict() | {"US": "US average", "DC": "Washington DC"}
+states = st.drop(index=["US", "PR"])             # 50 states and DC
+pr, us = st.loc["PR"], st.loc["US"]
+
+
+def extreme(col, high=True):
+    k = states[col].idxmax() if high else states[col].idxmin()
+    return k, states.at[k, col]
+
+
+rich_k, rich_v = extreme("median_hh_income")
+poor_k, poor_v = extreme("median_hh_income", False)
+n_below = lambda col: int((states[col] < pr[col]).sum())   # states below Puerto Rico
+trend = s_all[s_all.abbr.isin(["PR", "US"])].pivot(index="year", columns="abbr", values="median_hh_income")
+ratio = trend.PR / trend.US * 100
+br = sql(f"select abbr, bracket, bracket_order, pct_households from income_brackets where year = {YEAR} and abbr in ('PR', 'US')")
+muni = sql("select * from municipios order by median_hh_income desc").set_index("municipio")
+s5 = sql("select * from states_5y").set_index("abbr")
+world = sql("select * from world")
+wser = sql("select * from world_series where iso3 = 'PRI'")
+wb = lambda ind, iso: world[(world.indicator == ind) & (world.iso3 == iso)].value.iloc[0]
+pr_gdp = wser[(wser.indicator == "NY.GDP.PCAP.CD") & (wser.year == YEAR)].value.iloc[0]
+pr_gni = wser[(wser.indicator == "NY.GNP.PCAP.CD") & (wser.year == YEAR)].value.iloc[0]
+
+
+def world_rank(ind, iso="PRI"):
+    d = world[(world.indicator == ind) & (world.latest_year >= YEAR - 2)].sort_values("value", ascending=False).reset_index(drop=True)
+    return int(d.index[d.iso3 == iso][0]) + 1, len(d), d
+
+
+# ---------- chart helpers ----------
+def ranked(rows, fmt_v, maxv, gap_after=None):
+    """rows: list of (label, value, kind) where kind is PR, US or other."""
+    out = ""
+    for i, (lab, v, kind) in enumerate(rows):
+        c = {"PR": PR, "US": US}.get(kind, OTHER)
+        cls = " hl" if kind in ("PR", "US") else ""
+        out += (f'<div class="rk{cls}"><span>{esc(lab)}</span><i><b style="width:{v / maxv * 100:.1f}%;background:{c}"></b></i>'
+                f'<em>{esc(fmt_v(v))}</em></div>')
+        if gap_after is not None and i == gap_after:
+            out += '<div class="rk gap"><span>…</span><i></i><em></em></div>'
+    return f'<div class="ranks">{out}</div>'
+
+
+def state_rows(col, keys):
+    rows = sorted(((NAMES[k], st.at[k, col], k if k in ("PR", "US") else "o") for k in keys), key=lambda r: -r[1])
+    return rows
+
+
+def top_bottom(col, n_top, n_bottom):
+    d = states[col].sort_values(ascending=False)
+    keys = list(d.index[:n_top]) + list(d.index[-n_bottom:]) + ["US", "PR"]
+    rows = state_rows(col, keys)
+    # place the "..." break after the last of the top group
+    last_top = NAMES[d.index[n_top - 1]]
+    return rows, [r[0] for r in rows].index(last_top)
+
+
+def grouped_bars(cats, a, b, h, ymax, ticks, tick_fmt, val_fmt):
+    left, right, top, bot = 0, W, 30, h - 64
+    ys = lambda v: scale(v, 0, ymax, bot, top)
+    body = yaxis(left, right, ys, ticks, tick_fmt, ys)
+    n = len(cats); slot = (right - 50) / n; bw = slot * 0.36
+    for i, cat in enumerate(cats):
+        x = 50 + i * slot + slot * 0.1
+        for j, (vals, c) in enumerate(((a, PR), (b, US))):
+            v = vals[i]; bx = x + j * (bw + 5); by = ys(v)
+            body += f'<path d="M{bx:.1f},{bot} V{by + 4:.1f} q0,-4 4,-4 h{bw - 8:.1f} q4,0 4,4 V{bot} Z" fill="{c}"/>'
+            body += text(bx + bw / 2, by - 10, val_fmt(v), 18, INK, "middle", 700 if j == 0 else 400)
+        for k, ln in enumerate(cat.split("\n")):
+            body += text(x + bw + 2, h - 36 + k * 22, ln, 18, INK2, "middle")
+    return svg(W, h, body)
+
+
+def line_years(series, colors, labels, h, ymax, ticks, tick_fmt):
+    left, right, top, bot = 110, W - 190, 30, h - 40
+    years = list(series[0].index)
+    xs = lambda y: scale(y, years[0], years[-1], left, right)
+    ys = lambda v: scale(v, 0, ymax, bot, top)
+    body = yaxis(0, right + 20, ys, ticks, tick_fmt, ys)
+    for y in years:
+        body += text(xs(y), h - 8, y, 18, INK2, "middle")
+    for s, c, lab in zip(series, colors, labels):
+        pts = " ".join(f"{xs(y):.1f},{ys(v):.1f}" for y, v in s.items())
+        body += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
+        for y, v in s.items():
+            body += f'<circle cx="{xs(y):.1f}" cy="{ys(v):.1f}" r="6" fill="{c}"/>'
+            body += text(xs(y), ys(v) - 16, money(v), 17, INK, "middle", 700 if y == years[-1] else 400)
+        body += text(xs(years[-1]) + 18, ys(s.iloc[-1]) + 7, lab, 20, c, weight=700)
+    return svg(W, h, body)
+
+
+def scatter(df, x, y, h, xr, yr, xt, yt, xf, yf, label_keys):
+    left, right, top, bot = 70, W - 30, 20, h - 50
+    xs = lambda v: scale(v, xr[0], xr[1], left, right)
+    ys = lambda v: scale(v, yr[0], yr[1], bot, top)
+    body = ""
+    for t in yt:
+        body += f'<line x1="{left}" x2="{right}" y1="{ys(t):.1f}" y2="{ys(t):.1f}" stroke="{RULE}" stroke-width="{2 if t == yr[0] else 1}"/>'
+        body += text(left - 10, ys(t) + 6, yf(t), 17, INK2, "end")
+    for t in xt:
+        body += text(xs(t), h - 18, xf(t), 17, INK2, "middle")
+    for k, r in df.iterrows():
+        c = PR if k == "PR" else (US if k == "US" else OTHER)
+        rad = 11 if k in ("PR", "US") else 7
+        body += f'<circle cx="{xs(r[x]):.1f}" cy="{ys(r[y]):.1f}" r="{rad}" fill="{c}" stroke="{BG}" stroke-width="1.5"/>'
+    for k, (dx, dy, anchor) in label_keys.items():
+        r = df.loc[k]
+        body += text(xs(r[x]) + dx, ys(r[y]) + dy, NAMES[k], 18 if k not in ("PR", "US") else 21,
+                     {"PR": PR, "US": US}.get(k, INK2), anchor, 800 if k in ("PR", "US") else 400)
+    return svg(W, h, body)
+
+
+def compare(rows, maxv, fmt_v):
+    """rows: (label, value, kind). Short horizontal bars for a small panel."""
+    out = ""
+    for lab, v, kind in rows:
+        c = {"PR": PR, "US": US}.get(kind, OTHER)
+        out += f'<div class="bar2"><span>{esc(lab)}</span><i><b style="width:{max(v / maxv * 100, .6):.1f}%;background:{c}"></b></i><em>{esc(fmt_v(v))}</em></div>'
+    return out
+
+
+# ---------- pages ----------
+pages = []
+footer = lambda src: f'<footer><span>{src}</span><span>Eduardo Bonilla · Puerto Rico income, {YEAR} data</span></footer>'
+
+
+def page(body, src, cls=""):
+    pages.append(f'<section class="page {cls}">{body}{footer(src)}</section>')
+
+
+def takeaway(txt):
+    return f'<div class="take"><b>What this means</b>{txt}</div>'
+
+
+ACS_SRC = f"Source: U.S. Census Bureau, American Community Survey {YEAR} 1-year estimates (Puerto Rico Community Survey for Puerto Rico)"
+
+# 1 cover
+page(f"""
+<div class="kicker">Puerto Rico income: an executive summary from public data</div>
+<h1>The typical Puerto Rico household earns about a third of the US median, and half of what households in the poorest state earn</h1>
+<div class="kpis">
+  <div><b>{money(pr.median_hh_income)}</b><span>median household income in {YEAR}</span><small>US {money(us.median_hh_income)}; poorest state, {NAMES[poor_k]}, {money(poor_v)}</small></div>
+  <div><b>{pr.poverty_rate:.0f}%</b><span>of people live below the federal poverty line</span><small>US {us.poverty_rate:.0f}%; highest state, {NAMES[extreme('poverty_rate')[0]]}, {extreme('poverty_rate')[1]:.0f}%</small></div>
+  <div><b>{pr.snap_nap_pct:.0f}%</b><span>of households received food assistance (NAP)</span><small>US {us.snap_nap_pct:.0f}% (SNAP); highest state {extreme('snap_nap_pct')[1]:.0f}%</small></div>
+  <div><b>{pr.lfpr:.0f}%</b><span>of adults 16 and over are working or looking for work</span><small>US {us.lfpr:.0f}%; lowest state, {NAMES[extreme('lfpr', False)[0]]}, {extreme('lfpr', False)[1]:.0f}%</small></div>
+</div>
+<div class="toc">
+  <div><b>Income</b>Every way of measuring income against the 50 states and DC, how income is spread, and the trend since 2021</div>
+  <div><b>Safety net and work</b>Poverty, food and health assistance, and how many adults are in the labor force</div>
+  <div><b>Context</b>College degrees, the 78 municipios, and how Puerto Rico compares with countries around the world</div>
+</div>""", f"Sources: U.S. Census Bureau (ACS and Puerto Rico Community Survey, {YEAR}) and World Bank. Full list on the last page. All figures are medians, averages or shares, so places of any size compare fairly.", "cover")
+
+# 2 median household income vs states
+rows, gap = top_bottom("median_hh_income", 8, 10)
+page(f"""
+<div class="kicker">Income · against the states</div>
+<h2>Puerto Rico's median household income is {pr.median_hh_income / poor_v * 100:.0f}% of the poorest state's</h2>
+<p class="dek">Median household income, {YEAR}: half of households earn more, half earn less. The eight highest and ten lowest of the 50 states and DC, with Puerto Rico and the US.</p>
+{ranked(rows, money, rich_v * 1.02, gap)}
+{takeaway(f"The gap between the highest, {NAMES[rich_k]} ({money(rich_v)}), and the lowest state, {NAMES[poor_k]} ({money(poor_v)}), is about {rich_v / poor_v:.1f} to 1. Puerto Rico sits far below both: a typical household earns {money(poor_v - pr.median_hh_income)} a year less than a typical household in {NAMES[poor_k]}, and {money(us.median_hh_income - pr.median_hh_income)} less than one in the US overall.")}""",
+     f"{ACS_SRC}, table B19013. Each place's estimate has a margin of error; Puerto Rico's is ±{money(pr.median_hh_income_moe)} (90% confidence).")
+
+# 3 measures: per person fairness
+measures = [("Median household income", "median_hh_income"), ("Average household income", "mean_hh_income"),
+            ("Income per person (per capita)", "per_capita_income"), ("Median personal income", "median_personal_income"),
+            ("Median earnings, full-time workers", "median_earnings_fulltime")]
+mrows = ""
+for lab, col in measures:
+    r = pr[col] / us[col] * 100
+    mrows += (f'<div class="ms"><span>{lab}</span><em class="p">{money(pr[col])}</em><em>{money(us[col])}</em><em>{money(st.at[poor_k, col])}</em>'
+              f'<i><b style="width:{r:.1f}%"></b><u>{r:.0f}%</u></i></div>')
+page(f"""
+<div class="kicker">Income · five ways to measure it</div>
+<h2>Measured per person or per full-time worker, the gap narrows, but Puerto Rico stays below half the US level</h2>
+<p class="dek">{YEAR} figures. The bar shows Puerto Rico as a share of the US figure. Per person measures remove the effect of household size, which makes them the fairest comparison between places.</p>
+<div class="mtab"><div class="ms head"><span></span><em class="p">Puerto Rico</em><em>US</em><em>{NAMES[poor_k]}</em><i>Puerto Rico as % of US</i></div>{mrows}</div>
+<div class="row3">
+  <div><b>{pr.mean_hh_income / pr.median_hh_income:.2f}x</b>average over median household income in Puerto Rico, against {us.mean_hh_income / us.median_hh_income:.2f}x in the US. A wider gap means income is more concentrated at the top</div>
+  <div><b>{pr.gini:.3f}</b>Gini index of income inequality in Puerto Rico, higher than every state (highest state: {NAMES[extreme('gini')[0]]}, {extreme('gini')[1]:.3f})</div>
+  <div><b>{pr.per_capita_income / st.at[poor_k, 'per_capita_income'] * 100:.0f}%</b>Puerto Rico's income per person as a share of {NAMES[poor_k]}'s, the lowest of the states</div>
+</div>""",
+     f"{ACS_SRC}, tables B19013, B19025, B19301, B06011 (B06011PR for Puerto Rico), B20018, B19083. Average household income = aggregate income / households. Gini: 0 = everyone has the same income, 1 = one household has it all.")
+
+# 4 distribution
+groups = [("Under\n$10K", [0]), ("$10K to\n$25K", [1, 2, 3]), ("$25K to\n$50K", [4, 5, 6, 7, 8]), ("$50K to\n$75K", [9, 10]),
+          ("$75K to\n$100K", [11]), ("$100K to\n$150K", [12, 13]), ("$150K to\n$200K", [14]), ("$200K\nor more", [15])]
+bp = br.pivot(index="bracket_order", columns="abbr", values="pct_households")
+ga = [bp.loc[ix, "PR"].sum() for _, ix in groups]; gb = [bp.loc[ix, "US"].sum() for _, ix in groups]
+under25_pr, under25_us = sum(ga[:2]), sum(gb[:2])
+over100_pr, over100_us = sum(ga[5:]), sum(gb[5:])
+page(f"""
+<div class="kicker">Income · how it is spread</div>
+<h2>{under25_pr:.0f}% of Puerto Rico households live on less than $25,000 a year, against {under25_us:.0f}% in the US</h2>
+<p class="dek">Share of households by yearly income, {YEAR}. Each pair of bars adds up to 100% across the chart.</p>
+<div class="chart">{grouped_bars([g for g, _ in groups], ga, gb, 600, 40, [0, 10, 20, 30, 40], lambda t: f"{t}%", lambda v: f"{v:.0f}%")}</div>
+<div class="legend"><i style="background:{PR}"></i>Puerto Rico <i style="background:{US}"></i>US</div>
+{takeaway(f"Almost one in {round(100 / ga[0])} Puerto Rico households ({ga[0]:.0f}%) reported less than $10,000 for the year, about {ga[0] / gb[0]:.0f} times the US share. At the other end, {over100_pr:.0f}% earned $100,000 or more, against {over100_us:.0f}% in the US. Puerto Rico has a higher-income group, but it is small.")}""",
+     f"{ACS_SRC}, table B19001. Household income includes wages, self-employment, Social Security, pensions, public assistance and other cash income, before taxes.")
+
+# 5 poverty
+rows = state_rows("poverty_rate", list(states.poverty_rate.sort_values(ascending=False).index[:10]) + ["US", "PR"])
+page(f"""
+<div class="kicker">Safety net · poverty</div>
+<h2>{pr.poverty_rate:.0f}% of Puerto Rico residents live in poverty, about twice the rate of any state</h2>
+<p class="dek">Share of people below the federal poverty line, {YEAR}. The ten states with the highest rates, with Puerto Rico and the US.</p>
+{ranked(rows, pct, pr.poverty_rate * 1.02)}
+<div class="row3">
+  <div><b>{pr.poverty_rate / us.poverty_rate:.1f}x</b>the US poverty rate</div>
+  <div><b>{fmt(pr.people_in_poverty / 1e6, 2)} million</b>people in Puerto Rico below the line</div>
+  <div><b>{pr.poverty_rate / extreme('poverty_rate')[1]:.1f}x</b>the rate of the highest state, {NAMES[extreme('poverty_rate')[0]]}</div>
+</div>
+{takeaway("The Census Bureau's poverty thresholds are the same dollar amounts everywhere, Puerto Rico included, so they do not adjust for local living costs. The federal index used to compare living costs between states (BEA Regional Price Parities) does not cover Puerto Rico, so this report compares incomes in plain dollars.")}""",
+     f"{ACS_SRC}, table B17001. Poverty status uses the Census Bureau's official thresholds, which vary by family size and age, not by place.")
+
+# 6 safety net
+nk, nv = extreme("snap_nap_pct"); mk, mv = extreme("medicaid_pct"); ck, cv = extreme("cash_assistance_pct")
+page(f"""
+<div class="kicker">Safety net · public assistance</div>
+<h2>Close to half of Puerto Rico households get food assistance, more than twice the share in any state</h2>
+<p class="dek">{YEAR}. Puerto Rico, the state with the highest share, and the US average for each program.</p>
+<div class="panels">
+  <div class="pair"><h3>Households receiving food assistance (NAP in Puerto Rico, SNAP in the states)</h3>
+    {compare([("Puerto Rico", pr.snap_nap_pct, "PR"), (NAMES[nk], nv, "o"), ("US", us.snap_nap_pct, "US")], 50, lambda v: pct(v, 0))}</div>
+  <div class="pair"><h3>People covered by Medicaid or other means-tested public health insurance</h3>
+    {compare([("Puerto Rico", pr.medicaid_pct, "PR"), (NAMES[mk], mv, "o"), ("US", us.medicaid_pct, "US")], 50, lambda v: pct(v, 0))}</div>
+  <div class="pair"><h3>Households with cash public assistance income</h3>
+    {compare([("Puerto Rico", pr.cash_assistance_pct, "PR"), (NAMES[ck], cv, "o"), ("US", us.cash_assistance_pct, "US")], 50, lambda v: pct(v, 1))}</div>
+  <div class="pair"><h3>Households with Supplemental Security Income (SSI)</h3>
+    {compare([("Puerto Rico", pr.ssi_pct, "PR"), (NAMES[extreme('ssi_pct')[0]], extreme('ssi_pct')[1], "o"), ("US", us.ssi_pct, "US")], 50, lambda v: pct(v, 1))}</div>
+</div>
+{takeaway(f"Use of food and health assistance tracks the income gap. The programs are not identical: Puerto Rico's food program (NAP) is a fixed federal block grant with its own eligibility rules, unlike SNAP in the states, and federal SSI is generally not available to Puerto Rico residents, which is why that share is near zero ({pr.ssi_pct:.1f}%). Puerto Rico instead has a smaller local program for aged, blind and disabled residents (AABD).")}""",
+     f"{ACS_SRC}, tables B22001, C27007, B19057, B19056. Program rules: USDA Food and Nutrition Service (NAP summary) and Social Security Administration (SSI).")
+
+# 7 work
+lk, lv = extreme("lfpr", False)
+rows = state_rows("lfpr", list(states.lfpr.sort_values().index[:9]) + list(states.lfpr.sort_values().index[-2:]) + ["US", "PR"])
+page(f"""
+<div class="kicker">Work · labor force</div>
+<h2>Fewer than half of Puerto Rico adults are working or looking for work, the lowest rate anywhere in the US</h2>
+<p class="dek">Labor force participation, {YEAR}: share of people 16 and over who have a job or are looking for one. The nine lowest states, the two highest, Puerto Rico and the US.</p>
+{ranked(rows, pct, 75, gap_after=2)}
+<div class="row3">
+  <div><b>{pr.lfpr:.1f}%</b>in the labor force in Puerto Rico, against {us.lfpr:.1f}% in the US</div>
+  <div><b>{pr.employment_rate:.1f}%</b>of adults 16+ have a job, against {us.employment_rate:.1f}% in the US</div>
+  <div><b>{pr.unemployment_rate:.1f}%</b>unemployment, against {us.unemployment_rate:.1f}% in the US</div>
+</div>
+{takeaway(f"The bigger gap is in participation, not unemployment: if Puerto Rico had the US share of adults at work, about {fmt(round((us.employment_rate - pr.employment_rate) / 100 * pr.pop_16plus, -4) / 1000)},000 more people would have jobs (a rough estimate from the two employment rates). Possible reasons, not measured here, include an older population, migration of working-age adults to the states, and informal work that surveys miss.")}""",
+     f"{ACS_SRC}, table B23025. Unemployment = unemployed / civilian labor force. Jobs estimate = (US employment rate minus Puerto Rico's) times Puerto Rico's population 16 and over.")
+
+# 8 education
+sim = states[(states.bachelors_pct - pr.bachelors_pct).abs() <= 2]
+page(f"""
+<div class="kicker">Context · college degrees</div>
+<h2>Puerto Rico has a larger share of college graduates than {n_below('bachelors_pct')} states, yet the lowest income of all</h2>
+<p class="dek">Each dot is a state, {YEAR}: share of adults 25+ with a bachelor's degree or higher (across) and median household income (up). More graduates goes with higher income; Puerto Rico sits far below that pattern.</p>
+<div class="chart">{scatter(st, "bachelors_pct", "median_hh_income", 430, (20, 70), (0, 120000), [20, 30, 40, 50, 60, 70], [0, 30000, 60000, 90000, 120000],
+                         lambda t: f"{t}%", lambda t: f"${t // 1000:.0f}K",
+                         {"PR": (16, 7, "start"), "US": (-16, -10, "end"), "DC": (-14, -12, "end"), "MS": (12, 22, "start"),
+                          "WV": (-12, -10, "end"), "MA": (14, 6, "start"), "NJ": (0, -16, "middle")})}</div>
+<div class="row3">
+  <div><b>{pr.bachelors_pct:.1f}%</b>of Puerto Rico adults 25+ hold a bachelor's degree or higher; US {us.bachelors_pct:.1f}%</div>
+  <div><b>${sim.median_hh_income.min() // 1000:.0f}K+</b>median income in each of the {len(sim)} states within 2 points of Puerto Rico's degree share</div>
+  <div><b>{money(pr.median_earnings_fulltime)}</b>median pay of a full-time worker in Puerto Rico; US {money(us.median_earnings_fulltime)}</div>
+</div>
+{takeaway("Education levels alone do not explain the gap: states with a similar share of graduates have more than twice Puerto Rico's median income. This shows a pattern, not a cause; lower pay and the low share of adults in the labor force (previous page) fit the data better.")}""",
+     f"{ACS_SRC}, tables B15003 and B19013.")
+
+# 9 trend
+page(f"""
+<div class="kicker">Income · trend</div>
+<h2>Puerto Rico's median household income grew faster than the US median since 2021, closing a small part of the gap</h2>
+<p class="dek">Median household income by survey year. Each year is in that year's dollars, so both lines include inflation. Puerto Rico's share of the US median does not depend on it.</p>
+<div class="chart">{line_years([trend.US, trend.PR], [US, PR], ["United States", "Puerto Rico"], 440, 100000, [0, 25000, 50000, 75000, 100000], lambda t: f"${t // 1000:.0f}K")}</div>
+<div class="row3">
+  <div><b>+{(trend.PR.iloc[-1] / trend.PR.iloc[0] - 1) * 100:.0f}%</b>growth in Puerto Rico's median, {trend.index[0]} to {trend.index[-1]}</div>
+  <div><b>+{(trend.US.iloc[-1] / trend.US.iloc[0] - 1) * 100:.0f}%</b>growth in the US median over the same years</div>
+  <div><b>{ratio.iloc[0]:.0f}% → {ratio.iloc[-1]:.0f}%</b>Puerto Rico's median as a share of the US median</div>
+</div>
+{takeaway(f"At that pace the gap closes slowly: Puerto Rico gained about {ratio.iloc[-1] - ratio.iloc[0]:.0f} points on the US in {trend.index[-1] - trend.index[0]} years. In dollars the gap still widened, from {money(trend.US.iloc[0] - trend.PR.iloc[0])} to {money(trend.US.iloc[-1] - trend.PR.iloc[-1])}, because the US starts from a much higher base. Four years is a short window, so this is a trend to watch, not a settled turn.")}""",
+     f"Source: U.S. Census Bureau, ACS and Puerto Rico Community Survey 1-year estimates, {trend.index[0]} to {trend.index[-1]}, table B19013. 2020 is not included because the Census Bureau did not release standard 1-year estimates for it.")
+
+# 10 municipios
+mk_top = muni.head(10); mk_bot = muni.tail(10).iloc[::-1]
+mx = muni.median_hh_income.max()
+page(f"""
+<div class="kicker">Context · the 78 municipios</div>
+<h2>Even Guaynabo, the highest-income municipio, is below the median of the poorest state</h2>
+<p class="dek">Median household income by municipio, 2020 to 2024 (five-year estimates, needed for areas this small). The ten highest and the ten lowest.</p>
+<div class="duo">
+  <div class="pair"><h3>Highest</h3>{''.join(f'<div class="hb"><span>{esc(k)}</span><i><b style="width:{v / mx * 100:.1f}%;background:{PR}"></b></i><em>{money(v)}</em></div>' for k, v in mk_top.median_hh_income.items())}</div>
+  <div class="pair"><h3>Lowest</h3>{''.join(f'<div class="hb"><span>{esc(k)}</span><i><b style="width:{v / mx * 100:.1f}%;background:{PALE}"></b></i><em>{money(v)}</em></div>' for k, v in mk_bot.median_hh_income.items())}</div>
+</div>
+<div class="row3">
+  <div><b>{muni.median_hh_income.max() / muni.median_hh_income.min():.1f}x</b>gap between {muni.index[0]} ({money(muni.median_hh_income.max())}) and {muni.index[-1]} ({money(muni.median_hh_income.min())})</div>
+  <div><b>{money(s5.at['MS', 'median_hh_income'])}</b>{NAMES['MS']}'s median over the same five years, above every municipio</div>
+  <div><b>{int(muni.median_hh_income.rank(ascending=False)['San Juan'])}th</b>San Juan's rank of 78 ({money(muni.at['San Juan', 'median_hh_income'])}); the higher-income suburbs around it lead the list</div>
+</div>
+{takeaway(f"The highest-income municipios ring San Juan, where jobs in government, health, finance and professional services concentrate (an inference from their location, not from this data). The lowest are mostly in the central mountains and the southwest, where poverty passes 50%: {muni.poverty_rate.gt(50).sum()} of 78 municipios have a poverty rate above 50%.")}""",
+     "Source: U.S. Census Bureau, Puerto Rico Community Survey 2020-2024 5-year estimates, table B19013, by municipio (county equivalent). Five-year figures are averaged over the period and are not comparable with the 1-year figures on other pages.")
+
+# 11 world income
+keep = ["USA", "DEU", "CAN", "ESP", "PRT", "PAN", "URY", "CHL", "PRI", "CRI", "DOM", "MEX", "COL", "JAM"]
+r_gni, n_gni, d_gni = world_rank("NY.GNP.PCAP.PP.CD")
+sel = d_gni[d_gni.iso3.isin(keep)]
+wrows = [(("Puerto Rico" if i == "PRI" else c.replace(", Rep.", "")), v, "PR" if i == "PRI" else ("US" if i == "USA" else "o")) for i, c, v in zip(sel.iso3, sel.country, sel.value)]
+gdp_t = wser[(wser.indicator == "NY.GDP.MKTP.CD") & (wser.year == YEAR)].value.iloc[0]
+gni_t = wser[(wser.indicator == "NY.GNP.MKTP.CD") & (wser.year == YEAR)].value.iloc[0]
+wlevel = world[world.iso3 == "PRI"].income_level.iloc[0]
+page(f"""
+<div class="kicker">Context · the world</div>
+<h2>Against other countries, Puerto Rico ranks {r_gni} of {n_gni} in income per person, close to Chile and Uruguay</h2>
+<p class="dek">Gross national income (GNI) per person, {YEAR}, adjusted for differences in prices between countries (PPP, international dollars). Selected countries.</p>
+{ranked(wrows, money, sel.value.max() * 1.02)}
+<div class="row3 two">
+  <div><b>{money(pr_gdp)}</b>GDP per person: the value of everything produced in Puerto Rico</div>
+  <div><b>{(1 - gni_t / gdp_t) * 100:.0f}% of GDP</b>is paid out as income to owners and lenders outside Puerto Rico (GDP minus GNI), which is why GNI per person is lower: {money(pr_gni)}</div>
+</div>
+{takeaway(f"The World Bank classifies Puerto Rico as {wlevel.lower()}, above most of Latin America and the Caribbean but well below the US. Much of the GDP gap is likely profit of foreign-owned manufacturers, mainly pharmaceuticals, booked on the island (an inference; this data does not break it down).")}""",
+     f"Source: World Bank, World Development Indicators: NY.GNP.PCAP.PP.CD, NY.GDP.PCAP.CD, NY.GNP.PCAP.CD, NY.GDP.MKTP.CD, NY.GNP.MKTP.CD. Rank among {n_gni} countries and territories with data for {YEAR - 2} or later.")
+
+# 12 world labor force
+r_l, n_l, d_l = world_rank("SL.TLF.CACT.ZS")
+keep_l = ["USA", "DOM", "JAM", "CAN", "MEX", "DEU", "GBR", "ESP", "CRI", "CUB", "GRC", "ITA", "PRI"]
+sel = pd.concat([d_l[d_l.iso3.isin(keep_l)], d_l.tail(3)])
+lrows = [(("Puerto Rico" if i == "PRI" else c.replace(", Rep.", "")), v, "PR" if i == "PRI" else ("US" if i == "USA" else "o")) for i, c, v in zip(sel.iso3, sel.country, sel.value)]
+page(f"""
+<div class="kicker">Context · the world</div>
+<h2>Puerto Rico's labor force participation is among the lowest in the world: {r_l} of {n_l}</h2>
+<p class="dek">Share of people 15 and over working or looking for work, {YEAR}, International Labour Organization modeled estimates. Selected countries and the three lowest.</p>
+{ranked(lrows, pct, 75, gap_after=len(lrows) - 4)}
+{takeaway(f"Only {n_l - r_l} of {n_l} countries and territories with data have a lower rate, among them Yemen and Djibouti. Italy ({wb('SL.TLF.CACT.ZS', 'ITA'):.0f}%) and Greece ({wb('SL.TLF.CACT.ZS', 'GRC'):.0f}%), among the lowest in Europe, are both above Puerto Rico. This uses the ILO's age 15+ definition, so the Puerto Rico figure ({wb('SL.TLF.CACT.ZS', 'PRI'):.1f}%) differs from the Census figure ({pr.lfpr:.1f}%, age 16+) on page 7.")}""",
+     "Source: World Bank, World Development Indicators, SL.TLF.CACT.ZS (ILO modeled estimate).")
+
+# 13 summary
+page(f"""
+<div class="kicker">Summary</div>
+<h2>Five things to take away</h2>
+<ol class="sum">
+  <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
+  <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. Income is also more unequal than in any state.</div></li>
+  <li><div><b>The safety net carries more weight.</b> {pr.poverty_rate:.0f}% of residents are in poverty, {pr.snap_nap_pct:.0f}% of households get food assistance and {pr.medicaid_pct:.0f}% of people have Medicaid-type coverage, under program rules that differ from the states.</div></li>
+  <li><div><b>Too few adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US, lower than every state and almost every country.</div></li>
+  <li><div><b>Degrees do not close the gap.</b> {pr.bachelors_pct:.0f}% of adults have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
+</ol>""", "Figures from the pages above. Sources and definitions on the next page.")
+
+# 14 sources
+page(f"""
+<div class="kicker">Sources and method</div>
+<h2>All figures come from public data and can be rebuilt with one script</h2>
+<div class="src">
+  <div><h3>U.S. Census Bureau</h3>
+  <p><b>American Community Survey (ACS), 1-year estimates, 2021 to {YEAR}.</b> Income, poverty, assistance, health coverage, labor force and education for the 50 states, DC and the US. Table-based summary files, www2.census.gov/programs-surveys/acs/summary_file</p>
+  <p><b>Puerto Rico Community Survey (PRCS).</b> The ACS as run in Puerto Rico, same questions and methods, published in the same files. 1-year estimates for the island and 2020-2024 5-year estimates for the 78 municipios.</p></div>
+  <div><h3>World Bank</h3>
+  <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) for every country. api.worldbank.org</p>
+  <h3 style="margin-top:22px">Program rules</h3>
+  <p>USDA Food and Nutrition Service, Nutrition Assistance Program for Puerto Rico. Social Security Administration, SSI eligibility in the territories.</p></div>
+</div>
+<h3 class="sub">Terms used</h3>
+<ul>
+  <li><b>Median household income:</b> the middle value; half of households earn more. <b>Average (mean):</b> total income divided by households, pulled up by high earners. <b>Per capita:</b> total income divided by all residents.</li>
+  <li><b>Income</b> is cash income before taxes, from all sources, as reported by residents. It does not include the value of non-cash help such as food assistance or health coverage.</li>
+  <li><b>Poverty line:</b> the official federal thresholds, the same in Puerto Rico and the states. <b>Labor force participation:</b> share of people 16+ (Census) or 15+ (ILO) working or looking for work.</li>
+  <li>Survey figures carry margins of error. Differences of a point or two between states may not be meaningful; the Puerto Rico gaps in this report are far larger than the margins. Statements marked as inferences are interpretation, not measured by this data.</li>
+</ul>
+<h3 class="sub">How it was built</h3>
+<p class="note">Python (pandas, DuckDB) pipeline and analysis, built with Claude Code as a pair programmer. I set the questions and checked the figures against the source tables. The repository also includes a tool where Claude answers plain-English questions by writing and running SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-income-analysis</p>
+""", f"Data downloaded December 2026. Report generated by report/build_report.py.")
+
+CSS = f"""
+@page{{size:1080px 1350px;margin:0}}
+*{{box-sizing:border-box;margin:0}}
+body{{background:{BG};color:{INK};font-family:'Libre Franklin',Inter,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.page{{width:1080px;height:1350px;padding:64px 64px 30px;position:relative;overflow:hidden;page-break-after:always;background:{BG};display:flex;flex-direction:column;gap:22px}}
+.kicker{{font-size:20px;font-weight:700;color:{PR};border-top:6px solid {INK};padding-top:16px;width:100%}}
+h1{{font-size:68px;line-height:1.04;letter-spacing:-.02em;font-weight:800}}
+h2{{font-size:44px;line-height:1.08;letter-spacing:-.02em;font-weight:800}}
+h3{{font-size:21px;font-weight:700}}
+.sub{{margin-top:6px;border-bottom:1px solid {RULE};padding-bottom:6px}}
+.lede{{font-size:25px;line-height:1.45;color:{INK2};max-width:900px}}
+.dek{{font-size:22px;line-height:1.45;color:{INK2}}}
+.note{{font-size:20px;line-height:1.5;color:{INK2}}}
+.chart svg{{display:block;width:100%;height:auto;font-family:inherit}}
+.kpis{{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid {INK}}}
+.kpis div{{padding:26px 22px 26px 0;border-bottom:1px solid {RULE};display:flex;flex-direction:column;gap:6px}}
+.kpis div:nth-child(odd){{border-right:1px solid {RULE}}}.kpis div:nth-child(even){{padding-left:28px}}
+.kpis b{{font-size:76px;line-height:1;letter-spacing:-.03em;color:{PR};font-weight:800}}
+.kpis span{{font-size:22px;font-weight:600}}.kpis small{{font-size:19px;color:{INK2}}}
+.toc{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:auto}}
+.toc div{{font-size:19px;line-height:1.4;color:{INK2};border-top:2px solid {PR};padding-top:10px}}.toc b{{display:block;color:{INK};font-size:22px}}
+.row3{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto;border-top:2px solid {INK};padding-top:18px}}
+.row3.two{{grid-template-columns:1fr 1fr}}
+.row3 div{{font-size:19px;line-height:1.4;color:{INK2}}}.row3 b{{display:block;font-size:44px;color:{INK};letter-spacing:-.02em;font-weight:800;margin-bottom:4px}}
+.legend{{font-size:19px;color:{INK2};display:flex;gap:10px;align-items:center}}.legend i{{width:18px;height:18px;border-radius:3px;display:inline-block;margin-left:14px}}.legend i:first-child{{margin-left:0}}
+.duo{{display:grid;grid-template-columns:1fr 1fr;gap:44px}}
+.pair{{display:flex;flex-direction:column;gap:14px}}
+.bar2,.hb{{display:grid;grid-template-columns:130px 1fr 110px;align-items:center;gap:12px;font-size:19px}}
+.bar2 i,.hb i{{height:34px;display:block}}.bar2 b,.hb b{{display:block;height:100%;border-radius:0 4px 4px 0}}
+.bar2 em,.hb em{{font-style:normal;font-weight:700;font-size:22px;white-space:nowrap}}
+.hb{{grid-template-columns:150px 1fr 80px}}.hb i{{height:24px}}.hb em{{font-size:19px}}
+.freq{{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:10px}}
+.freq h3{{margin-bottom:24px;font-size:28px}}.freq{{margin-top:30px}}.freq p{{font-size:22px;margin-top:14px;color:{INK2}}}.freq p b{{font-size:56px;color:{INK};letter-spacing:-.02em;font-weight:800}}
+.src{{display:grid;grid-template-columns:1fr 1fr;gap:40px}}.src p{{font-size:19px;line-height:1.5;color:{INK2};margin-top:12px}}.src b{{color:{INK}}}
+ul{{padding-left:24px;display:flex;flex-direction:column;gap:10px}}li{{font-size:19px;line-height:1.5;color:{INK2}}}
+footer{{margin-top:auto;display:flex;justify-content:space-between;gap:40px;font-size:15px;line-height:1.4;color:{INK2};border-top:1px solid {RULE};padding-top:10px}}
+footer span:first-child{{max-width:720px}}.row3+footer,.toc+footer{{margin-top:22px}}footer span:last-child{{white-space:nowrap}}
+.cover h1{{margin-top:8px;font-size:60px}}
+ol.sum{{padding-left:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:0;border-top:2px solid {INK}}}
+ol.sum li{{counter-increment:n;display:grid;grid-template-columns:64px 1fr;font-size:24px;line-height:1.45;color:{INK2};padding:22px 0;border-bottom:1px solid {RULE}}}
+ol.sum li::before{{content:counter(n);font-size:44px;font-weight:800;color:{PR};line-height:1}}
+ol.sum li b{{color:{INK};display:block;font-size:26px}}
+.take{{background:#fff4f0;border-left:6px solid {PR};padding:18px 22px;font-size:21px;line-height:1.45;margin-top:auto}}
+.take b{{display:block;font-size:17px;color:{PR};margin-bottom:4px}}
+.row3+.take{{margin-top:22px}}.take+footer{{margin-top:22px}}
+.ranks{{display:flex;flex-direction:column;gap:5px}}
+.rk{{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;font-size:19px;color:{INK2}}}
+.rk i{{height:26px;display:block}}.rk b{{display:block;height:100%;border-radius:0 3px 3px 0}}
+.rk em{{font-style:normal;text-align:right;white-space:nowrap}}.rk.hl{{color:{INK};font-weight:800}}.rk.hl em{{font-weight:800}}
+.calc{{display:grid;gap:10px;border-top:2px solid {INK};border-bottom:1px solid {RULE};padding:20px 0}}
+.calc-row,.calc-head{{display:grid;grid-template-columns:200px 1fr 40px 1fr 40px 1fr;align-items:baseline}}
+.calc-row{{font-size:30px}}.calc-row b{{font-size:44px;font-weight:800;letter-spacing:-.02em}}.calc-row .who{{font-size:22px;font-weight:700}}
+.calc-row.pr .tot{{color:{PR}}}.calc-row.us .tot{{color:{US}}}.tot{{font-size:48px;font-weight:800}}.op{{color:{INK2}}}
+.calc-head{{font-size:17px;color:{INK2};order:-1}}
+.rk.gap{{color:{INK2};font-size:22px;line-height:.6}}
+.mtab{{border-top:2px solid {INK}}}
+.ms{{display:grid;grid-template-columns:270px 120px 120px 130px 1fr;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid {RULE};font-size:21px}}
+.ms span{{font-weight:600}}.ms em{{font-style:normal;text-align:right;color:{INK2}}}.ms em.p{{color:{PR};font-weight:800;font-size:24px}}
+.ms i{{display:block;height:30px;background:#fff4f0;position:relative;margin-left:12px}}.ms i b{{display:block;height:100%;background:{PR};border-radius:0 3px 3px 0}}
+.ms i u{{position:absolute;left:calc(100% * 0);top:3px;text-decoration:none;font-style:normal;font-weight:800;color:#fff;padding-left:10px}}
+.ms.head{{font-size:16px;color:{INK2};padding:10px 0}}.ms.head em,.ms.head i{{font-size:16px;font-weight:600;color:{INK2};background:none;height:auto}}.ms.head em.p{{font-size:16px}}
+.panels{{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}}.panels h3{{font-size:20px;line-height:1.3;min-height:52px}}
+.panels .bar2{{grid-template-columns:150px 1fr 70px}}.panels .bar2 i{{height:30px}}
+.axis{{font-size:18px;color:{INK2};text-align:right;margin-top:-14px}}
+"""
+
+doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Puerto Rico Income Report</title>
+<meta name="viewport" content="width=1080">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=block" rel="stylesheet">
+<style>{CSS}</style></head><body>{''.join(pages)}</body></html>"""
+
+html_path = OUT / "pr_income_report.html"
+html_path.write_text(doc, encoding="utf-8")
+print(f"{len(pages)} pages -> {html_path}")
+
+chrome = shutil.which("google-chrome") or shutil.which("chromium")
+if chrome:
+    pdf = OUT / "Puerto_Rico_Income_Report.pdf"
+    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                    "--virtual-time-budget=15000", "--run-all-compositor-stages-before-draw",
+                    f"--print-to-pdf={pdf}", html_path.as_uri()], check=True, capture_output=True)
+    print(f"PDF -> {pdf}")
+    if shutil.which("pdftoppm"):  # page images for the README and LinkedIn posts
+        (OUT / "pages").mkdir(exist_ok=True)
+        subprocess.run(["pdftoppm", "-png", "-r", "72", str(pdf), str(OUT / "pages" / "page")], check=True)

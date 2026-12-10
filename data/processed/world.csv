@@ -1,0 +1,1221 @@
+iso3,country,region,income_level,indicator,latest_year,value
+USA,United States,North America,High income,NY.GDP.MKTP.CD,2025,30769700000000.0
+CHN,China,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,19498039388042.6
+DEU,Germany,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,5050922925047.05
+JPN,Japan,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,4435162999976.94
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,4002587541846.01
+IND,India,South Asia,Lower middle income,NY.GDP.MKTP.CD,2025,3956067115771.63
+FRA,France,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,3366315927447.33
+RUS,Russian Federation,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,2561310169358.74
+ITA,Italy,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,2551556954100.35
+CAN,Canada,North America,High income,NY.GDP.MKTP.CD,2025,2319899772425.92
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,2279920092492.13
+ESP,Spain,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,1906453309985.88
+KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,1872374961553.15
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,1832641364775.52
+AUS,Australia,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,1798518933689.21
+TUR,Turkiye,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,1597293229287.0
+IDN,Indonesia,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,1445642584163.81
+NLD,Netherlands,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,1332767651100.39
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,1276942933333.33
+CHE,Switzerland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,1043529899250.92
+POL,Poland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,1035491784197.44
+BEL,Belgium,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,725466462859.646
+IRL,Ireland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,721701359046.313
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,683097891618.597
+SWE,Sweden,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,668998664082.081
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,610777842873.595
+SGP,Singapore,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,603869516998.738
+AUT,Austria,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,579470021095.418
+THA,Thailand,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,577009981112.015
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2024,552324919095.872
+NOR,Norway,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,530755719438.879
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,514697215165.065
+PHL,Philippines,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,487086123720.417
+MYS,Malaysia,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,472193128644.597
+DNK,Denmark,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,462526660468.393
+COL,Colombia,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,457410034202.523
+BGD,Bangladesh,South Asia,Lower middle income,NY.GDP.MKTP.CD,2025,456319229255.578
+ROU,Romania,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,428677977854.826
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,427310315921.993
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,427184325997.307
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,407307214476.222
+CZE,Czechia,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,391026962800.475
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,365254630179.737
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.MKTP.CD,2025,362682115433.364
+CHL,Chile,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,357371159574.862
+PRT,Portugal,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,346639825141.821
+PER,Peru,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,334854659181.893
+FIN,Finland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,317039368819.607
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,306239209650.024
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,290794361542.112
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.MKTP.CD,2025,287031225987.736
+GRC,Greece,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,280635521324.441
+NZL,New Zealand,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,264057413739.965
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.MKTP.CD,2025,254367293538.462
+HUN,Hungary,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,246490213513.054
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,215559615384.615
+UKR,Ukraine,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,214233312784.397
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,182374250612.28
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,157209026926.418
+SVK,Slovak Republic,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,154530066506.895
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,NY.GDP.MKTP.CD,2025,147038081129.405
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,135941278878.815
+BGR,Bulgaria,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,130777235529.606
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,130320560400.0
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,129368484000.0
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,127407463759.043
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,126358758448.356
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,123306008821.471
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,122174889423.635
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,114209905278.717
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,109604780696.23
+LKA,Sri Lanka,South Asia,Upper middle income,NY.GDP.MKTP.CD,2025,108825231671.196
+CUB,Cuba,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2020,107352000000.0
+HRV,Croatia,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,105060182186.274
+CRI,Costa Rica,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,102904921157.478
+LUX,Luxembourg,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,101157829491.107
+SRB,Serbia,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,99953324472.904
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,99773555666.199
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,NY.GDP.MKTP.CD,2025,99661244155.631
+LTU,Lithuania,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,95210150818.351
+BLR,Belarus,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,93397215864.198
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,91030531316.994
+PAN,Panama,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,90462600000.0
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,90143496090.441
+URY,Uruguay,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,85347696277.686
+MMR,Myanmar,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,81665773809.524
+SVN,Slovenia,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,79648204979.362
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,75937647058.824
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,NY.GDP.MKTP.CD,2025,64768947525.326
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,61985829288.15
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.MKTP.CD,2025,61610052535.211
+SDN,Sudan,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,60162634574.469
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,58933453923.761
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,57502836548.088
+MAC,"Macao SAR, China",East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,52061007670.169
+KHM,Cambodia,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,51267065842.964
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,51215643905.589
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,49828621355.652
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,49278227554.334
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,48965725531.915
+LVA,Latvia,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,48618869160.325
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.MKTP.CD,2025,48098909613.632
+EST,Estonia,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,47030833798.587
+NPL,Nepal,South Asia,Lower middle income,NY.GDP.MKTP.CD,2025,45489810283.113
+CYP,Cyprus,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,41225787247.331
+HND,Honduras,Latin America & Caribbean ,Lower middle income,NY.GDP.MKTP.CD,2025,39601409103.3
+ISL,Iceland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,38582528789.003
+GEO,Georgia,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,38143612855.137
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,37006536238.373
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,36708110000.0
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,32599982936.393
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,32498658653.842
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,NY.GDP.MKTP.CD,2025,32077278409.234
+ALB,Albania,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,30540188271.342
+MLI,Mali,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,30069148580.769
+ARM,Armenia,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,29243452882.354
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,28879806220.126
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,28346024753.292
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.MKTP.CD,2025,27771821560.941
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,27627297461.318
+GUY,Guyana,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,27097477218.225
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2024,25971643441.341
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,25942749718.468
+MNG,Mongolia,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,25369107325.455
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,24566420903.534
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.MKTP.CD,2022,23737634644.399
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,22704903217.563
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,NY.GDP.MKTP.CD,2025,22623752095.461
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,22337997046.191
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,NY.GDP.MKTP.CD,2025,22237167113.092
+NER,Niger,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,21646191388.251
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.MKTP.CD,2018,21606160663.032
+TCD,Chad,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,21472835225.434
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,21427119323.276
+MDA,Moldova,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,20351796275.294
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,19928479839.448
+MDG,Madagascar,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,19620352035.79
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,19101199817.017
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,18302970218.59
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.MKTP.CD,2024,17778508875.74
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,NY.GDP.MKTP.CD,2025,17660626562.483
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,17167100000.0
+RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,16372132990.227
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,16306633778.765
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,16157804491.761
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2024,15832800000.0
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,15080340653.528
+BRN,Brunei Darussalam,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,15031980994.112
+MWI,Malawi,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,14918276698.303
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,12995200000.266
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,12823210425.922
+CHI,Channel Islands,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2023,12507320838.393
+XKX,Kosovo,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,12456403306.819
+SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2015,11997800760.224
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,11889949067.47
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,11679910946.437
+MCO,Monaco,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2024,11125788838.281
+MNE,Montenegro,Europe & Central Asia,Upper middle income,NY.GDP.MKTP.CD,2025,9232801464.793
+BMU,Bermuda,North America,High income,NY.GDP.MKTP.CD,2024,9194499000.0
+LIE,Liechtenstein,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2024,8905764270.405
+NCL,New Caledonia,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2024,8548919387.126
+BRB,Barbados,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,8016550000.0
+CYM,Cayman Islands,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2024,7765336505.343
+MDV,Maldives,South Asia,Upper middle income,NY.GDP.MKTP.CD,2025,7741066860.634
+IMN,Isle of Man,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2023,7576129932.794
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,7464157904.435
+GUM,Guam,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2022,6910000000.0
+PYF,French Polynesia,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2024,6323716355.05
+FJI,Fiji,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,6198013062.066
+LBR,Liberia,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,5245938900.0
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,5160679612.817
+VIR,Virgin Islands (U.S.),Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2022,4672000000.0
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.MKTP.CD,2025,4624533092.319
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,4523657796.864
+AND,Andorra,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2025,4500982731.808
+ABW,Aruba,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2024,4167588070.292
+FRO,Faroe Islands,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2024,4052937169.765
+BTN,Bhutan,South Asia,Lower middle income,NY.GDP.MKTP.CD,2025,3579320145.131
+CUW,Curacao,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2024,3561178212.29
+BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,3364713864.085
+GRL,Greenland,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2023,3326543974.392
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,3326500000.0
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,3066109226.402
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,NY.GDP.MKTP.CD,2025,3056630435.325
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,2656444444.444
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,2593673987.533
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,2573572920.052
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GDP.MKTP.CD,2025,2527930272.93
+SYC,Seychelles,Sub-Saharan Africa ,High income,NY.GDP.MKTP.CD,2025,2387022853.486
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,2338196296.296
+SMR,San Marino,Europe & Central Asia,High income,NY.GDP.MKTP.CD,2023,2027243193.512
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,1902180257.827
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,1887728480.447
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,1814920856.27
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,1749572442.95
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2024,1745378000.0
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,1420173228.569
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,1353658840.64
+WSM,Samoa,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,1287936621.646
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,1255222222.222
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2025,1183514814.815
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2022,1096000000.0
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,NY.GDP.MKTP.CD,2025,981293586.906
+ASM,American Samoa,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2022,871000000.0
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,NY.GDP.MKTP.CD,2025,723859259.259
+TON,Tonga,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,679218218.578
+MAF,St. Martin (French part),Latin America & Caribbean ,High income,NY.GDP.MKTP.CD,2021,649206262.848
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,501797600.0
+KIR,Kiribati,East Asia & Pacific,Lower middle income,NY.GDP.MKTP.CD,2025,349227254.159
+PLW,Palau,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,345000000.0
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,308000000.0
+NRU,Naoero,East Asia & Pacific,High income,NY.GDP.MKTP.CD,2025,176040043.932
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,NY.GDP.MKTP.CD,2025,57345434.723
+MCO,Monaco,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2024,288001.575
+LIE,Liechtenstein,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2024,220167.225
+LUX,Luxembourg,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,147252.179
+BMU,Bermuda,North America,High income,NY.GDP.PCAP.CD,2024,142250.433
+IRL,Ireland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,131592.463
+CHE,Switzerland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,114769.012
+CYM,Cayman Islands,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2024,104292.901
+SGP,Singapore,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,98813.979
+ISL,Iceland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,98323.485
+NOR,Norway,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,94594.193
+USA,United States,North America,High income,NY.GDP.PCAP.CD,2025,90026.516
+IMN,Isle of Man,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2023,90015.207
+DNK,Denmark,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,76970.154
+MAC,"Macao SAR, China",East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,75901.746
+CHI,Channel Islands,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2023,74585.522
+FRO,Faroe Islands,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2024,74175.278
+NLD,Netherlands,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,73683.917
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,72524.907
+AUS,Australia,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,65129.723
+SWE,Sweden,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,63133.213
+AUT,Austria,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,62930.035
+BEL,Belgium,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,60750.274
+DEU,Germany,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,60496.435
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,60336.848
+SMR,San Marino,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2023,59871.329
+GRL,Greenland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2023,58498.971
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,57601.962
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,56983.066
+FIN,Finland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,56148.581
+CAN,Canada,North America,High income,NY.GDP.PCAP.CD,2025,55697.664
+AND,Andorra,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,54291.503
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2024,50273.513
+NZL,New Zealand,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,49591.041
+FRA,France,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,48985.731
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,47906.9
+VIR,Virgin Islands (U.S.),Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2022,44320.909
+ITA,Italy,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,43308.64
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,42978.132
+GUM,Guam,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2022,41833.152
+CYP,Cyprus,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,41783.09
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,40620.153
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2024,39455.447
+ESP,Spain,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,38627.247
+ABW,Aruba,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2024,38590.565
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2024,37506.78
+SVN,Slovenia,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,37376.222
+KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,36226.966
+JPN,Japan,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,35951.045
+CZE,Czechia,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,35917.272
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,34536.656
+EST,Estonia,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,34417.632
+LTU,Lithuania,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,32958.671
+GUY,Guyana,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,32413.793
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,32312.312
+BRN,Brunei Darussalam,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,32234.643
+PRT,Portugal,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,32081.811
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,30596.579
+NCL,New Caledonia,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2024,29213.192
+SVK,Slovak Republic,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,28543.665
+POL,Poland,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,28419.578
+BRB,Barbados,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,28364.818
+HRV,Croatia,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,27103.912
+GRC,Greece,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,26948.007
+LVA,Latvia,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,26311.973
+HUN,Hungary,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,25907.474
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,25223.026
+URY,Uruguay,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,25215.824
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,24819.245
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2022,23785.755
+CUW,Curacao,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2024,22832.895
+ROU,Romania,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,22537.953
+PYF,French Polynesia,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2024,22439.884
+MAF,St. Martin (French part),Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2021,21668.378
+BGR,Bulgaria,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,20328.167
+CRI,Costa Rica,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,19970.099
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GDP.PCAP.CD,2025,19947.397
+PAN,Panama,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,19789.731
+PLW,Palau,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,19532.356
+SYC,Seychelles,Sub-Saharan Africa ,High income,NY.GDP.PCAP.CD,2025,19449.384
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,18967.27
+TUR,Turkiye,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,18599.442
+ASM,American Samoa,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2022,18017.459
+CHL,Chile,Latin America & Caribbean ,High income,NY.GDP.PCAP.CD,2025,17994.591
+RUS,Russian Federation,Europe & Central Asia,High income,NY.GDP.PCAP.CD,2025,17546.609
+SRB,Serbia,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,15262.046
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,14898.089
+MNE,Montenegro,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,14816.838
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,14745.818
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,14692.133
+NRU,Naoero,East Asia & Pacific,High income,NY.GDP.PCAP.CD,2025,14639.505
+MDV,Maldives,South Asia,Upper middle income,NY.GDP.PCAP.CD,2025,14614.721
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,13889.234
+CHN,China,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,13861.97
+MYS,Malaysia,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,13124.555
+ALB,Albania,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,12998.148
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,12991.294
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,12561.769
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,12106.879
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,11059.208
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,10989.043
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,10713.286
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,10489.926
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,10381.846
+BLR,Belarus,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,10279.255
+GEO,Georgia,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,9691.535
+PER,Peru,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,9684.412
+CUB,Cuba,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2020,9605.279
+ARM,Armenia,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,9474.018
+MDA,Moldova,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,8621.717
+COL,Colombia,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,8561.621
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,8489.058
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,8263.033
+THA,Thailand,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,8056.564
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,8002.921
+XKX,Kosovo,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,7899.418
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,7865.479
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,7778.115
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,7410.723
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,7125.276
+MNG,Mongolia,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,7108.227
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,7069.872
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,7026.619
+FJI,Fiji,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,6642.004
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,6615.252
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,6598.18
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,6597.715
+TON,Tonga,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,6547.186
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,6540.179
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.PCAP.CD,2025,6448.824
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.PCAP.CD,2025,6051.003
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,6041.449
+WSM,Samoa,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,5872.783
+UKR,Ukraine,Europe & Central Asia,Upper middle income,NY.GDP.PCAP.CD,2025,5865.885
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,NY.GDP.PCAP.CD,2025,5796.472
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,NY.GDP.PCAP.CD,2025,5766.726
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.PCAP.CD,2025,5409.679
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.PCAP.CD,2025,5347.777
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,NY.GDP.PCAP.CD,2025,5147.811
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,5065.991
+IDN,Indonesia,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,5059.626
+LKA,Sri Lanka,South Asia,Upper middle income,NY.GDP.PCAP.CD,2025,5002.079
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,4875.926
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,4672.468
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,4656.638
+BTN,Bhutan,South Asia,Lower middle income,NY.GDP.PCAP.CD,2025,4492.784
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2024,4473.271
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,4414.007
+PHL,Philippines,East Asia & Pacific,Upper middle income,NY.GDP.PCAP.CD,2025,4170.723
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,4108.252
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,4084.401
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,4038.735
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,NY.GDP.PCAP.CD,2025,3968.272
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GDP.PCAP.CD,2025,3924.38
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,3905.605
+HND,Honduras,Latin America & Caribbean ,Lower middle income,NY.GDP.PCAP.CD,2025,3598.215
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,NY.GDP.PCAP.CD,2025,3494.814
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,3257.159
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,NY.GDP.PCAP.CD,2025,3173.337
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,3171.108
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,3129.477
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,3085.807
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,NY.GDP.PCAP.CD,2025,3080.969
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,3050.102
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,3021.43
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,3019.531
+KHM,Cambodia,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,2872.429
+IND,India,South Asia,Lower middle income,NY.GDP.PCAP.CD,2025,2702.48
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,NY.GDP.PCAP.CD,2025,2694.19
+BGD,Bangladesh,South Asia,Lower middle income,NY.GDP.PCAP.CD,2025,2597.344
+KIR,Kiribati,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,2558.666
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,2514.734
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,2362.861
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,2324.764
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,2197.51
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,2086.19
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,2055.759
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1972.382
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1954.712
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1877.254
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1658.273
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,NY.GDP.PCAP.CD,2025,1637.254
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GDP.PCAP.CD,2025,1595.909
+NPL,Nepal,South Asia,Lower middle income,NY.GDP.PCAP.CD,2025,1535.878
+MMR,Myanmar,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,1488.875
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1383.9
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,NY.GDP.PCAP.CD,2025,1340.964
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1318.819
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1317.878
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1224.254
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1206.305
+MLI,Mali,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1193.276
+SDN,Sudan,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1164.54
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1147.571
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1123.767
+RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1123.739
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GDP.PCAP.CD,2025,1088.963
+SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2015,1080.147
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.PCAP.CD,2022,1056.783
+TCD,Chad,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,1022.336
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,932.729
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,919.06
+LBR,Liberia,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,915.329
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,846.296
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,806.776
+NER,Niger,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,775.354
+MWI,Malawi,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,671.507
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,661.174
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.PCAP.CD,2018,633.887
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,626.914
+MDG,Madagascar,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,599.265
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,556.131
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GDP.PCAP.CD,2024,416.871
+BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GDP.PCAP.CD,2025,233.823
+USA,United States,North America,High income,NY.GNP.MKTP.CD,2025,30585823000000.0
+CHN,China,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,19384278970053.2
+DEU,Germany,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,5233768886435.68
+JPN,Japan,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,4715125918957.7
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,3977883336810.26
+IND,India,South Asia,Lower middle income,NY.GNP.MKTP.CD,2025,3906711841713.51
+FRA,France,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,3425957489559.61
+ITA,Italy,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,2554479203491.6
+RUS,Russian Federation,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,2543378729358.74
+CAN,Canada,North America,High income,NY.GNP.MKTP.CD,2025,2322446117230.6
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,2205743179103.41
+ESP,Spain,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,1905176472483.23
+KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,1904543891844.25
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,1776305335400.56
+AUS,Australia,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,1748456898989.91
+TUR,Turkiye,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,1574034229288.06
+IDN,Indonesia,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,1407196008381.88
+NLD,Netherlands,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,1304615251218.82
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2025,1287606526972.17
+CHE,Switzerland,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,1035197996928.31
+POL,Poland,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,997909698283.732
+BEL,Belgium,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,734626825920.266
+SWE,Sweden,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,701846608979.552
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,669197425528.36
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2025,602157542796.584
+AUT,Austria,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,581195731763.388
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2024,568335810858.976
+THA,Thailand,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,562095014449.647
+PHL,Philippines,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,559930093023.41
+NOR,Norway,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,549753907815.633
+SGP,Singapore,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,501837393399.365
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,500206158992.002
+IRL,Ireland,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,494710007439.607
+BGD,Bangladesh,South Asia,Lower middle income,NY.GNP.MKTP.CD,2025,481373981511.075
+DNK,Denmark,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,474961450468.392
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,470204434145.436
+MYS,Malaysia,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,455977279559.633
+COL,Colombia,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,449477904285.178
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,418992808524.509
+ROU,Romania,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,417362373112.627
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,398207214476.221
+CZE,Czechia,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,374129558541.267
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.MKTP.CD,2025,361889136552.074
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,349408930232.221
+PRT,Portugal,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,340748710034.967
+CHL,Chile,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,338032699058.532
+FIN,Finland,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,319022489225.49
+PER,Peru,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,312161545072.085
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,284104931358.247
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,281704192171.425
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.MKTP.CD,2025,281607541093.641
+GRC,Greece,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,274738211324.441
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.MKTP.CD,2025,254798606537.195
+NZL,New Zealand,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,246810033071.173
+HUN,Hungary,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,240541263625.069
+UKR,Ukraine,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,212427312784.397
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2025,211221428571.429
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2024,193986568494.977
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,179878245703.346
+SVK,Slovak Republic,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,150180352744.162
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,NY.GNP.MKTP.CD,2025,147409506131.386
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,133806688702.217
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,126715535528.002
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,126143243948.566
+BGR,Bulgaria,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,124075962649.326
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,121832769297.375
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,119665023063.787
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,117252556229.501
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,107224848154.296
+LKA,Sri Lanka,South Asia,Upper middle income,NY.GNP.MKTP.CD,2025,106802803147.293
+HRV,Croatia,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,103952354063.4
+CUB,Cuba,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2019,101873600000.0
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2024,100970853315.995
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,NY.GNP.MKTP.CD,2025,98061244155.631
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,94235813305.725
+SRB,Serbia,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,93669728762.765
+CRI,Costa Rica,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,93621121135.475
+BLR,Belarus,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,92292540177.735
+LTU,Lithuania,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,92156219204.344
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,88069152013.988
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,87661648132.992
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,87571201000.0
+PAN,Panama,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,86074833400.894
+URY,Uruguay,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,80925537395.513
+MMR,Myanmar,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,79987773809.524
+SVN,Slovenia,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,79156027801.309
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,73951167058.824
+LUX,Luxembourg,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,68907953686.196
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,NY.GNP.MKTP.CD,2025,63063368437.048
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.MKTP.CD,2025,60657799014.084
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,60570387009.241
+SDN,Sudan,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,58614383547.615
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,58012378538.21
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,56113423772.297
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,50609511092.369
+KHM,Cambodia,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,50363443785.807
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,50332496459.119
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.MKTP.CD,2025,49916192299.979
+MAC,"Macao SAR, China",East Asia & Pacific,High income,NY.GNP.MKTP.CD,2024,48876615671.028
+LVA,Latvia,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,48200179656.879
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,47346592807.771
+EST,Estonia,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,46370243451.639
+NPL,Nepal,South Asia,Lower middle income,NY.GNP.MKTP.CD,2025,46065540648.189
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2025,45175531914.894
+ISL,Iceland,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,38497584490.629
+CYP,Cyprus,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,36638655731.122
+HND,Honduras,Latin America & Caribbean ,Lower middle income,NY.GNP.MKTP.CD,2025,36558824861.021
+GEO,Georgia,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,35750340654.776
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,34537521493.587
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,34211410000.0
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,32600169886.654
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,NY.GNP.MKTP.CD,2025,32083817264.343
+ALB,Albania,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,30481959825.206
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,30160658653.842
+MLI,Mali,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,29216350332.353
+ARM,Armenia,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,28372716199.533
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,27142419744.321
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,26313122397.893
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,26003645060.981
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2024,25703873441.341
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,25216149718.468
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.MKTP.CD,2025,24959128642.129
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,NY.GNP.MKTP.CD,2025,24557335180.862
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,24286348686.206
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.MKTP.CD,2022,22932930814.485
+MNG,Mongolia,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,22522239145.9
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,NY.GNP.MKTP.CD,2025,22369752068.95
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,22357114803.203
+GUY,Guyana,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,22226007218.225
+NER,Niger,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,21330594773.82
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,NY.GNP.MKTP.CD,2025,21031157113.092
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.MKTP.CD,2018,20996364313.712
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,20891631221.174
+TCD,Chad,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,20500249472.237
+MDA,Moldova,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,20343909340.549
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,20298584787.152
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,19216757473.63
+MDG,Madagascar,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,19165450147.036
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,18245600000.0
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,18183139432.754
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.MKTP.CD,2024,17854760026.768
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,17755453310.65
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,17278050750.025
+RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,16011146337.077
+BRN,Brunei Darussalam,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,15518490052.348
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,15201100000.0
+MWI,Malawi,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,14756725420.218
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,14601079025.108
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,14170883305.55
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,12944200000.266
+XKX,Kosovo,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,12708326006.144
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,11915668551.809
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,11621320367.762
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,11610721634.362
+SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2015,10522802563.676
+BMU,Bermuda,North America,High income,NY.GNP.MKTP.CD,2024,9489252000.0
+MNE,Montenegro,Europe & Central Asia,Upper middle income,NY.GNP.MKTP.CD,2025,9303872698.011
+NCL,New Caledonia,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2024,8824828267.576
+LIE,Liechtenstein,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2023,7759574397.044
+BRB,Barbados,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,7689750000.0
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,7413957905.538
+IMN,Isle of Man,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2023,7295515817.133
+PYF,French Polynesia,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2024,7013867081.565
+MDV,Maldives,South Asia,Upper middle income,NY.GNP.MKTP.CD,2025,6939732452.896
+CYM,Cayman Islands,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,6272120235.567
+FJI,Fiji,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,5827509463.379
+LBR,Liberia,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,4881938900.0
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.MKTP.CD,2025,4737614693.493
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,4691814925.077
+AND,Andorra,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2025,4579143208.095
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,4194657768.572
+FRO,Faroe Islands,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2024,4121455738.668
+ABW,Aruba,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,3941264537.413
+CUW,Curacao,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,3625321853.72
+BTN,Bhutan,South Asia,Lower middle income,NY.GNP.MKTP.CD,2025,3383529296.083
+BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,3356671562.856
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,3242395787.576
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,3161950511.729
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,3151686884.309
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,NY.GNP.MKTP.CD,2025,3017027161.195
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,2559747118.231
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GNP.MKTP.CD,2025,2549069580.94
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,2425744444.444
+SYC,Seychelles,Sub-Saharan Africa ,High income,NY.GNP.MKTP.CD,2025,2325754875.813
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,2262588888.889
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,2026080430.133
+SMR,San Marino,Europe & Central Asia,High income,NY.GNP.MKTP.CD,2023,1849922599.363
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,1824491068.237
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,1751318939.401
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,1738299553.073
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2024,1721878000.0
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,1486446259.547
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,1341773228.569
+WSM,Samoa,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,1285852894.62
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,1230170370.37
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,NY.GNP.MKTP.CD,2025,1172414814.815
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,NY.GNP.MKTP.CD,2025,1062325758.414
+TON,Tonga,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,723351984.272
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,NY.GNP.MKTP.CD,2025,705351851.852
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,553697600.0
+KIR,Kiribati,East Asia & Pacific,Lower middle income,NY.GNP.MKTP.CD,2025,539397262.261
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,364000000.0
+PLW,Palau,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,351400000.0
+NRU,Naoero,East Asia & Pacific,High income,NY.GNP.MKTP.CD,2025,250468738.977
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,NY.GNP.MKTP.CD,2025,93353792.982
+BMU,Bermuda,North America,High income,NY.GNP.PCAP.CD,2024,139370.0
+CHE,Switzerland,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,110330.0
+NOR,Norway,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,97310.0
+LUX,Luxembourg,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,95720.0
+ISL,Iceland,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,89220.0
+USA,United States,North America,High income,NY.GNP.PCAP.CD,2025,88810.0
+IRL,Ireland,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,87360.0
+IMN,Isle of Man,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2023,87030.0
+CYM,Cayman Islands,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,81920.0
+SGP,Singapore,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,81760.0
+DNK,Denmark,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,77190.0
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2025,74330.0
+FRO,Faroe Islands,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2024,73120.0
+MAC,"Macao SAR, China",East Asia & Pacific,High income,NY.GNP.PCAP.CD,2024,69920.0
+NLD,Netherlands,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,68530.0
+AUS,Australia,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,64120.0
+SWE,Sweden,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,63010.0
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,62500.0
+AUT,Austria,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,60360.0
+DEU,Germany,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,60200.0
+BEL,Belgium,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,59500.0
+CAN,Canada,North America,High income,NY.GNP.PCAP.CD,2025,56420.0
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2025,56180.0
+FIN,Finland,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,55250.0
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,54550.0
+SMR,San Marino,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2023,53910.0
+AND,Andorra,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,53230.0
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2024,51550.0
+FRA,France,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,48630.0
+NZL,New Zealand,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,46630.0
+ITA,Italy,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,42080.0
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2025,41440.0
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2024,41110.0
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,38950.0
+JPN,Japan,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,38340.0
+KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,37880.0
+ESP,Spain,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,37120.0
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,37020.0
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,36760.0
+CYP,Cyprus,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,36110.0
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2025,36070.0
+SVN,Slovenia,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,35520.0
+ABW,Aruba,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,35200.0
+BRN,Brunei Darussalam,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,34790.0
+CZE,Czechia,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,32960.0
+EST,Estonia,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,32310.0
+LTU,Lithuania,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,30500.0
+NCL,New Caledonia,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2024,30070.0
+PRT,Portugal,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,29930.0
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2025,28790.0
+GUY,Guyana,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,28470.0
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,27320.0
+BRB,Barbados,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,27080.0
+SVK,Slovak Republic,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,26410.0
+POL,Poland,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,25520.0
+GRC,Greece,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,25360.0
+HRV,Croatia,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,25360.0
+LVA,Latvia,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,24980.0
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,24530.0
+PYF,French Polynesia,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2024,24100.0
+URY,Uruguay,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,24020.0
+HUN,Hungary,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,23850.0
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,23790.0
+CUW,Curacao,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2024,22570.0
+NRU,Naoero,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,20690.0
+ROU,Romania,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,20190.0
+PLW,Palau,East Asia & Pacific,High income,NY.GNP.PCAP.CD,2025,19890.0
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.CD,2024,19520.0
+SYC,Seychelles,Sub-Saharan Africa ,High income,NY.GNP.PCAP.CD,2025,19200.0
+PAN,Panama,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,19140.0
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,18550.0
+CRI,Costa Rica,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,17930.0
+BGR,Bulgaria,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,17780.0
+CHL,Chile,Latin America & Caribbean ,High income,NY.GNP.PCAP.CD,2025,16960.0
+TUR,Turkiye,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,16300.0
+RUS,Russian Federation,Europe & Central Asia,High income,NY.GNP.PCAP.CD,2025,15960.0
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,14650.0
+CHN,China,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,14230.0
+MNE,Montenegro,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,14150.0
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,14040.0
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,13740.0
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,13730.0
+SRB,Serbia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,13480.0
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,13410.0
+MDV,Maldives,South Asia,Upper middle income,NY.GNP.PCAP.CD,2025,12950.0
+MYS,Malaysia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,12380.0
+ALB,Albania,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,12060.0
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,12000.0
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,11660.0
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,10690.0
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,10620.0
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,10550.0
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,9940.0
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,9780.0
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,9710.0
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,9490.0
+BLR,Belarus,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,9160.0
+ARM,Armenia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,9020.0
+CUB,Cuba,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2019,9010.0
+GEO,Georgia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,8990.0
+PER,Peru,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,8430.0
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,8090.0
+MDA,Moldova,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,8050.0
+COL,Colombia,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,7900.0
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,7790.0
+XKX,Kosovo,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,7760.0
+THA,Thailand,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,7690.0
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,7530.0
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,7390.0
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,7360.0
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.CD,2025,7250.0
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,6890.0
+TON,Tonga,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,6840.0
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,6750.0
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,6360.0
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,6340.0
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,6270.0
+FJI,Fiji,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,6230.0
+MNG,Mongolia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,6210.0
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,6140.0
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,5890.0
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.CD,2025,5850.0
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.CD,2025,5690.0
+WSM,Samoa,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,5640.0
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.CD,2025,5590.0
+UKR,Ukraine,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.CD,2025,5510.0
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.CD,2025,5410.0
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.CD,2025,5260.0
+IDN,Indonesia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,5120.0
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,4970.0
+PHL,Philippines,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,4850.0
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,NY.GNP.PCAP.CD,2025,4760.0
+LKA,Sri Lanka,South Asia,Upper middle income,NY.GNP.PCAP.CD,2025,4670.0
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.CD,2025,4650.0
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.CD,2025,4420.0
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,4410.0
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,4360.0
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,4340.0
+BTN,Bhutan,South Asia,Lower middle income,NY.GNP.PCAP.CD,2025,4310.0
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,4300.0
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,3960.0
+KIR,Kiribati,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,3930.0
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.CD,2025,3860.0
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,3800.0
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,3730.0
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.CD,2025,3670.0
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2024,3560.0
+HND,Honduras,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.CD,2025,3270.0
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,3260.0
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,3250.0
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,2890.0
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2860.0
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.CD,2025,2850.0
+BGD,Bangladesh,South Asia,Lower middle income,NY.GNP.PCAP.CD,2025,2840.0
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.CD,2025,2800.0
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2780.0
+IND,India,South Asia,Lower middle income,NY.GNP.PCAP.CD,2025,2760.0
+KHM,Cambodia,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,2750.0
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2660.0
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2630.0
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2280.0
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2210.0
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,2200.0
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,2150.0
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.CD,2025,2080.0
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,2020.0
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.CD,2025,2010.0
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1950.0
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1860.0
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1780.0
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1730.0
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1600.0
+NPL,Nepal,South Asia,Lower middle income,NY.GNP.PCAP.CD,2025,1570.0
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,1510.0
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.CD,2025,1500.0
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1360.0
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1350.0
+MMR,Myanmar,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.CD,2025,1320.0
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1280.0
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1270.0
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1200.0
+RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1150.0
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1120.0
+MLI,Mali,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1120.0
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1110.0
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1090.0
+SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2015,1050.0
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,980.0
+TCD,Chad,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,970.0
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,930.0
+SDN,Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,900.0
+LBR,Liberia,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,830.0
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,830.0
+NER,Niger,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,750.0
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.PCAP.CD,2018,740.0
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.PCAP.CD,2022,720.0
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,720.0
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,640.0
+MWI,Malawi,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,600.0
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,570.0
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,560.0
+MDG,Madagascar,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,560.0
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.PCAP.CD,2024,390.0
+BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,240.0
+SGP,Singapore,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,135750.0
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,126290.0
+MAC,"Macao SAR, China",East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2024,125630.0
+BMU,Bermuda,North America,High income,NY.GNP.PCAP.PP.CD,2024,122530.0
+NOR,Norway,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,107770.0
+LUX,Luxembourg,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,106640.0
+IRL,Ireland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,106310.0
+CHE,Switzerland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,101690.0
+BRN,Brunei Darussalam,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,95420.0
+USA,United States,North America,High income,NY.GNP.PCAP.PP.CD,2025,89490.0
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,88500.0
+NLD,Netherlands,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,85480.0
+DNK,Denmark,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,85460.0
+FRO,Faroe Islands,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2024,83480.0
+ISL,Iceland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,83250.0
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2024,81640.0
+AND,Andorra,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,80950.0
+GUY,Guyana,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,80300.0
+DEU,Germany,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,78140.0
+AUT,Austria,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,77010.0
+SWE,Sweden,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,76090.0
+BEL,Belgium,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,75620.0
+CYM,Cayman Islands,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,74470.0
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,74400.0
+SMR,San Marino,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2023,71920.0
+AUS,Australia,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,69930.0
+CAN,Canada,North America,High income,NY.GNP.PCAP.PP.CD,2025,66820.0
+FIN,Finland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,66300.0
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,65500.0
+FRA,France,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,65110.0
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,64900.0
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,64210.0
+KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,64210.0
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2024,64040.0
+ITA,Italy,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,62870.0
+ESP,Spain,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,59830.0
+JPN,Japan,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,58920.0
+SVN,Slovenia,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,58880.0
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,58870.0
+CZE,Czechia,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,57870.0
+CYP,Cyprus,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,57390.0
+LTU,Lithuania,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,55010.0
+NZL,New Zealand,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,53600.0
+POL,Poland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,52290.0
+PRT,Portugal,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,52240.0
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,52060.0
+EST,Estonia,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,51370.0
+HRV,Croatia,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,50410.0
+ROU,Romania,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,49550.0
+RUS,Russian Federation,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,49220.0
+ABW,Aruba,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,48900.0
+HUN,Hungary,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,48630.0
+SVK,Slovak Republic,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,47920.0
+LVA,Latvia,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,45740.0
+TUR,Turkiye,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,44630.0
+GRC,Greece,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,44310.0
+BGR,Bulgaria,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,42170.0
+PAN,Panama,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,41770.0
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,41090.0
+MYS,Malaysia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,40070.0
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,39610.0
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2024,39390.0
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,37500.0
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,37000.0
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,36430.0
+URY,Uruguay,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,36330.0
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,36080.0
+CHL,Chile,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,35730.0
+MNE,Montenegro,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,35700.0
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,35330.0
+SYC,Seychelles,Sub-Saharan Africa ,High income,NY.GNP.PCAP.PP.CD,2025,34930.0
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,34670.0
+BLR,Belarus,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,34310.0
+CUW,Curacao,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2024,33330.0
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,31920.0
+SRB,Serbia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,31780.0
+CRI,Costa Rica,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,30760.0
+CHN,China,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,29160.0
+ALB,Albania,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,28170.0
+GEO,Georgia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,27570.0
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,26980.0
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,26680.0
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,26180.0
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,25810.0
+MDV,Maldives,South Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,25600.0
+THA,Thailand,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,25570.0
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,25430.0
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,25070.0
+BRB,Barbados,Latin America & Caribbean ,High income,NY.GNP.PCAP.PP.CD,2025,24840.0
+ARM,Armenia,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,24020.0
+PLW,Palau,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,23480.0
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,22830.0
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,22670.0
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,22340.0
+COL,Colombia,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,22250.0
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,22130.0
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,21660.0
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,21000.0
+NRU,Naoero,East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,20200.0
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,20170.0
+MDA,Moldova,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,19990.0
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,19960.0
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.PP.CD,2025,19660.0
+XKX,Kosovo,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,19650.0
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,19390.0
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,19330.0
+UKR,Ukraine,Europe & Central Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,18750.0
+BTN,Bhutan,South Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,18520.0
+MNG,Mongolia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,18460.0
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.PP.CD,2025,18240.0
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,17580.0
+PER,Peru,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,17540.0
+IDN,Indonesia,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,17190.0
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.PP.CD,2025,17150.0
+LKA,Sri Lanka,South Asia,Upper middle income,NY.GNP.PCAP.PP.CD,2025,16750.0
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,16290.0
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,15600.0
+FJI,Fiji,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,15360.0
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,15020.0
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,14870.0
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,14610.0
+PHL,Philippines,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,14460.0
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.PP.CD,2025,14290.0
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,14230.0
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,13640.0
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,13140.0
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,13090.0
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,12530.0
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,NY.GNP.PCAP.PP.CD,2025,12440.0
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,NY.GNP.PCAP.PP.CD,2025,12010.0
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2024,11790.0
+IND,India,South Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,11600.0
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,11390.0
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,11260.0
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,11000.0
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,10960.0
+BGD,Bangladesh,South Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,10710.0
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,10590.0
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,9840.0
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,9800.0
+WSM,Samoa,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,9300.0
+TON,Tonga,East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,9240.0
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,9230.0
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,9120.0
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,8780.0
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,8660.0
+KHM,Cambodia,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,8390.0
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,8240.0
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,8080.0
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,7750.0
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,7640.0
+HND,Honduras,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,7270.0
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6920.0
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6910.0
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6490.0
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,6430.0
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6390.0
+NPL,Nepal,South Asia,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6250.0
+KIR,Kiribati,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,6080.0
+MMR,Myanmar,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,5890.0
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,5700.0
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,NY.GNP.PCAP.PP.CD,2025,5310.0
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,5120.0
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,5100.0
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,NY.GNP.PCAP.PP.CD,2025,5080.0
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4970.0
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4840.0
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4760.0
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.PCAP.PP.CD,2022,4740.0
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4730.0
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4370.0
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4260.0
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,4090.0
+RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,4070.0
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,3990.0
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,3900.0
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3690.0
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3660.0
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3620.0
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3410.0
+MLI,Mali,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3400.0
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,3320.0
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,NY.GNP.PCAP.PP.CD,2025,3130.0
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,2890.0
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,NY.GNP.PCAP.PP.CD,2025,2790.0
+TCD,Chad,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,2770.0
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,NY.GNP.PCAP.PP.CD,2024,2250.0
+NER,Niger,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,2150.0
+SDN,Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,2140.0
+MDG,Madagascar,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1910.0
+MWI,Malawi,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1880.0
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1850.0
+LBR,Liberia,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1840.0
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1640.0
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1540.0
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1390.0
+BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1250.0
+SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2015,1010.0
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,87.013
+MDG,Madagascar,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,85.495
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,84.296
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,83.716
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,82.517
+KHM,Cambodia,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,82.392
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,SL.TLF.CACT.ZS,2025,82.152
+UGA,Uganda,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,80.028
+NER,Niger,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,79.741
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,78.709
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,78.626
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,78.594
+ERI,Eritrea,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,78.348
+BDI,Burundi,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,78.255
+LBR,Liberia,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,76.582
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,76.356
+ISL,Iceland,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,74.926
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,74.786
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,73.775
+SSD,South Sudan,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2023,73.408
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,73.389
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,73.365
+PER,Peru,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,72.856
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,72.778
+MDA,Moldova,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,72.29
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,70.429
+NZL,New Zealand,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,70.352
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,70.247
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,70.005
+SGP,Singapore,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,69.673
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,69.566
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,68.798
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,68.461
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,68.377
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,68.265
+IDN,Indonesia,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,67.965
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,67.9
+MAC,"Macao SAR, China",East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,67.848
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,67.825
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,67.77
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,67.718
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,67.385
+NLD,Netherlands,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,67.248
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,67.09
+MLI,Mali,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,67.036
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,66.98
+CYP,Cyprus,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,66.961
+CHE,Switzerland,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,66.747
+THA,Thailand,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,66.678
+AUS,Australia,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,66.537
+PAN,Panama,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,66.304
+MYS,Malaysia,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,66.12
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,66.087
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,66.074
+NOR,Norway,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,65.606
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,65.489
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,65.171
+EST,Estonia,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,65.128
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,65.098
+URY,Uruguay,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,64.99
+DNK,Denmark,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,64.935
+IRL,Ireland,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,64.844
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,64.839
+BTN,Bhutan,South Asia,Lower middle income,SL.TLF.CACT.ZS,2025,64.82
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,64.814
+BRB,Barbados,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,64.685
+SWE,Sweden,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,64.595
+CHN,China,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,64.551
+CAN,Canada,North America,High income,SL.TLF.CACT.ZS,2025,64.516
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,64.497
+KOR,"Korea, Rep.",East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,64.351
+GEO,Georgia,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,64.312
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,64.306
+ALB,Albania,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,64.263
+BRN,Brunei Darussalam,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,64.235
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,63.98
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,63.93
+RWA,Rwanda,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,63.681
+MDV,Maldives,South Asia,Upper middle income,SL.TLF.CACT.ZS,2025,63.501
+JPN,Japan,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,63.448
+COL,Colombia,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,63.398
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,63.288
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,63.139
+LTU,Lithuania,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,62.918
+BLR,Belarus,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,62.747
+MWI,Malawi,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,62.577
+CHL,Chile,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,62.304
+GUM,Guam,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,62.265
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,62.107
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,61.933
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,61.913
+USA,United States,North America,High income,SL.TLF.CACT.ZS,2025,61.704
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,61.609
+LUX,Luxembourg,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,61.502
+GBR,United Kingdom,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,61.369
+PHL,Philippines,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,61.35
+RUS,Russian Federation,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,61.113
+HUN,Hungary,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.578
+DEU,Germany,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.571
+LVA,Latvia,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.519
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,60.513
+SVK,Slovak Republic,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.422
+CZE,Czechia,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.341
+AUT,Austria,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,60.124
+MNG,Mongolia,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,59.689
+FIN,Finland,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,59.681
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,59.619
+TCD,Chad,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,59.44
+ARM,Armenia,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,59.388
+SRB,Serbia,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,59.142
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,59.1
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,58.838
+BGD,Bangladesh,South Asia,Lower middle income,SL.TLF.CACT.ZS,2025,58.796
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,58.548
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,58.524
+POL,Poland,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,58.312
+PRT,Portugal,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,58.161
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,58.111
+MNE,Montenegro,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,57.966
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,57.845
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,57.75
+CRI,Costa Rica,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,57.659
+SVN,Slovenia,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,57.565
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,SL.TLF.CACT.ZS,2025,57.499
+ESP,Spain,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,57.41
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,SL.TLF.CACT.ZS,2025,57.366
+FJI,Fiji,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,57.16
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,57.117
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,57.025
+HND,Honduras,Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,56.556
+NCL,New Caledonia,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,56.421
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,56.356
+CHI,Channel Islands,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,56.356
+BGR,Bulgaria,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,56.115
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,55.772
+IND,India,South Asia,Lower middle income,SL.TLF.CACT.ZS,2025,55.658
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,55.584
+FRA,France,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,55.346
+MMR,Myanmar,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,55.088
+GUY,Guyana,Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,54.987
+UKR,Ukraine,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2021,54.639
+TUR,Turkiye,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,54.379
+VIR,Virgin Islands (U.S.),Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,54.356
+BEL,Belgium,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,54.274
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,53.823
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,53.372
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,52.61
+PYF,French Polynesia,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,52.369
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2025,52.335
+CUB,Cuba,Latin America & Caribbean ,Upper middle income,SL.TLF.CACT.ZS,2025,52.248
+HRV,Croatia,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,52.143
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,52.07
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,52.019
+GRC,Greece,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,51.958
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,51.935
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,51.927
+ROU,Romania,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,51.331
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,51.191
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,51.058
+TON,Tonga,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,49.808
+ITA,Italy,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,49.302
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,48.991
+LKA,Sri Lanka,South Asia,Upper middle income,SL.TLF.CACT.ZS,2025,48.517
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,SL.TLF.CACT.ZS,2025,47.963
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,47.457
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2025,45.219
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2022,44.991
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2025,44.568
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2025,43.941
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2023,43.424
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,SL.TLF.CACT.ZS,2025,42.779
+WSM,Samoa,East Asia & Pacific,Upper middle income,SL.TLF.CACT.ZS,2025,42.534
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,SL.TLF.CACT.ZS,2025,42.031
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,SL.TLF.CACT.ZS,2025,41.533
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,SL.TLF.CACT.ZS,2025,40.965
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,SL.TLF.CACT.ZS,2025,40.784
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,40.772
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,SL.TLF.CACT.ZS,2025,40.052
+NPL,Nepal,South Asia,Lower middle income,SL.TLF.CACT.ZS,2025,39.244
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,SL.TLF.CACT.ZS,2025,38.276
+SDN,Sudan,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2022,37.523
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,SL.TLF.CACT.ZS,2025,37.457
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,SL.TLF.CACT.ZS,2025,36.898
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,33.846
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,SL.TLF.CACT.ZS,2025,33.103
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,SL.TLF.CACT.ZS,2025,31.744
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,23.342

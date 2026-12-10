@@ -1,0 +1,162 @@
+"""Ask questions about Puerto Rico's income data in plain English.
+
+Claude reads the table descriptions, writes SQL, runs it against the local DuckDB
+file through one read-only tool, and answers with the numbers it got back. Every
+query it runs is printed, so you can check the work.
+
+Setup:
+    pip install -r requirements.txt
+    ant auth login        # or set ANTHROPIC_API_KEY
+    python src/fetch_data.py && python src/build_dataset.py
+
+Use:
+    python ask/ask.py "Which states have a lower share of college graduates than Puerto Rico?"
+    python ask/ask.py            # interactive mode, type 'exit' to quit
+"""
+import pathlib
+import re
+import sys
+
+import anthropic
+import duckdb
+
+DB = pathlib.Path(__file__).resolve().parent.parent / "data" / "pr_income.duckdb"
+MODEL = "claude-opus-5-5"
+MAX_ROWS = 200
+
+con = duckdb.connect(str(DB), read_only=True)
+
+METRICS = ("Metric columns (same in states, states_5y and municipios): population; households; median_hh_income and "
+           "median_hh_income_moe (90% margin of error); mean_hh_income (aggregate household income / households); per_capita_income; "
+           "median_personal_income (people 15+ with income); median_earnings (workers 16+); median_earnings_fulltime (full-time, "
+           "year-round workers); gini (0 to 1); people_in_poverty and poverty_rate (% of people); snap_nap_pct (% of households "
+           "receiving SNAP, or NAP in Puerto Rico); cash_assistance_pct and ssi_pct (% of households); medicaid_pct (% of people with "
+           "Medicaid or other means-tested public coverage); pop_16plus; lfpr (labor force participation, % of people 16+); "
+           "employment_rate (% of people 16+ employed); unemployment_rate (% of civilian labor force); bachelors_pct (% of people 25+ "
+           "with a bachelor's degree or higher). Dollar figures are in each survey year's dollars.")
+
+TABLE_NOTES = {
+    "states": "Census ACS 1-year estimates, years 2021 to 2025, one row per year and place. abbr is the postal code: 50 states, "
+              "'DC', 'PR' (Puerto Rico, from the Puerto Rico Community Survey) and 'US' (the 50 states and DC; Puerto Rico not included). "
+              + METRICS,
+    "states_5y": "Census ACS 5-year estimates for 2020-2024, same places and metrics as states. Use it when comparing with municipios.",
+    "municipios": "Puerto Rico's 78 municipios, Puerto Rico Community Survey 5-year estimates 2020-2024. Same metric columns.",
+    "income_brackets": "Share of households in each of 16 income brackets (bracket, ordered by bracket_order), 2025, for every place in states (abbr).",
+    "world": "World Bank World Development Indicators, the latest value per country (latest_year) for each indicator: "
+             "NY.GDP.PCAP.CD GDP per person (current US$), NY.GNP.PCAP.CD GNI per person (Atlas, US$), NY.GNP.PCAP.PP.CD GNI per person "
+             "(PPP, international $), NY.GDP.MKTP.CD and NY.GNP.MKTP.CD totals, SL.TLF.CACT.ZS labor force participation 15+ "
+             "(ILO modeled, %). Puerto Rico is iso3 'PRI'. Countries only, no regional aggregates.",
+    "world_series": "The same World Bank indicators by year, 2015 to 2025.",
+}
+
+
+def schema_text() -> str:
+    parts = []
+    for (table,) in con.execute("select table_name from information_schema.tables order by table_name").fetchall():
+        cols = con.execute(
+            "select column_name, data_type from information_schema.columns where table_name = ? order by ordinal_position",
+            [table],
+        ).fetchall()
+        col_list = ", ".join(f"{c} {t}" for c, t in cols)
+        parts.append(f"- {table}({col_list})\n  {TABLE_NOTES.get(table, '')}")
+    return "\n".join(parts)
+
+
+SYSTEM = f"""You answer questions about income, poverty, public assistance, work and education in Puerto Rico, the US states
+and other countries, using a DuckDB database built from Census and World Bank data.
+
+Tables:
+{schema_text()}
+
+How to work:
+- Use the run_sql tool to get every number you report. Do not answer from memory.
+- Write DuckDB SQL. Look at a few rows first if you are unsure what values a column holds.
+- In the answer, give the number with its unit, year and source table, then one or two sentences of context.
+- Compare like with like: 1-year (states) with 1-year, 5-year (states_5y, municipios) with 5-year.
+- When two places differ by less than their margins of error, say the difference may not be meaningful.
+- If the data cannot answer the question, say so and say what data would. Mark any explanation that goes beyond the numbers as an interpretation.
+- Keep answers short: a few sentences, or a small table when comparing several items."""
+
+_ALLOWED = re.compile(r"^\s*(select|with)\b", re.IGNORECASE)
+
+
+def run_query(query: str) -> str:
+    """Run one read-only query and return the result as a text table."""
+    if not _ALLOWED.match(query) or ";" in query.strip().rstrip(";"):
+        return "Error: only a single SELECT or WITH query is allowed."
+    try:
+        df = con.execute(query).df()
+    except duckdb.Error as e:
+        return f"Error: {e}"
+    note = ""
+    if len(df) > MAX_ROWS:
+        note = f"\n({len(df)} rows; showing the first {MAX_ROWS}. Aggregate in SQL for the full picture.)"
+        df = df.head(MAX_ROWS)
+    return (df.to_string(index=False) if len(df) else "(no rows)") + note
+
+
+TOOLS = [{
+    "name": "run_sql",
+    "description": "Run a read-only DuckDB SQL query against the Puerto Rico income database and return the rows as a text table.",
+    "input_schema": {
+        "type": "object",
+        "properties": {"query": {"type": "string", "description": "A single SELECT (or WITH ... SELECT) statement in DuckDB SQL."}},
+        "required": ["query"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}]
+MAX_TOOL_ROUNDS = 12
+
+
+def ask(client: anthropic.Anthropic, question: str, history: list) -> str:
+    """One question, answered with as many SQL calls as Claude needs. `history` keeps follow-ups in context."""
+    history.append({"role": "user", "content": question})
+    for _ in range(MAX_TOOL_ROUNDS):
+        response = client.beta.messages.create(
+            model=MODEL,
+            max_tokens=16000,
+            system=SYSTEM,
+            tools=TOOLS,
+            messages=history,
+            output_config={"effort": "medium"},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",  # if the model declines, the API retries on a fallback model
+        )
+        history.append({"role": "assistant", "content": response.content})
+        if response.stop_reason == "refusal":
+            return "The model declined to answer that question."
+        calls = [b for b in response.content if b.type == "tool_use"]
+        if response.stop_reason != "tool_use" or not calls:
+            return "\n".join(b.text for b in response.content if b.type == "text").strip()
+        results = []
+        for call in calls:
+            query = call.input.get("query", "") if isinstance(call.input, dict) else ""
+            print(f"\n  [sql] {' '.join(query.split())}")
+            output = run_query(query)
+            results.append({"type": "tool_result", "tool_use_id": call.id, "content": output,
+                            "is_error": output.startswith("Error:")})
+        history.append({"role": "user", "content": results})
+    return "Stopped after too many queries without a final answer. Try a narrower question."
+
+
+def main() -> None:
+    client = anthropic.Anthropic()
+    history: list = []
+    if len(sys.argv) > 1:
+        print(ask(client, " ".join(sys.argv[1:]), history))
+        return
+    print("Ask about income, poverty, assistance, work and education in Puerto Rico, the states and the world. Type 'exit' to quit.")
+    while True:
+        try:
+            q = input("\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if q.lower() in {"exit", "quit"}:
+            break
+        if q:
+            print("\n" + ask(client, q, history))
+
+
+if __name__ == "__main__":
+    main()
