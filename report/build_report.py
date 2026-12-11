@@ -455,7 +455,7 @@ rent_q1, rent_med, rent_q3 = mh.median_rent_pct_income.quantile([.25, .5, .75])
 burd_k = mh.housing_burdened_pct.idxmax()
 
 
-def muni_scatter(h=360):
+def muni_scatter(h=300):
     left, right, top, bot = 78, W - 30, 20, h - 50
     xr, yr = (10000, 50000), (0, 900)
     xs = lambda v: scale(v, xr[0], xr[1], left, right)
@@ -489,7 +489,7 @@ def muni_scatter(h=360):
 page(f"""
 <div class="kicker">Cost of living · housing inside Puerto Rico</div>
 <h2>Cheap housing is mostly a rural story: the San Juan area pays up to six times more, and pay rises with it</h2>
-<p class="dek">Median monthly housing cost against median household income for each of the 78 municipios, 2020 to 2024. The dashed line is the trend.</p>
+<p class="dek">Median monthly housing cost against median household income for each of the 78 municipios, 2020 to 2024. Housing cost is what residents actually pay, owners and renters together: owners with no mortgage pay only taxes, insurance and utilities. It is not the asking rent on listings. The dashed line is the trend.</p>
 <div class="chart">{muni_scatter()}</div>
 <div class="row3">
   <div><b>{mh_hi.iloc[0] / mh_lo.iloc[0]:.1f}x</b>housing cost in {mh_hi.index[0]} ({money(mh_hi.iloc[0])} a month) against {mh_lo.index[0]} ({money(mh_lo.iloc[0])})</div>
@@ -619,6 +619,32 @@ page(f"""
 </div>
 {takeaway(f"The highest-income municipios ring San Juan, where jobs in government, health, finance and professional services concentrate (an inference from their location, not from this data). The lowest are mostly in the central mountains and the southwest, where poverty passes 50%: {muni.poverty_rate.gt(50).sum()} of 78 municipios have a poverty rate above 50%.")}""",
      "Source: U.S. Census Bureau, Puerto Rico Community Survey 2020-2024 5-year estimates, table B19013, by municipio (county equivalent). Five-year figures are averaged over the period and are not comparable with the 1-year figures on other pages.")
+
+# 10b where the money is: mean vs median by municipio
+mm = muni.copy()
+mm["gap"] = mm.mean_hh_income / mm.median_hh_income
+mm_top = mm.sort_values("mean_hh_income", ascending=False).head(8)
+mx2 = mm_top.mean_hh_income.max() * 1.02
+rows_mm = "".join(
+    f'<div class="mm"><span>{esc(k)}</span><i><b style="width:{r.median_hh_income / mx2 * 100:.1f}%;background:{PALE}"></b>'
+    f'<b style="width:{(r.mean_hh_income - r.median_hh_income) / mx2 * 100:.1f}%;background:{PR}"></b></i>'
+    f'<em>{money(r.median_hh_income)}</em><em class="p">{money(r.mean_hh_income)}</em><em>{r.gap:.1f}x</em></div>'
+    for k, r in mm_top.iterrows())
+gk = mm.gap.idxmax()
+page(f"""
+<div class="kicker">Context · where the money is</div>
+<h2>Averages show the wealth medians hide: in Dorado, San Juan and Guaynabo the average household earns about twice the typical one</h2>
+<p class="dek">Median (the household in the middle) and mean (total income divided by households) household income, 2020 to 2024. The eight highest means. A wide gap means a small group of high earners pulls the average up.</p>
+<div class="mmh"><span></span><span>Median</span><span>Mean</span><span>Mean ÷ median</span></div>
+<div class="mms">{rows_mm}</div>
+<div class="legend"><i style="background:{PALE}"></i>Median household <i style="background:{PR}"></i>Extra pulled up by high earners (mean minus median)</div>
+<div class="row3">
+  <div><b>{mm.at[gk, 'gap']:.1f}x</b>{gk}'s mean over its median ({money(mm.at[gk, 'mean_hh_income'])} vs {money(mm.at[gk, 'median_hh_income'])}), the widest gap on the island</div>
+  <div><b>{money(mm.mean_hh_income.max())}</b>{mm.mean_hh_income.idxmax()}'s mean household income, above the US median for the same years ({money(s5.at['US', 'median_hh_income'])})</div>
+  <div><b>{mm.at['San Juan', 'gini']:.2f}</b>San Juan's Gini index of inequality (0 = everyone equal, 1 = one household has everything); the island's median municipio is {mm.gini.median():.2f}</div>
+</div>
+{takeaway(f"Puerto Rico's wealth is real but concentrated around San Juan and Dorado, where high earners pull the averages far above the typical household. That is why listing sites show rents and prices far above these medians: listings show the top of the market, the median shows the household in the middle. In the mountain towns mean and median sit close because almost everyone earns little.")}""",
+     "Source: U.S. Census Bureau, Puerto Rico Community Survey 2020-2024 5-year estimates by municipio, tables B19013, B19025, B19001, B19083.")
 
 # 11 world income
 keep = ["USA", "DEU", "CAN", "ESP", "PRT", "PAN", "URY", "CHL", "PRI", "CRI", "DOM", "MEX", "COL", "JAM"]
@@ -755,6 +781,8 @@ ol.sum{{padding-left:0;list-style:none;counter-reset:n;display:flex;flex-directi
 ol.sum li{{counter-increment:n;display:grid;grid-template-columns:64px 1fr;font-size:22px;line-height:1.42;color:{INK2};padding:18px 0;border-bottom:1px solid {RULE}}}
 ol.sum li::before{{content:counter(n);font-size:44px;font-weight:800;color:{PR};line-height:1}}
 ol.sum li b{{color:{INK};display:block;font-size:26px}}
+.mmh,.mm{{display:grid;grid-template-columns:200px 1fr 110px 120px 90px;gap:12px;align-items:center}}.mmh{{font-size:16px;color:{INK2};font-weight:700;grid-template-columns:200px 1fr 110px 120px 90px}}.mmh span:first-child{{grid-column:1/3}}
+.mms{{display:flex;flex-direction:column;gap:9px}}.mm span{{font-size:20px;font-weight:600}}.mm i{{display:flex;height:24px}}.mm i b{{display:block;height:100%}}.mm em{{font-style:normal;text-align:right;font-size:20px;color:{INK2}}}.mm em.p{{color:{PR};font-weight:800}}
 .take{{background:#fff4f0;border-left:6px solid {PR};padding:18px 22px;font-size:21px;line-height:1.45;margin-top:auto}}
 .take b{{display:block;font-size:17px;color:{PR};margin-bottom:4px}}
 .row3+.take{{margin-top:22px}}.take+footer{{margin-top:22px}}
