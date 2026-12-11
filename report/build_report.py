@@ -503,7 +503,8 @@ page(f"""
 pr21 = sql("select * from states where abbr = 'PR' and year = 2021").iloc[0]
 big = mh[mh.cash_renters >= 5000].sort_values("rent_recent_movers", ascending=False)
 ZILLOW_AVG, ZILLOW_N = 2000, 1723          # Zillow Rental Manager, Puerto Rico, updated Dec 9, 2026
-FMR_PR, FMR_SJ = 602, 663                  # HUD FY2026 two-bedroom FMR (NLIHC Out of Reach 2026; San Juan from its $12.75 housing wage x 52)
+FMR_PR, FMR_SJ = 602, 663                  # HUD FY2026 two-bedroom FMR, island and San Juan-Guaynabo HMFA, as published in NLIHC Out of Reach 2026
+# Zillow's downloadable rent index (ZORI) has no Puerto Rico rows at metro, county, city or ZIP level (checked Dec 11, 2026).
 ladder = [("All renters, Census median", pr.median_gross_rent, "PR"),
           ("Renters who moved in 2023 or later", pr.rent_recent_movers, "PR"),
           ("HUD fair market rent, 2 bedrooms, island", FMR_PR, "o"),
@@ -513,7 +514,7 @@ ladder = [("All renters, Census median", pr.median_gross_rent, "PR"),
 page(f"""
 <div class="kicker">Cost of living · rent today</div>
 <h2>Listings ask about $2,000 a month; the typical renter who moved in since 2023 pays {money(pr.rent_recent_movers)}</h2>
-<p class="dek">Monthly rent, four sources. Census: rent plus utilities renters report paying, {YEAR}. HUD: near the 40th percentile of recent movers' rents. Zillow: average of homes listed for rent now.</p>
+<p class="dek">Monthly rent, four sources. Census: rent plus utilities renters report paying, {YEAR}. HUD: near the 40th percentile of recent movers' rents. Zillow: average of homes listed for rent now; its rent index does not cover Puerto Rico.</p>
 <div class="pair ladder">{compare(ladder, ZILLOW_AVG * 1.05, money)}</div>
 <div class="panels">
   <div class="pair"><h3>Recent movers' median rent, largest renter municipios, 2020-2024</h3>
