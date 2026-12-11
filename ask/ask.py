@@ -55,7 +55,7 @@ TABLE_NOTES = {
     "gdp": "GDP per person by state, 2021-2025: BEA current-dollar GDP (states, US) and World Bank GDP (Puerto Rico), divided by ACS population.",
     "federal": "Federal obligations by state from USAspending.gov (place of performance), fiscal_year 2024 and 2025. program is grants_all "
                "(all grants), medicaid (93.778), snap_nap (SNAP 10.551/10.561, Puerto Rico NAP 10.566), social_security, ssi. "
-               "per_resident, per_medicaid_enrollee and per_snap_nap_household use ACS counts. abbr 'US' = sum of the 50 states and DC.",
+               "per_resident, per_medicaid_enrollee and per_snap_nap_household use ACS self-reported counts, which undercount Medicaid enrollment in the states (for per-enrollee Medicaid use MACPAC: FY2024 PR $3,293 vs states $10,426). abbr 'US' = sum of the 50 states and DC.",
     "gas": "Monthly average retail price of regular gasoline in $ per gallon: pr_regular (DACO, Puerto Rico) and us_regular (EIA, US).",
     "world": "World Bank World Development Indicators, the latest value per country (latest_year) for each indicator: "
              "NY.GDP.PCAP.CD GDP per person (current US$), NY.GNP.PCAP.CD GNI per person (Atlas, US$), NY.GNP.PCAP.PP.CD GNI per person "
