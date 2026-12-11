@@ -446,6 +446,59 @@ page(f"""
 {takeaway(f"Rents in Puerto Rico have stayed roughly in line with local incomes, and most owners have no mortgage, so the share of cost-burdened households ({pr.housing_burdened_pct:.0f}%) is below the US ({us.housing_burdened_pct:.0f}%). The pressure falls on anyone trying to buy: a typical home costs {pr.home_value_x_income:.1f} years of median income, more than in most states.")}""",
      f"{ACS_SRC}, tables B25070, B25091, B25077, B19013. Households whose burden could not be computed (no income or no cash rent) are left out.")
 
+# C2b housing inside Puerto Rico, by municipio
+mh = muni.copy()
+mh_r = mh.median_hh_income.corr(mh.median_housing_cost)
+mh_hi = mh.median_housing_cost.sort_values(ascending=False)
+mh_lo = mh.median_housing_cost.sort_values()
+rent_q1, rent_med, rent_q3 = mh.median_rent_pct_income.quantile([.25, .5, .75])
+burd_k = mh.housing_burdened_pct.idxmax()
+
+
+def muni_scatter(h=360):
+    left, right, top, bot = 78, W - 30, 20, h - 50
+    xr, yr = (10000, 50000), (0, 900)
+    xs = lambda v: scale(v, xr[0], xr[1], left, right)
+    ys = lambda v: scale(v, yr[0], yr[1], bot, top)
+    body = ""
+    for t in range(0, 901, 150):
+        body += f'<line x1="{left}" x2="{right}" y1="{ys(t):.1f}" y2="{ys(t):.1f}" stroke="{RULE}" stroke-width="{2 if t == 0 else 1}"/>'
+        body += text(left - 10, ys(t) + 6, money(t), 17, INK2, "end")
+    for t in range(10000, 50001, 10000):
+        body += text(xs(t), h - 18, f"${t // 1000}K", 17, INK2, "middle")
+    body += text(right, h - 18, "", 17)
+    # least-squares line, to show the trend
+    b = mh.median_hh_income.cov(mh.median_housing_cost) / mh.median_hh_income.var()
+    a = mh.median_housing_cost.mean() - b * mh.median_hh_income.mean()
+    x0, x1 = mh.median_hh_income.min(), mh.median_hh_income.max()
+    body += f'<line x1="{xs(x0):.1f}" y1="{ys(a + b * x0):.1f}" x2="{xs(x1):.1f}" y2="{ys(a + b * x1):.1f}" stroke="{INK2}" stroke-width="2" stroke-dasharray="6 6"/>'
+    hl = {"San Juan": (-14, -10, "end"), "Guaynabo": (-14, -12, "end"), "Carolina": (0, -18, "middle"),
+          "Las Marías": (0, 30, "middle"), "Maricao": (12, 20, "start"), "Guánica": (0, -16, "middle"),
+          "Bayamón": (14, 22, "start"), "Orocovis": (12, 6, "start")}
+    for k, r in mh.iterrows():
+        c = PR if k in hl else OTHER
+        body += f'<circle cx="{xs(r.median_hh_income):.1f}" cy="{ys(r.median_housing_cost):.1f}" r="{9 if k in hl else 7}" fill="{c}" stroke="{BG}" stroke-width="1.5"/>'
+    for k, (dx, dy, anc) in hl.items():
+        r = mh.loc[k]
+        body += text(xs(r.median_hh_income) + dx, ys(r.median_housing_cost) + dy, f"{k} {money(r.median_housing_cost)}", 18, PR, anc, 700)
+    body += text(left + 8, top + 18, "Monthly housing cost", 18, INK2, weight=700)
+    body += text(right, bot - 10, "Median household income →", 18, INK2, "end", 700)
+    return svg(W, h, body)
+
+
+page(f"""
+<div class="kicker">Cost of living · housing inside Puerto Rico</div>
+<h2>Cheap housing is mostly a rural story: the San Juan area pays up to six times more, and pay rises with it</h2>
+<p class="dek">Median monthly housing cost against median household income for each of the 78 municipios, 2020 to 2024. The dashed line is the trend.</p>
+<div class="chart">{muni_scatter()}</div>
+<div class="row3">
+  <div><b>{mh_hi.iloc[0] / mh_lo.iloc[0]:.1f}x</b>housing cost in {mh_hi.index[0]} ({money(mh_hi.iloc[0])} a month) against {mh_lo.index[0]} ({money(mh_lo.iloc[0])})</div>
+  <div><b>{mh_r:.2f}</b>correlation between income and housing cost across municipios: where housing is cheap, pay is low</div>
+  <div><b>{rent_med:.0f}%</b>of income on rent for the typical renter in the middle municipio; half of all 78 fall between {rent_q1:.0f}% and {rent_q3:.0f}%</div>
+</div>
+{takeaway(f"The island-wide figure of {money(pr.median_housing_cost)} a month blends two different places. Around San Juan, typical housing runs {money(mh.loc[['Guaynabo', 'Carolina', 'San Juan'], 'median_housing_cost'].min())} to {money(mh_hi.iloc[0])} a month, and owners with a mortgage pay {money(mh.loc[['Carolina', 'San Juan', 'Guaynabo'], 'median_owner_cost_mortgage'].min())} to {money(mh.loc[['Carolina', 'San Juan', 'Guaynabo'], 'median_owner_cost_mortgage'].max())}. In the mountain and southwest towns housing is cheap, but so is pay, so renters give up about the same share of income everywhere. {burd_k} has it worst: metro prices on a {money(mh.at[burd_k, 'median_hh_income'])} median income, and {mh.at[burd_k, 'housing_burdened_pct']:.0f}% of households are cost burdened, the most of any municipio.")}""",
+     "Source: U.S. Census Bureau, Puerto Rico Community Survey 2020-2024 5-year estimates by municipio, tables B25105, B19013, B25071, B25088, B25070.")
+
 # C3 electricity
 rows = state_rows("electric_pct_income", list(states.electric_pct_income.sort_values(ascending=False).index[:10]) + ["US", "PR"])
 page(f"""
@@ -627,7 +680,7 @@ page(f"""
   <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
   <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. The top 5% average {pr.mean_income_top5 / pr.mean_income_q1:.0f} times the bottom 20%, and about a third of what the island produces leaves as income to owners elsewhere.</div></li>
   <li><div><b>The safety net carries more weight, with less federal money.</b> {pr.poverty_rate:.0f}% of residents are in poverty and {pr.medicaid_pct:.0f}% have Medicaid-type coverage, yet federal Medicaid spends about {fv('medicaid', 'per_medicaid_enrollee', 'PR') / fv('medicaid', 'per_medicaid_enrollee', 'US') * 100:.0f}% as much per person covered as in the states.</div></li>
-  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, and fewer households are cost burdened. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
+  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, though up to {mh_hi.iloc[0] / mh_lo.iloc[0]:.0f} times more around San Juan than in the mountain towns. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
   <li><div><b>Too few adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US. Puerto Rico is older than any state and keeps losing young adults to the states.</div></li>
   <li><div><b>Degrees do not close the gap.</b> {pr.bachelors_pct:.0f}% of adults have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
 </ol>""", "Figures from the pages above. Sources and definitions on the next page.")

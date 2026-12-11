@@ -4,7 +4,7 @@ The typical Puerto Rico household earns about a third of the US median, and abou
 
 This is a rebuild, from scratch, of an earlier project of mine comparing Puerto Rico's average and median wages with the US and the world.
 
-**Report (PDF, 24 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
+**Report (PDF, 25 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
 
 ![Report cover](report/pages/page-01.png)
 
@@ -107,7 +107,7 @@ python ask/ask.py
 src/fetch_data.py         download Census, EIA, BEA, USAspending, DACO and World Bank data
 src/build_dataset.py      clean into tidy tables + DuckDB
 notebooks/analysis.ipynb  analysis and exploratory charts
-report/build_report.py    designed 24-page PDF report (LinkedIn carousel size)
+report/build_report.py    designed 25-page PDF report (LinkedIn carousel size)
 charts/                   exported charts
 data/processed/           cleaned CSVs (checked in)
 ask/ask.py                plain-English Q&A over the data
