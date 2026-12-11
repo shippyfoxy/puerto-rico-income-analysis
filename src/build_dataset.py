@@ -84,6 +84,11 @@ def metrics(prefix: str, keep) -> pd.DataFrame:
     m["median_gross_rent"] = T("B25064")[1]                       # rent plus utilities the renter pays
     m["median_rent_pct_income"] = T("B25071")[1]
     m["median_housing_cost"] = T("B25105")[1]                     # monthly, owners and renters together
+    m["rent_recent_movers"] = T("B25113")[2].where(lambda v: v > 0)                     # median gross rent, moved in 2023 or later
+    gr = T("B25063")
+    m["no_cash_rent_pct"] = gr[27] / gr[1] * 100                  # renters who pay no cash rent
+    m["rent_2000_plus_pct"] = gr[[23, 24, 25, 26]].sum(axis=1) / gr[2] * 100   # cash renters paying $2,000+
+    m["cash_renters"] = gr[2]
     oc = T("B25088")
     m["median_owner_cost_mortgage"] = oc[2]
     m["median_owner_cost_no_mortgage"] = oc[3]

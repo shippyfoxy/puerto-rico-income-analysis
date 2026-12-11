@@ -4,7 +4,7 @@ The typical Puerto Rico household earns about a third of the US median, and abou
 
 This is a rebuild, from scratch, of an earlier project of mine comparing Puerto Rico's average and median wages with the US and the world.
 
-**Report (PDF, 26 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
+**Report (PDF, 27 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
 
 ![Report cover](report/pages/page-01.png)
 
@@ -24,13 +24,13 @@ This is a rebuild, from scratch, of an earlier project of mine comparing Puerto 
 
 **4. Work and who lives here.** 47.2% of people 16 and over were working or looking for work, against 63.5% in the US and 53.8% in West Virginia, the lowest state. On the World Bank's comparable measure, Puerto Rico ranks 169 of 184 countries and territories. Puerto Rico's median age (47.3) is older than any state, 26% of residents are 65 or older, and from 2021 to 2025 it lost a net 86,000 people to the states, most of them 18 to 34.
 
-**5. Cost of living: cheaper housing does not make up the difference.** The typical Puerto Rico household spends $389 a month on housing (rent or mortgage, utilities, taxes, insurance), about a quarter of the US figure ($1,499) and half of the lowest state. 64% of owned homes have no mortgage, the highest share anywhere, and fewer households are cost burdened (23% pay 30%+ of income on housing, against 34% in the US). But buying is harder: a typical home costs 5.2 years of median income, more than in 38 states. Electricity takes 4.7% of median income, more than in any state (US 2.1%). And 95% of commuters drive while 12.5% of households have no vehicle. Gasoline costs about the same per gallon as in the US ($2.98 vs $3.10 in 2025), so a 12-gallon tank takes 6.4% of a week's median income against 2.3% in the US. After housing, the typical household keeps $24,604 a year, 51% of what is left in Mississippi and 37% of the US.
+**5. Cost of living: cheaper housing does not make up the difference.** The typical Puerto Rico household spends $389 a month on housing (rent or mortgage, utilities, taxes, insurance), about a quarter of the US figure ($1,499) and half of the lowest state. 64% of owned homes have no mortgage, the highest share anywhere, and fewer households are cost burdened (23% pay 30%+ of income on housing, against 34% in the US). But buying is harder: a typical home costs 5.2 years of median income, more than in 38 states. Electricity takes 4.7% of median income, more than in any state (US 2.1%). And 95% of commuters drive while 12.5% of households have no vehicle. Gasoline costs about the same per gallon as in the US ($2.98 vs $3.10 in 2025), so a 12-gallon tank takes 6.4% of a week's median income against 2.3% in the US. **Rent today.** Listings tell a different story from the survey: Zillow's Puerto Rico listings average $2,000 a month (about 1,700 homes, Dec 2026), while renters who moved in 2023 or later report a median $662 with utilities ($1,113 in Guaynabo) and HUD's FY2026 two-bedroom fair market rent is $602. Listings are a small, recent slice of the market (under 1% of paying renters); the Census counts every renter, including long-time tenants and public housing, and 40% of renter households pay no cash rent at all. New-mover rent rose 21% from 2021 to 2025. After housing, the typical household keeps $24,604 a year, 51% of what is left in Mississippi and 37% of the US.
 
-![What is left after housing](report/pages/page-16.png)
+![What is left after housing](report/pages/page-18.png)
 
 **6. College degrees do not close the gap.** 30.9% of Puerto Rico adults hold a bachelor's degree or higher, more than in 8 states. Across the states, degree share and income move together closely (correlation 0.82), and states with a similar degree share have median incomes of $67,000 or more.
 
-![College degrees vs income](report/pages/page-17.png)
+![College degrees vs income](report/pages/page-19.png)
 
 **7. Trend.** From 2021 to 2025 Puerto Rico's median grew 32% against 22% for the US, raising it from 32% to 35% of the US median. In dollars the gap still widened, from $47,480 to $55,508.
 
@@ -38,7 +38,7 @@ This is a rebuild, from scratch, of an earlier project of mine comparing Puerto 
 
 **9. The world and where the money goes.** Adjusted for prices (PPP), Puerto Rico's gross national income per person ranks 70 of 196, close to Chile and Uruguay. GDP per person ($40,620, already below every state) is far higher than GNI per person ($27,320): about 32% of what is produced on the island is paid out as income to owners and lenders elsewhere. Among countries with 2024 data, only Luxembourg keeps a smaller share of its output; Ireland, with a similar multinational pattern, is next.
 
-![Where the money goes](report/pages/page-21.png)
+![Where the money goes](report/pages/page-24.png)
 
 The report pages are built by `report/build_report.py` straight from the database, so every figure refreshes with the data. The full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
 
@@ -52,9 +52,11 @@ The report pages are built by `report/build_report.py` straight from the databas
 | [BEA SAGDP](https://apps.bea.gov/regional/downloadzip.htm) | GDP by state |
 | [USAspending.gov API](https://api.usaspending.gov) | Federal grants and program spending by state and territory, FY2024 and FY2025 |
 | [DACO](https://www.daco.pr.gov) and [EIA](https://www.eia.gov/petroleum/gasdiesel/) | Monthly gasoline prices, Puerto Rico and US |
+| [HUD Fair Market Rents FY2026](https://www.huduser.gov/portal/datasets/fmr.html), via [NLIHC Out of Reach 2026](https://nlihc.org/oor) | Two-bedroom fair market rent, Puerto Rico and San Juan area |
+| [Zillow Rental Manager](https://www.zillow.com/rental-manager/market-trends/pr) | Average asking rent of current Puerto Rico listings, Dec 9, 2026 (a snapshot, typed into the report script) |
 | [World Bank World Development Indicators API](https://data.worldbank.org) | GNI and GDP per person, totals, and labor force participation for every country |
 
-ACS tables used: B01003, B19001, B19013, B19025, B19083, B19301, B06011 / B06011PR, B20002, B20018, B17001, B22001, B19057, B19056, C27007, B23025, B15003, and for costs B25003, B25064, B25071, B25070, B25091, B25088, B25105, B25077, B25081, B25044, B08301, B08013, B08303, and for top incomes and people B19080, B19081, B19082, B01001, B01002, B25010, B07001PR, B07401PR. All of it is public. `src/fetch_data.py` downloads everything without an API key; nothing is checked in from a manual download.
+ACS tables used: B01003, B19001, B19013, B19025, B19083, B19301, B06011 / B06011PR, B20002, B20018, B17001, B22001, B19057, B19056, C27007, B23025, B15003, and for costs B25003, B25063, B25064, B25113, B25071, B25070, B25091, B25088, B25105, B25077, B25081, B25044, B08301, B08013, B08303, and for top incomes and people B19080, B19081, B19082, B01001, B01002, B25010, B07001PR, B07401PR. All of it is public. `src/fetch_data.py` downloads everything without an API key; nothing is checked in from a manual download.
 
 ## Caveats
 
@@ -107,7 +109,7 @@ python ask/ask.py
 src/fetch_data.py         download Census, EIA, BEA, USAspending, DACO and World Bank data
 src/build_dataset.py      clean into tidy tables + DuckDB
 notebooks/analysis.ipynb  analysis and exploratory charts
-report/build_report.py    designed 26-page PDF report (LinkedIn carousel size)
+report/build_report.py    designed 27-page PDF report (LinkedIn carousel size)
 charts/                   exported charts
 data/processed/           cleaned CSVs (checked in)
 ask/ask.py                plain-English Q&A over the data

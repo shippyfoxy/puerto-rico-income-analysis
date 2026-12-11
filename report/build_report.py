@@ -499,6 +499,33 @@ page(f"""
 {takeaway(f"The island-wide figure of {money(pr.median_housing_cost)} a month blends two different places. Around San Juan, typical housing runs {money(mh.loc[['Guaynabo', 'Carolina', 'San Juan'], 'median_housing_cost'].min())} to {money(mh_hi.iloc[0])} a month, and owners with a mortgage pay {money(mh.loc[['Carolina', 'San Juan', 'Guaynabo'], 'median_owner_cost_mortgage'].min())} to {money(mh.loc[['Carolina', 'San Juan', 'Guaynabo'], 'median_owner_cost_mortgage'].max())}. In the mountain and southwest towns housing is cheap, but so is pay, so renters give up about the same share of income everywhere. {burd_k} has it worst: metro prices on a {money(mh.at[burd_k, 'median_hh_income'])} median income, and {mh.at[burd_k, 'housing_burdened_pct']:.0f}% of households are cost burdened, the most of any municipio.")}""",
      "Source: U.S. Census Bureau, Puerto Rico Community Survey 2020-2024 5-year estimates by municipio, tables B25105, B19013, B25071, B25088, B25070.")
 
+# C2c what renters pay vs what listings ask
+pr21 = sql("select * from states where abbr = 'PR' and year = 2021").iloc[0]
+big = mh[mh.cash_renters >= 5000].sort_values("rent_recent_movers", ascending=False)
+ZILLOW_AVG, ZILLOW_N = 2000, 1723          # Zillow Rental Manager, Puerto Rico, updated Dec 9, 2026
+FMR_PR, FMR_SJ = 602, 663                  # HUD FY2026 two-bedroom FMR (NLIHC Out of Reach 2026; San Juan from its $12.75 housing wage x 52)
+ladder = [("All renters, Census median", pr.median_gross_rent, "PR"),
+          ("Renters who moved in 2023 or later", pr.rent_recent_movers, "PR"),
+          ("HUD fair market rent, 2 bedrooms, island", FMR_PR, "o"),
+          ("HUD fair market rent, 2 bedrooms, San Juan area", FMR_SJ, "o"),
+          ("Zillow listings, average asking rent", ZILLOW_AVG, "o"),
+          ("US renters who moved in 2023 or later", us.rent_recent_movers, "US")]
+page(f"""
+<div class="kicker">Cost of living · rent today</div>
+<h2>Listings ask about $2,000 a month; the typical renter who moved in since 2023 pays {money(pr.rent_recent_movers)}</h2>
+<p class="dek">Monthly rent, four sources. Census: rent plus utilities renters report paying, {YEAR}. HUD: near the 40th percentile of recent movers' rents. Zillow: average of homes listed for rent now.</p>
+<div class="pair ladder">{compare(ladder, ZILLOW_AVG * 1.05, money)}</div>
+<div class="panels">
+  <div class="pair"><h3>Recent movers' median rent, largest renter municipios, 2020-2024</h3>
+    {compare([(k, r.rent_recent_movers, "PR") for k, r in big.head(5).iterrows()], ZILLOW_AVG * 0.6, money)}</div>
+  <div class="row1">
+    <div><b>{pr.rent_2000_plus_pct:.0f}%</b>of renters paying cash rent pay $2,000 or more (US {us.rent_2000_plus_pct:.0f}%)</div>
+    <div><b>{pr.no_cash_rent_pct:.0f}%</b>of renter households pay no cash rent at all, far above any state (highest, {NAMES[extreme('no_cash_rent_pct')[0]]}, {extreme('no_cash_rent_pct')[1]:.0f}%)</div>
+  </div>
+</div>
+{takeaway(f"Both are real; they measure different things. Zillow lists about {ZILLOW_N:,} homes at one moment, under 1% of the island's {pr.cash_renters / 1000:.0f}K paying renters, and likely skewed to the San Juan area and newer units (an inference). The Census counts every renter, including long-time tenants and public housing. New-mover rent is rising: {money(pr21.rent_recent_movers)} in 2021, {money(pr.rent_recent_movers)} in {YEAR}, up {(pr.rent_recent_movers / pr21.rent_recent_movers - 1) * 100:.0f}%.")}""",
+     f"Sources: Census ACS/PRCS {YEAR} 1-year and 2020-2024 5-year, tables B25064, B25113, B25063; HUD FY2026 Fair Market Rents via NLIHC Out of Reach 2026; Zillow Rental Manager market trends, Puerto Rico, Dec 9, 2026.")
+
 # C3 electricity
 rows = state_rows("electric_pct_income", list(states.electric_pct_income.sort_values(ascending=False).index[:10]) + ["US", "PR"])
 page(f"""
@@ -722,7 +749,7 @@ page(f"""
   <div><h3>World Bank</h3>
   <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) for every country. api.worldbank.org</p>
   <h3 style="margin-top:14px">Other federal and local sources</h3>
-  <p><b>EIA:</b> electricity bills (EIA-861M) and US gasoline prices. <b>BEA:</b> GDP by state. <b>USAspending.gov:</b> federal spending by state, FY2025. <b>DACO:</b> Puerto Rico gasoline prices.</p>
+  <p><b>EIA:</b> electricity bills (EIA-861M) and US gasoline prices. <b>BEA:</b> GDP by state. <b>USAspending.gov:</b> federal spending by state, FY2025. <b>DACO:</b> Puerto Rico gasoline prices. <b>HUD:</b> FY2026 fair market rents (via NLIHC Out of Reach 2026). <b>Zillow:</b> Rental Manager listings, Dec 2026.</p>
   <h3 style="margin-top:14px">Program rules</h3>
   <p>USDA Food and Nutrition Service, Nutrition Assistance Program for Puerto Rico. Social Security Administration, SSI eligibility in the territories.</p></div>
 </div>
@@ -796,7 +823,7 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .calc-row.pr .tot{{color:{PR}}}.calc-row.us .tot{{color:{US}}}.tot{{font-size:48px;font-weight:800}}.op{{color:{INK2}}}
 .calc-head{{font-size:17px;color:{INK2};order:-1}}
 .srcpage li,.srcpage .src p,.srcpage .note{{font-size:17px}}
-.byline{{font-size:22px;color:{INK2};margin-top:-6px}}.byline b{{color:{INK}}}.copy{{font-weight:600;color:{INK}}}.srcpage{{gap:16px}}
+.byline{{font-size:22px;color:{INK2};margin-top:-6px}}.byline b{{color:{INK}}}.copy{{font-weight:600;color:{INK}}}.srcpage{{gap:12px}}
 .rk.gap{{color:{INK2};font-size:22px;line-height:.6}}
 .mtab{{border-top:2px solid {INK}}}
 .ms{{display:grid;grid-template-columns:270px 120px 120px 130px 1fr;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid {RULE};font-size:21px}}
@@ -806,6 +833,8 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .ms.head{{font-size:16px;color:{INK2};padding:10px 0}}.ms.head em,.ms.head i{{font-size:16px;font-weight:600;color:{INK2};background:none;height:auto}}.ms.head em.p{{font-size:16px}}
 .panels{{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}}.panels h3{{font-size:20px;line-height:1.3;min-height:52px}}
 .panels .bar2{{grid-template-columns:150px 1fr 70px}}.panels .bar2 i{{height:30px}}
+.ladder .bar2{{grid-template-columns:430px 1fr 90px}}.ladder{{gap:8px}}.ladder .bar2 i{{height:24px}}.ladder .bar2{{font-size:18px}}.ladder .bar2 em{{font-size:20px}}
+.row1{{display:flex;flex-direction:column;gap:18px;border-top:2px solid {INK};padding-top:14px}}.row1 div{{font-size:19px;line-height:1.4;color:{INK2}}}.row1 b{{display:block;font-size:40px;color:{INK};font-weight:800;letter-spacing:-.02em}}
 .axis{{font-size:18px;color:{INK2};text-align:right;margin-top:-14px}}
 """
 

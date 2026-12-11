@@ -34,7 +34,7 @@ METRICS = ("Metric columns (same in states, states_5y and municipios): populatio
            "Medicaid or other means-tested public coverage); pop_16plus; lfpr (labor force participation, % of people 16+); "
            "employment_rate (% of people 16+ employed); unemployment_rate (% of civilian labor force); bachelors_pct (% of people 25+ "
            "with a bachelor's degree or higher). Cost of living: owner_pct; owned_free_clear_pct (% of owned homes with no mortgage); "
-           "median_gross_rent (monthly, includes utilities paid by renter); median_rent_pct_income; median_housing_cost (monthly, all "
+           "median_gross_rent (monthly, includes utilities paid by renter); rent_recent_movers (median gross rent, moved in 2023 or later, a proxy for market rent); no_cash_rent_pct; rent_2000_plus_pct (share of cash renters paying 2000+); cash_renters; median_rent_pct_income; median_housing_cost (monthly, all "
            "households, includes utilities, taxes and insurance); median_owner_cost_mortgage / _no_mortgage; median_home_value; "
            "rent_burdened_pct, rent_severe_pct, owner_burdened_pct, housing_burdened_pct (% paying 30%+, or 50%+ for severe, of income on "
            "housing); no_vehicle_pct (% of households); commute_car_pct and commute_transit_pct (% of workers not working from home); "

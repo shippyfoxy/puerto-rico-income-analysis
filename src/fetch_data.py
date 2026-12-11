@@ -48,6 +48,8 @@ TABLES = {
     "B15003": "Educational attainment, 25 and over",
     # cost of living
     "B25003": "Tenure (owners vs renters)",
+    "B25063": "Gross rent brackets (renter households)",
+    "B25113": "Median gross rent by year the householder moved in (recent movers approximate market rent)",
     "B25064": "Median gross rent (rent plus utilities paid by the renter)",
     "B25071": "Median gross rent as a share of household income",
     "B25070": "Gross rent as a share of household income, brackets",
