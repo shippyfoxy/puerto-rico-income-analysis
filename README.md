@@ -4,7 +4,7 @@ The typical Puerto Rico household earns about a third of the US median, and abou
 
 This is a rebuild, from scratch, of an earlier project of mine comparing Puerto Rico's average and median wages with the US and the world.
 
-**Report (PDF, 27 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
+**Report (PDF, 29 pages):** [`report/Puerto_Rico_Income_Report.pdf`](report/Puerto_Rico_Income_Report.pdf)
 
 ![Report cover](report/pages/page-01.png)
 
@@ -40,6 +40,8 @@ This is a rebuild, from scratch, of an earlier project of mine comparing Puerto 
 
 ![Where the money goes](report/pages/page-24.png)
 
+**10. Prices and taxes.** The World Bank estimates Puerto Rico's consumer price level at about 90% of the US in 2021 (a modeled figure; Puerto Rico did not take part in the 2021 International Comparison Program survey), on about a third of US national income per person. That is 17% to 26% above the typical price level for countries with similar income, depending on whether income is measured as GDP or GNI per person, a pattern most small island economies share. Puerto Rico's 11.5% sales tax (IVU) is above every state's average combined rate (Louisiana 10.13%, US 7.53%, Tax Foundation, July 2026). In fiscal year 2025 individual income tax, corporate income tax and the IVU each brought in about $3 billion of the government's $13.6 billion General Fund revenue (Hacienda).
+
 The report pages are built by `report/build_report.py` straight from the database, so every figure refreshes with the data. The full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
 
 ## Data sources
@@ -55,6 +57,7 @@ The report pages are built by `report/build_report.py` straight from the databas
 | [HUD Fair Market Rents FY2026](https://www.huduser.gov/portal/datasets/fmr.html), via [NLIHC Out of Reach 2026](https://nlihc.org/oor) | Two-bedroom fair market rent, Puerto Rico and San Juan area |
 | [Zillow Rental Manager](https://www.zillow.com/rental-manager/market-trends/pr) | Average asking rent of current Puerto Rico listings, Dec 9, 2026 (a snapshot, typed into the report script) |
 | [MACPAC MACStats Exhibit 23](https://www.macpac.gov/macstats/) | Medicaid benefit spending per full-year enrollee by state and territory, FY2024 (typed into the report script) |
+| [Departamento de Hacienda](https://hacienda.pr.gov) FY2025 revenue close, [Tax Foundation](https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/) and [PwC Tax Summaries](https://taxsummaries.pwc.com/puerto-rico) | General Fund revenue by tax, sales tax rates (typed into the report script) |
 | [World Bank World Development Indicators API](https://data.worldbank.org) | GNI and GDP per person, totals, and labor force participation for every country |
 
 ACS tables used: B01003, B19001, B19013, B19025, B19083, B19301, B06011 / B06011PR, B20002, B20018, B17001, B22001, B19057, B19056, C27007, B23025, B15003, and for costs B25003, B25063, B25064, B25113, B25071, B25070, B25091, B25088, B25105, B25077, B25081, B25044, B08301, B08013, B08303, and for top incomes and people B19080, B19081, B19082, B01001, B01002, B25010, B07001PR, B07401PR. All of it is public. `src/fetch_data.py` downloads everything without an API key; nothing is checked in from a manual download.
@@ -65,6 +68,7 @@ ACS tables used: B01003, B19001, B19013, B19025, B19083, B19301, B06011 / B06011
 - **No full spending data.** The federal surveys of household spending and prices (BLS Consumer Expenditure Survey, BEA consumer spending by state) do not cover Puerto Rico, so the report compares the large costs measured the same way everywhere (housing, utilities, electricity, commuting, plus gasoline from DACO) and does not compare food or car prices.
 - **Federal spending** is USAspending obligations by place of performance, which can differ from cash paid out; per-person figures use ACS counts of people covered. "What is left after housing" is a median minus a median, an approximation.
 - **Programs differ.** Puerto Rico's food program (NAP) is a fixed federal block grant with its own eligibility rules, and federal SSI is generally not available to Puerto Rico residents. Shares are not like-for-like with SNAP and SSI in the states.
+- **Price levels.** Puerto Rico's consumer price level is a World Bank model estimate for 2021, not a price survey, and it moved from 105 (2017) to 90 (2021) on the same series, so treat it as approximate.
 - **Market rents.** Zillow's downloadable rent index (ZORI) has no Puerto Rico rows at any level, so the report uses the average asking rent shown on Zillow Rental Manager (a snapshot of current listings). HUD's site blocks automated downloads, so FY2026 fair market rents are taken from the tables NLIHC publishes in Out of Reach 2026.
 - **Survey estimates have margins of error.** Puerto Rico's 2025 median household income is ±$654 at 90% confidence. Small differences between states may not be meaningful; the Puerto Rico gaps here are far larger.
 - **1-year vs 5-year.** Municipio figures are 5-year averages and are compared only with 5-year state figures. There is no 2020 1-year estimate.
@@ -111,7 +115,7 @@ python ask/ask.py
 src/fetch_data.py         download Census, EIA, BEA, USAspending, DACO and World Bank data
 src/build_dataset.py      clean into tidy tables + DuckDB
 notebooks/analysis.ipynb  analysis and exploratory charts
-report/build_report.py    designed 27-page PDF report (LinkedIn carousel size)
+report/build_report.py    designed 29-page PDF report (LinkedIn carousel size)
 charts/                   exported charts
 data/processed/           cleaned CSVs (checked in)
 ask/ask.py                plain-English Q&A over the data

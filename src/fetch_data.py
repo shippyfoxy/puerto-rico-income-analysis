@@ -82,6 +82,8 @@ WB_INDICATORS = {
     "NY.GDP.MKTP.CD": "GDP, current US$ (total)",
     "NY.GNP.MKTP.CD": "GNI, current US$ (total)",
     "SL.TLF.CACT.ZS": "Labor force participation rate, 15+, ILO modeled estimate",
+    "PA.NUS.PRVT.PP": "PPP conversion factor, private consumption (local currency per international $)",
+    "PA.NUS.FCRF": "Official exchange rate (local currency per US$)",
 }
 
 

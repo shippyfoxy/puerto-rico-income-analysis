@@ -812,8 +812,8 @@ LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1280.0
 TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1270.0
 ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,NY.GNP.PCAP.CD,2025,1200.0
 RWA,Rwanda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1150.0
-UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1120.0
 MLI,Mali,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1120.0
+UGA,Uganda,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1120.0
 ETH,Ethiopia,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1110.0
 GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2025,1090.0
 SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.CD,2015,1050.0
@@ -865,8 +865,8 @@ FIN,Finland,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,66300.0
 BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,65500.0
 FRA,France,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,65110.0
 MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2025,64900.0
-GBR,United Kingdom,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,64210.0
 KOR,"Korea, Rep.",East Asia & Pacific,High income,NY.GNP.PCAP.PP.CD,2025,64210.0
+GBR,United Kingdom,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,64210.0
 KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,NY.GNP.PCAP.PP.CD,2024,64040.0
 ITA,Italy,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,62870.0
 ESP,Spain,Europe & Central Asia,High income,NY.GNP.PCAP.PP.CD,2025,59830.0
@@ -1032,6 +1032,425 @@ MOZ,Mozambique,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1540.0
 CAF,Central African Republic,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1390.0
 BDI,Burundi,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2025,1250.0
 SSD,South Sudan,Sub-Saharan Africa ,Low income,NY.GNP.PCAP.PP.CD,2015,1010.0
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,89500.0
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.FCRF,2023,42000.0
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2024,24164.886
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2017,23097.987
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,20444.137
+IDN,Indonesia,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,16477.865
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,PA.NUS.FCRF,2025,12579.394
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2020,9565.082
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,7545.447
+MDG,Madagascar,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,4529.751
+COL,Colombia,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,4053.136
+KHM,Cambodia,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,4013.433
+UGA,Uganda,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,3602.99
+MNG,Mongolia,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,3545.144
+BDI,Burundi,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,2943.138
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,2693.241
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2024,2597.9
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,PA.NUS.FCRF,2022,2505.747
+SSD,South Sudan,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2024,2163.104
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,1518.381
+RWA,Rwanda,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,1428.478
+KOR,"Korea, Rep.",East Asia & Pacific,High income,PA.NUS.FCRF,2025,1422.441
+MMR,Myanmar,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2020,1381.619
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,PA.NUS.FCRF,2023,1355.116
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.FCRF,2025,1300.0
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,1240.851
+MWI,Malawi,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2023,1161.094
+CHL,Chile,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,951.329
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,911.993
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,581.928
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,581.928
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,581.928
+TCD,Chad,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+MLI,Mali,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+NER,Niger,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,581.928
+SDN,Sudan,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2022,546.759
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,521.035
+CRI,Costa Rica,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,503.497
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,435.376
+ARM,Armenia,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,387.01
+HUN,Hungary,Europe & Central Asia,High income,PA.NUS.FCRF,2025,353.14
+LKA,Sri Lanka,South Asia,Upper middle income,PA.NUS.FCRF,2025,300.852
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,281.143
+GUY,Guyana,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,208.5
+LBR,Liberia,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2024,191.307
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,177.721
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,159.096
+JPN,Japan,East Asia & Pacific,High income,PA.NUS.FCRF,2025,149.658
+NPL,Nepal,South Asia,Lower middle income,PA.NUS.FCRF,2025,139.115
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.FCRF,2025,131.606
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,PA.NUS.FCRF,2025,130.626
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,129.303
+ISL,Iceland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,128.441
+BGD,Bangladesh,South Asia,Lower middle income,PA.NUS.FCRF,2025,121.921
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,120.324
+PYF,French Polynesia,East Asia & Pacific,High income,PA.NUS.FCRF,2025,105.864
+NCL,New Caledonia,East Asia & Pacific,High income,PA.NUS.FCRF,2025,105.864
+SRB,Serbia,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,103.975
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,97.863
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,PA.NUS.FCRF,2025,87.36
+BTN,Bhutan,South Asia,Lower middle income,PA.NUS.FCRF,2025,87.158
+IND,India,South Asia,Lower middle income,PA.NUS.FCRF,2025,87.158
+ALB,Albania,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,86.803
+RUS,Russian Federation,Europe & Central Asia,High income,PA.NUS.FCRF,2025,83.652
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2024,82.601
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,PA.NUS.FCRF,2020,76.814
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,71.289
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2024,63.905
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,61.987
+PHL,Philippines,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,57.505
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,54.655
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,49.228
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,45.997
+UKR,Ukraine,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,41.689
+URY,Uruguay,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,41.191
+TUR,Turkiye,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,39.455
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,37.26
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,PA.NUS.FCRF,2025,36.624
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2023,36.489
+THA,Thailand,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,32.883
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,26.596
+HND,Honduras,Latin America & Caribbean ,Lower middle income,PA.NUS.FCRF,2025,25.953
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,25.276
+CZE,Czechia,Europe & Central Asia,High income,PA.NUS.FCRF,2025,21.882
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,21.745
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2023,21.305
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,19.238
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,17.889
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,17.889
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,17.889
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,17.889
+MDA,Moldova,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,17.378
+MDV,Maldives,South Asia,Upper middle income,PA.NUS.FCRF,2025,15.416
+ERI,Eritrea,Sub-Saharan Africa ,Low income,PA.NUS.FCRF,2025,15.075
+SYC,Seychelles,Sub-Saharan Africa ,High income,PA.NUS.FCRF,2025,14.725
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,PA.NUS.FCRF,2025,13.502
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,PA.NUS.FCRF,2025,12.557
+NOR,Norway,Europe & Central Asia,High income,PA.NUS.FCRF,2025,10.396
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,PA.NUS.FCRF,2025,10.018
+VEN,"Venezuela, RB",Latin America & Caribbean ,Lower middle income,PA.NUS.FCRF,2017,9.975
+SWE,Sweden,Europe & Central Asia,High income,PA.NUS.FCRF,2025,9.821
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,9.35
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,8.327
+MAC,"Macao SAR, China",East Asia & Pacific,High income,PA.NUS.FCRF,2025,8.03
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,PA.NUS.FCRF,2025,7.797
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,7.68
+CHN,China,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,7.19
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,PA.NUS.FCRF,2025,6.91
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,6.749
+DNK,Denmark,Europe & Central Asia,High income,PA.NUS.FCRF,2025,6.622
+FRO,Faroe Islands,Europe & Central Asia,High income,PA.NUS.FCRF,2025,6.622
+GRL,Greenland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,6.622
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,5.587
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.FCRF,2025,5.303
+ROU,Romania,Europe & Central Asia,High income,PA.NUS.FCRF,2025,4.471
+MYS,Malaysia,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,4.284
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,4.123
+POL,Poland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,3.761
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,3.75
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,3.672
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,3.64
+PER,Peru,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,3.567
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,3.452
+BLR,Belarus,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,3.069
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.FCRF,2025,2.997
+WSM,Samoa,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,2.792
+GEO,Georgia,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,2.743
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,2.7
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,2.7
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,2.7
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,2.7
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,2.7
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,2.7
+TON,Tonga,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,2.411
+FJI,Fiji,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,2.299
+BRB,Barbados,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,2.0
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,2.0
+ABW,Aruba,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.79
+CUW,Curacao,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.79
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.79
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,1.736
+BGR,Bulgaria,Europe & Central Asia,High income,PA.NUS.FCRF,2025,1.735
+NZL,New Zealand,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.72
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,1.7
+AUS,Australia,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.552
+KIR,Kiribati,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,1.552
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,1.552
+NRU,Naoero,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.552
+CAN,Canada,North America,High income,PA.NUS.FCRF,2025,1.398
+BRN,Brunei Darussalam,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.308
+SGP,Singapore,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.307
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,1.0
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.0
+ASM,American Samoa,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.0
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.0
+BMU,Bermuda,North America,High income,PA.NUS.FCRF,2025,1.0
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,PA.NUS.FCRF,2025,1.0
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,1.0
+VIR,Virgin Islands (U.S.),Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.0
+GUM,Guam,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.0
+USA,United States,North America,High income,PA.NUS.FCRF,2025,1.0
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,PA.NUS.FCRF,2025,1.0
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.0
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,PA.NUS.FCRF,2025,1.0
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.0
+PAN,Panama,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,1.0
+PLW,Palau,East Asia & Pacific,High income,PA.NUS.FCRF,2025,1.0
+AND,Andorra,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.887
+XKX,Kosovo,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,0.887
+MNE,Montenegro,Europe & Central Asia,Upper middle income,PA.NUS.FCRF,2025,0.887
+SMR,San Marino,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.887
+PRT,Portugal,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+AUT,Austria,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+BEL,Belgium,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+CYP,Cyprus,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+DEU,Germany,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+FRA,France,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+EST,Estonia,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+ESP,Spain,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+FIN,Finland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+GRC,Greece,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+HRV,Croatia,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+IRL,Ireland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+ITA,Italy,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+LTU,Lithuania,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+LVA,Latvia,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+LUX,Luxembourg,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+MAF,St. Martin (French part),Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,0.885
+MCO,Monaco,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,0.885
+SVN,Slovenia,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+NLD,Netherlands,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+SVK,Slovak Republic,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.885
+CYM,Cayman Islands,Latin America & Caribbean ,High income,PA.NUS.FCRF,2025,0.833
+CHE,Switzerland,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.831
+LIE,Liechtenstein,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.831
+CHI,Channel Islands,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.759
+GBR,United Kingdom,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.759
+GIB,Gibraltar,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.759
+IMN,Isle of Man,Europe & Central Asia,High income,PA.NUS.FCRF,2025,0.759
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.FCRF,2025,0.71
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,0.384
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,0.376
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.FCRF,2025,0.306
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.PRVT.PP,2025,157796.048
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,58470.139
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2021,10392.249
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,7203.37
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,5870.11
+IDN,Indonesia,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,5065.969
+GIN,Guinea,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,3614.225
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,PA.NUS.PRVT.PP,2025,3573.274
+PRY,Paraguay,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,2874.56
+COL,Colombia,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1665.593
+KHM,Cambodia,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,1472.801
+BDI,Burundi,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,1344.641
+UGA,Uganda,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,1337.11
+MDG,Madagascar,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,1315.385
+MNG,Mongolia,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,1180.725
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2021,928.602
+KOR,"Korea, Rep.",East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,880.125
+TZA,Tanzania,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,661.496
+MWI,Malawi,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,627.167
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.PRVT.PP,2025,545.986
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,PA.NUS.PRVT.PP,2021,506.864
+MMR,Myanmar,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2021,499.698
+CHL,Chile,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,486.878
+RWA,Rwanda,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,372.708
+AGO,Angola,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,364.103
+NGA,Nigeria,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,318.06
+CRI,Costa Rica,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,314.539
+GAB,Gabon,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2025,280.85
+GNQ,Equatorial Guinea,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2024,275.679
+CAF,Central African Republic,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,259.015
+COM,Comoros,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,253.732
+COG,"Congo, Rep.",Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,231.265
+CIV,Cote d'Ivoire,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,228.257
+SEN,Senegal,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,226.514
+GNB,Guinea-Bissau,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,224.854
+SDN,Sudan,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2022,224.283
+TCD,Chad,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,222.761
+TGO,Togo,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,218.391
+CMR,Cameroon,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,209.008
+HUN,Hungary,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,204.541
+NER,Niger,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,199.58
+BEN,Benin,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,196.181
+MLI,Mali,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,193.449
+BFA,Burkina Faso,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,193.107
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,190.877
+ISL,Iceland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,166.599
+ARM,Armenia,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,158.53
+SSD,South Sudan,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2021,158.052
+HTI,Haiti,Latin America & Caribbean ,Lower middle income,PA.NUS.PRVT.PP,2025,133.533
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,122.238
+NCL,New Caledonia,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,116.09
+JPN,Japan,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,103.337
+PYF,French Polynesia,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,101.866
+JAM,Jamaica,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,98.242
+GUY,Guyana,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,97.805
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,88.549
+LKA,Sri Lanka,South Asia,Upper middle income,PA.NUS.PRVT.PP,2025,81.132
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,65.396
+CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2025,52.98
+SRB,Serbia,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,52.93
+ALB,Albania,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,47.118
+KEN,Kenya,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,44.984
+ARG,Argentina,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2021,42.986
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.PRVT.PP,2025,41.736
+NPL,Nepal,South Asia,Lower middle income,PA.NUS.PRVT.PP,2025,35.27
+BGD,Bangladesh,South Asia,Lower middle income,PA.NUS.PRVT.PP,2025,34.941
+RUS,Russian Federation,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,30.753
+URY,Uruguay,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,29.855
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,PA.NUS.PRVT.PP,2025,29.322
+ETH,Ethiopia,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,27.006
+MOZ,Mozambique,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,25.499
+DOM,Dominican Republic,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,23.808
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,22.393
+BTN,Bhutan,South Asia,Lower middle income,PA.NUS.PRVT.PP,2025,21.052
+PHL,Philippines,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,20.534
+MUS,Mauritius,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2025,20.105
+IND,India,South Asia,Lower middle income,PA.NUS.PRVT.PP,2025,19.839
+GMB,"Gambia, The",Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2024,19.389
+TUR,Turkiye,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,17.744
+SUR,Suriname,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,15.63
+STP,Sao Tome and Principe,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,14.699
+CZE,Czechia,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,14.658
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,PA.NUS.PRVT.PP,2024,13.988
+NIC,Nicaragua,Latin America & Caribbean ,Lower middle income,PA.NUS.PRVT.PP,2025,13.534
+HND,Honduras,Latin America & Caribbean ,Lower middle income,PA.NUS.PRVT.PP,2025,12.617
+MRT,Mauritania,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,12.192
+UKR,Ukraine,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,11.865
+MEX,Mexico,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,11.309
+THA,Thailand,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,10.606
+NOR,Norway,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,10.001
+MDV,Maldives,South Asia,Upper middle income,PA.NUS.PRVT.PP,2025,9.574
+SWE,Sweden,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,8.889
+MDA,Moldova,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,8.773
+SYC,Seychelles,Sub-Saharan Africa ,High income,PA.NUS.PRVT.PP,2025,8.45
+ZMB,Zambia,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,8.393
+ZAF,South Africa,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2025,7.74
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,7.722
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,7.648
+NAM,Namibia,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,7.379
+SLE,Sierra Leone,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,6.926
+DNK,Denmark,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,6.922
+FRO,Faroe Islands,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2021,6.532
+LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,6.233
+SWZ,Eswatini,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2021,6.189
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,5.768
+GRL,Greenland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2021,5.486
+BWA,Botswana,Sub-Saharan Africa ,Upper middle income,PA.NUS.PRVT.PP,2025,5.311
+GHA,Ghana,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2025,5.25
+ERI,Eritrea,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2021,5.197
+MAC,"Macao SAR, China",East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,4.947
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,3.96
+TTO,Trinidad and Tobago,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,3.841
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,3.656
+CHN,China,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,3.46
+GTM,Guatemala,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,3.432
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,PA.NUS.PRVT.PP,2025,3.198
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,2.762
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2024,2.755
+BOL,Bolivia,Latin America & Caribbean ,Lower middle income,PA.NUS.PRVT.PP,2025,2.699
+BRB,Barbados,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,2.637
+BRA,Brazil,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,2.581
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,2.527
+ATG,Antigua and Barbuda,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,2.191
+ROU,Romania,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,2.181
+KNA,St. Kitts and Nevis,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2023,2.146
+POL,Poland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,2.063
+PER,Peru,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.927
+WSM,Samoa,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,1.882
+TON,Tonga,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,1.877
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,1.871
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.PRVT.PP,2025,1.792
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.678
+GRD,Grenada,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.668
+LCA,St. Lucia,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.595
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2021,1.572
+DMA,Dominica,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.558
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.537
+NZL,New Zealand,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,1.529
+ABW,Aruba,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.513
+AUS,Australia,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,1.465
+BMU,Bermuda,North America,High income,PA.NUS.PRVT.PP,2021,1.441
+MYS,Malaysia,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,1.431
+CUW,Curacao,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.409
+TCA,Turks and Caicos Islands,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.317
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2021,1.294
+CAN,Canada,North America,High income,PA.NUS.PRVT.PP,2025,1.26
+CYM,Cayman Islands,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.168
+NRU,Naoero,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,1.143
+GUM,Guam,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,1.112
+BHS,"Bahamas, The",Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,1.09
+BLZ,Belize,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,1.088
+GEO,Georgia,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,1.087
+CHE,Switzerland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,1.066
+SGP,Singapore,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,1.024
+VGB,British Virgin Islands,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.021
+VIR,Virgin Islands (U.S.),Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,1.01
+USA,United States,North America,High income,PA.NUS.PRVT.PP,2025,1.0
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,0.98
+KIR,Kiribati,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,0.969
+PLW,Palau,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,0.963
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2021,0.952
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,0.937
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2022,0.927
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,PA.NUS.PRVT.PP,2025,0.907
+IRL,Ireland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.904
+ASM,American Samoa,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2021,0.903
+PRI,Puerto Rico (US),Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2021,0.897
+FJI,Fiji,East Asia & Pacific,Upper middle income,PA.NUS.PRVT.PP,2025,0.889
+LUX,Luxembourg,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.873
+BLR,Belarus,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,0.849
+FIN,Finland,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.802
+BEL,Belgium,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.772
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,0.769
+NLD,Netherlands,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.767
+AUT,Austria,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.75
+SMR,San Marino,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.736
+FRA,France,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.733
+DEU,Germany,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.719
+GBR,United Kingdom,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.702
+EST,Estonia,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.672
+ITA,Italy,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.645
+AND,Andorra,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2021,0.639
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,0.61
+ESP,Spain,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.608
+SVN,Slovenia,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.593
+CYP,Cyprus,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.592
+GRC,Greece,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.58
+PRT,Portugal,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.575
+SVK,Slovak Republic,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.566
+LVA,Latvia,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.552
+LTU,Lithuania,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.55
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,0.543
+LBR,Liberia,Sub-Saharan Africa ,Low income,PA.NUS.PRVT.PP,2025,0.533
+BRN,Brunei Darussalam,East Asia & Pacific,High income,PA.NUS.PRVT.PP,2025,0.527
+HRV,Croatia,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.521
+PAN,Panama,Latin America & Caribbean ,High income,PA.NUS.PRVT.PP,2025,0.497
+SLV,El Salvador,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,0.469
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,PA.NUS.PRVT.PP,2025,0.446
+ECU,Ecuador,Latin America & Caribbean ,Upper middle income,PA.NUS.PRVT.PP,2025,0.442
+MNE,Montenegro,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2025,0.439
+BGR,Bulgaria,Europe & Central Asia,High income,PA.NUS.PRVT.PP,2025,0.415
+XKX,Kosovo,Europe & Central Asia,Upper middle income,PA.NUS.PRVT.PP,2022,0.386
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,PA.NUS.PRVT.PP,2025,0.318
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,0.183
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,0.183
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,PA.NUS.PRVT.PP,2025,0.182
+ZWE,Zimbabwe,Sub-Saharan Africa ,Lower middle income,PA.NUS.PRVT.PP,2021,0.029
 QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,SL.TLF.CACT.ZS,2025,87.013
 MDG,Madagascar,Sub-Saharan Africa ,Low income,SL.TLF.CACT.ZS,2025,85.495
 SLB,Solomon Islands,East Asia & Pacific,Lower middle income,SL.TLF.CACT.ZS,2025,84.296
@@ -1163,8 +1582,8 @@ LSO,Lesotho,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,57.117
 CPV,Cabo Verde,Sub-Saharan Africa ,Upper middle income,SL.TLF.CACT.ZS,2025,57.025
 HND,Honduras,Latin America & Caribbean ,Lower middle income,SL.TLF.CACT.ZS,2025,56.556
 NCL,New Caledonia,East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,56.421
-HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,56.356
 CHI,Channel Islands,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,56.356
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,SL.TLF.CACT.ZS,2025,56.356
 BGR,Bulgaria,Europe & Central Asia,High income,SL.TLF.CACT.ZS,2025,56.115
 COM,Comoros,Sub-Saharan Africa ,Lower middle income,SL.TLF.CACT.ZS,2025,55.772
 IND,India,South Asia,Lower middle income,SL.TLF.CACT.ZS,2025,55.658

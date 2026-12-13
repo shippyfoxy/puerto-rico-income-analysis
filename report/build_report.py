@@ -695,6 +695,78 @@ page(f"""
      f"Source: World Bank, World Development Indicators, NY.GNP.PCAP.PP.CD. Rank among {n_gni} countries and territories with data for {YEAR - 2} or later.")
 
 
+# 11a make vs pay: consumer price level against income, every country
+import numpy as np
+pw = sql("""select iso3, country, indicator, value from world_series where year = 2021
+            and indicator in ('PA.NUS.PRVT.PP', 'PA.NUS.FCRF', 'NY.GNP.PCAP.CD')""").pivot_table(index=["iso3", "country"], columns="indicator", values="value").reset_index().set_index("iso3")
+pw.loc[["PRI", "USA"], "PA.NUS.FCRF"] = 1.0   # both use the US dollar
+pw = pw.dropna()
+pw["pl"] = pw["PA.NUS.PRVT.PP"] / pw["PA.NUS.FCRF"] * 100                      # consumer price level, US = 100
+pw["inc"] = pw["NY.GNP.PCAP.CD"] / pw.at["USA", "NY.GNP.PCAP.CD"] * 100         # GNI per person, US = 100
+lx, ly = np.log(pw.inc), np.log(pw.pl)
+b0, a0 = np.polyfit(lx, ly, 1)
+fit_keep = (ly - (a0 + b0 * lx)).abs() < np.log(2)     # drop extreme exchange-rate cases (e.g. official vs market rates) from the fit
+pb, pa = np.polyfit(lx[fit_keep], ly[fit_keep], 1)
+pw["expected"] = np.exp(pa + pb * lx)
+pw["above"] = pw.pl / pw.expected * 100 - 100
+gdp21 = sql("select iso3, value from world_series where year = 2021 and indicator = 'NY.GDP.PCAP.CD'").set_index("iso3").value
+pg = pw.join((gdp21 / gdp21["USA"] * 100).rename("ginc"), how="inner")
+gx, gy = np.log(pg.ginc), np.log(pg.pl)
+g0, h0 = np.polyfit(gx, gy, 1); gk = (gy - (h0 + g0 * gx)).abs() < np.log(2)
+g1, h1 = np.polyfit(gx[gk], gy[gk], 1)
+above_gdp = pg.at["PRI", "pl"] / np.exp(h1 + g1 * np.log(pg.at["PRI", "ginc"])) * 100 - 100
+lo_hi = sorted([above_gdp, pw.at["PRI", "above"]])
+peers = pw[(pw.inc >= 25) & (pw.inc <= 40) & (pw.index != "PRI")]
+isl = ["BRB", "TCA", "BHS", "PYF", "ABW", "CUW", "KNA"]
+
+
+def price_scatter(h=420):
+    left, right, top, bot = 70, W - 30, 20, h - 50
+    xr, yr = (np.log(4), np.log(180)), (20, 150)
+    xs = lambda v: scale(np.log(v), xr[0], xr[1], left, right)
+    ys = lambda v: scale(v, yr[0], yr[1], bot, top)
+    body = ""
+    for t in (25, 50, 75, 100, 125, 150):
+        body += f'<line x1="{left}" x2="{right}" y1="{ys(t):.1f}" y2="{ys(t):.1f}" stroke="{RULE}" stroke-width="1"/>'
+        body += text(left - 10, ys(t) + 6, str(t), 17, INK2, "end")
+    for t in (5, 10, 25, 50, 100):
+        body += text(xs(t), h - 18, f"{t}%", 17, INK2, "middle")
+    xx = np.linspace(4.5, 175, 40)
+    pts = " ".join(f"{xs(v):.1f},{ys(np.exp(pa + pb * np.log(v))):.1f}" for v in xx)
+    body += f'<polyline points="{pts}" fill="none" stroke="{INK2}" stroke-width="2" stroke-dasharray="6 6"/>'
+    for k, r in pw.iterrows():
+        if not (4 <= r.inc <= 180 and 20 <= r.pl <= 150):
+            continue
+        c = PR if k == "PRI" else (US if k == "USA" else (PALE if k in isl else OTHER))
+        body += f'<circle cx="{xs(r.inc):.1f}" cy="{ys(r.pl):.1f}" r="{11 if k in ("PRI", "USA") else 6}" fill="{c}" stroke="{BG}" stroke-width="1.5"/>'
+    lab = {"PRI": ("Puerto Rico", 14, -12, "start", PR, 800), "USA": ("US", 14, 6, "start", US, 800),
+           "PRT": ("Portugal", 10, 20, "start", INK2, 400), "GRC": ("Greece", -12, -12, "end", INK2, 400),
+           "BRB": ("Barbados", 10, -8, "start", INK2, 400), "BHS": ("Bahamas", -12, -10, "end", INK2, 400),
+           "MEX": ("Mexico", 0, 26, "middle", INK2, 400), "DOM": ("Dominican Rep.", 0, 28, "middle", INK2, 400),
+           "CHE": ("Switzerland", -12, -10, "end", INK2, 400)}
+    for k, (nm, dx, dy, anc, col, wt) in lab.items():
+        if k in pw.index:
+            r = pw.loc[k]
+            body += text(xs(r.inc) + dx, ys(r.pl) + dy, nm, 20 if k in ("PRI", "USA") else 17, col, anc, wt)
+    body += text(left + 8, top + 18, "Consumer prices, US = 100", 18, INK2, weight=700)
+    body += text(right, bot - 10, "GNI per person, % of US (log scale) →", 18, INK2, "end", 700)
+    return svg(W, h, body)
+
+
+pri = pw.loc["PRI"]
+page(f"""
+<div class="kicker">Context · what we make vs what we pay</div>
+<h2>Puerto Rico's prices are estimated at about {pri.pl:.0f}% of the US level, on about a third of US national income per person</h2>
+<p class="dek">Each dot is a country: consumer prices (US = 100) against national income (GNI) per person, 2021. Puerto Rico's price level is a World Bank estimate; it did not take part in the 2021 price survey. Dashed line: the typical price level at each income. Light dots: other islands.</p>
+<div class="chart">{price_scatter(330)}</div>
+<div class="row3">
+  <div><b>{pri.pl:.0f}</b>Puerto Rico's estimated consumer price level (US = 100), above Italy ({pw.at['ITA', 'pl']:.0f}) and Spain ({pw.at['ESP', 'pl']:.0f})</div>
+  <div><b>{peers.pl.median():.0f}</b>median price level of the {len(peers)} countries with GNI per person 25% to 40% of the US ({sum(i in isl or i in ('NRU',) for i in peers.index)} of them small islands), such as Portugal ({pw.at['PRT', 'pl']:.0f}) and Greece ({pw.at['GRC', 'pl']:.0f})</div>
+  <div><b>+{lo_hi[0]:.0f} to {lo_hi[1]:.0f}%</b>Puerto Rico above the typical level for its income, depending on whether income is GDP or GNI per person. Barbados is +{pw.at['BRB', 'above']:.0f}%</div>
+</div>
+{takeaway(f"Richer places usually pay more, so the fair test is against similar incomes: Puerto Rico sits somewhat above the typical level, as most small islands do (an inference; shipping costs are not measured). The bigger story: prices near US levels on about a third of US income per person.")}""",
+     f"Source: World Bank WDI, 2021 (PA.NUS.PRVT.PP / PA.NUS.FCRF; NY.GNP.PCAP.CD). Log-scale trend; {int((~fit_keep).sum())} outliers (mostly currency mismatches) excluded. Puerto Rico's price level is modeled, not surveyed.")
+
 # 11b where the money goes
 gg = sql("""with g as (select iso3, country, year, max(case when indicator = 'NY.GDP.MKTP.CD' then value end) gdp,
             max(case when indicator = 'NY.GNP.MKTP.CD' then value end) gni from world_series
@@ -717,6 +789,30 @@ page(f"""
 {takeaway("Puerto Rico's pattern matches Ireland and Luxembourg, places where multinational companies book large profits. On the island this is mostly manufacturing, led by pharmaceuticals and medical devices (an inference from the industry mix, not shown in this data). The output counts in GDP, partly because of where profits are booked for tax purposes, but the profits belong to owners outside Puerto Rico. Even before the outflow, output per person is below every state.")}""",
      "Sources: World Bank, World Development Indicators (NY.GDP.MKTP.CD, NY.GNP.MKTP.CD, NY.GNP.PCAP.CD), 2024 for the country ranking; BEA SAGDP1 (current-dollar GDP by state, 2025) with ACS population; ACS table B19301.")
 
+# 11c taxes
+HAC = {"Individual income tax": 3006.9, "Corporate income tax": 3270.0, "Sales and use tax (IVU)": 3015.7,
+       "Withheld on payments to nonresidents": 1040.9, "Motor vehicles": 668.5, "Alcohol and cigarettes": 365.3, "Federal excise on rum shipped to the US": 222.2,
+       "Act 154 excise on foreign corporations": 108.3, "Other": 1936.1}       # Hacienda, net General Fund revenue FY2025, $ millions
+HAC_TOT = 13633.8
+SALES = {"PR": 11.5, "LA": 10.13, "US": 7.53}   # Tax Foundation July 1, 2026 combined rates; PR 10.5% + 1% municipal (PwC)
+pop25 = pr.population
+outflow = (sql("select max(case when indicator='NY.GDP.MKTP.CD' then value end) - max(case when indicator='NY.GNP.MKTP.CD' then value end) d from world_series where iso3='PRI' and year=2025").d.iloc[0]) / 1e6
+corp_side = HAC["Corporate income tax"] + HAC["Withheld on payments to nonresidents"] + HAC["Act 154 excise on foreign corporations"]
+ivu_hh = HAC["Sales and use tax (IVU)"] * 1e6 / pr.households
+hrows = [(k, v, "PR" if k in ("Individual income tax", "Sales and use tax (IVU)") else "o") for k, v in HAC.items()]
+page(f"""
+<div class="kicker">Context · taxes</div>
+<h2>Puerto Rico's 11.5% sales tax is above every state's average combined rate, and income, corporate and sales taxes each bring in about $3 billion</h2>
+<p class="dek">Puerto Rico government General Fund revenue, fiscal year 2025 (July 2024 to June 2025), in millions of dollars, net of refunds. Claret: taxes paid mainly by households.</p>
+<div class="pair ladder">{compare(hrows, 3500, lambda v: f"${v:,.0f}M")}</div>
+<div class="row3">
+  <div><b>{SALES['PR']}%</b>sales tax (IVU) on most purchases, above the highest state average, Louisiana ({SALES['LA']}%), and the US ({SALES['US']}%). Most groceries and prescription medicines are exempt</div>
+  <div><b>{money(ivu_hh)}</b>General Fund IVU per household a year. This is revenue divided by households, not what a household pays: visitors and businesses pay part of it</div>
+  <div><b>{corp_side / HAC_TOT * 100:.0f}%</b>of General Fund revenue comes from corporate income tax, withholding on payments to nonresidents and the Act 154 excise</div>
+</div>
+{takeaway(f"Residents generally do not pay federal income tax on island income, but they pay Puerto Rico income tax, the IVU and federal Social Security and Medicare payroll taxes. About two thirds of General Fund revenue comes, in similar amounts, from individual income tax, corporate tax and the IVU.")}""",
+     "Sources: Departamento de Hacienda, net General Fund revenue, FY2025 close (press release); Tax Foundation, state and local sales tax rates, July 1, 2026; PwC Worldwide Tax Summaries, Puerto Rico (IVU 10.5% + 1% municipal); World Bank GDP and GNI; ACS 2025 households.")
+
 # 12 world labor force
 r_l, n_l, d_l = world_rank("SL.TLF.CACT.ZS")
 keep_l = ["USA", "DOM", "JAM", "CAN", "MEX", "DEU", "GBR", "ESP", "CRI", "CUB", "GRC", "ITA", "PRI"]
@@ -733,13 +829,14 @@ page(f"""
 # 13 summary
 page(f"""
 <div class="kicker">Summary</div>
-<h2>Six things to take away</h2>
+<h2>Seven things to take away</h2>
 <ol class="sum">
   <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
   <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. The top 5% average {pr.mean_income_top5 / pr.mean_income_q1:.0f} times the bottom 20%, and about a third of what the island produces leaves as income to owners elsewhere.</div></li>
   <li><div><b>The safety net carries more weight, with less money per person.</b> {pr.poverty_rate:.0f}% of residents are in poverty and {pr.medicaid_pct:.0f}% have Medicaid-type coverage, yet Medicaid spends about a third as much per enrollee as in the states ({money(MCD['PR'])} vs {money(MCD['states'])}).</div></li>
   <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, though up to {mh_hi.iloc[0] / mh_lo.iloc[0]:.0f} times more around San Juan than in the mountain towns. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
   <li><div><b>Fewer than half of adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US. Puerto Rico is older than any state and keeps losing young adults to the states.</div></li>
+  <li><div><b>Prices are close to the US; income is not.</b> Consumer prices were estimated at {pri.pl:.0f}% of the US level in 2021, on about a third of US national income per person, and the {SALES['PR']}% sales tax is above every state's average combined rate.</div></li>
   <li><div><b>Degrees do not close the gap, and progress is slow.</b> {pr.bachelors_pct:.0f}% of adults 25 and over have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
 </ol>""", "Figures from the pages above. Sources and definitions on the next page.")
 
@@ -747,7 +844,7 @@ page(f"""
 page(f"""
 <div class="kicker">Sources and method</div>
 <h2>All figures come from public data and are rebuilt by one script</h2>
-<p class="dek" style="margin-top:-8px">A few are typed in from published tables: HUD rents (NLIHC), Zillow, MACPAC Medicaid.</p>
+<p class="dek" style="margin-top:-8px">A few are typed in from published tables (HUD, Zillow, MACPAC, Hacienda, tax rates).</p>
 <div class="src">
   <div><h3>U.S. Census Bureau</h3>
   <p><b>American Community Survey (ACS), 1-year estimates, 2021 to {YEAR}.</b> Income, poverty, assistance, health coverage, labor force and education for the 50 states, DC and the US. Table-based summary files, www2.census.gov/programs-surveys/acs/summary_file</p>
@@ -755,15 +852,15 @@ page(f"""
   <h3 style="margin-top:14px">Program rules</h3>
   <p>USDA Food and Nutrition Service, Nutrition Assistance Program for Puerto Rico. Social Security Administration, SSI eligibility in the territories.</p></div>
   <div><h3>World Bank</h3>
-  <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) for every country. api.worldbank.org</p>
+  <p><b>World Development Indicators.</b> GNI per person (PPP and Atlas), GDP per person, total GDP and GNI, and labor force participation (ILO modeled estimates) and consumer price levels (ICP 2021) for every country. api.worldbank.org</p>
   <h3 style="margin-top:14px">Other federal and local sources</h3>
-  <p><b>EIA:</b> electricity bills (EIA-861M) and US gasoline prices. <b>BEA:</b> GDP by state. <b>USAspending.gov:</b> federal spending by state, FY2024-2025. <b>MACPAC:</b> Medicaid spending per enrollee, FY2024. <b>DACO:</b> Puerto Rico gasoline prices. <b>HUD:</b> FY2026 fair market rents (via NLIHC Out of Reach 2026). <b>Zillow:</b> Rental Manager listings, Dec 2026.</p></div>
+  <p><b>EIA:</b> electricity bills (EIA-861M) and US gasoline prices. <b>BEA:</b> GDP by state. <b>USAspending.gov:</b> federal spending by state, FY2024-2025. <b>MACPAC:</b> Medicaid spending per enrollee, FY2024. <b>DACO:</b> Puerto Rico gasoline prices. <b>HUD:</b> FY2026 fair market rents (via NLIHC Out of Reach 2026). <b>Zillow:</b> Rental Manager listings, Dec 2026. <b>Taxes:</b> Hacienda revenue FY2025; Tax Foundation; PwC.</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
   <li><b>Median household income:</b> the middle value; half of households earn more. <b>Average (mean):</b> total income divided by households, pulled up by high earners. <b>Per capita:</b> total income divided by all residents.</li>
   <li><b>Income</b> is cash income before taxes, as reported by residents; non-cash help such as food assistance or health coverage is not included.</li>
-  <li><b>Housing cost</b> includes rent or mortgage, utilities, property tax and insurance. <b>Cost burdened:</b> paying 30% or more of income on housing. No federal spending or price survey covers Puerto Rico, so food and other goods are not compared.</li>
+  <li><b>Housing cost</b> includes rent or mortgage, utilities, property tax and insurance. <b>Cost burdened:</b> paying 30% or more of income on housing. US price surveys skip Puerto Rico; overall prices are compared only through the World Bank.</li>
   <li><b>Poverty line:</b> the official federal thresholds, the same in Puerto Rico and the states. <b>Labor force participation:</b> share of people 16+ (Census) or 15+ (ILO) working or looking for work.</li>
   <li>Survey figures carry margins of error; most of the Puerto Rico gaps here are far larger. Statements marked as inferences are interpretation, not measured by this data.</li>
 </ul>
