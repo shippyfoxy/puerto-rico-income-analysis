@@ -235,13 +235,13 @@ page(f"""
   <div><b>{pr.poverty_rate:.0f}%</b><span>of people live below the federal poverty line</span><small>US {us.poverty_rate:.0f}%; highest state, {NAMES[extreme('poverty_rate')[0]]}, {extreme('poverty_rate')[1]:.0f}%</small></div>
   <div><b>{pr.snap_nap_pct:.0f}%</b><span>of households received food assistance (NAP)</span><small>US {us.snap_nap_pct:.0f}% (SNAP); highest state {extreme('snap_nap_pct')[1]:.0f}%</small></div>
   <div><b>{pr.lfpr:.0f}%</b><span>of adults 16 and over are working or looking for work</span><small>US {us.lfpr:.0f}%; lowest state, {NAMES[extreme('lfpr', False)[0]]}, {extreme('lfpr', False)[1]:.0f}%</small></div>
-  <div><b>{money(pr.median_housing_cost)}</b><span>typical monthly housing cost, the one big cost that is far lower</span><small>US {money(us.median_housing_cost)}; lowest state {money(states.median_housing_cost.min())}</small></div>
-  <div><b>{money(pr.median_hh_income - 12 * pr.median_housing_cost)}</b><span>a year left after housing for the typical household</span><small>US {money(us.median_hh_income - 12 * us.median_housing_cost)}; lowest state, {NAMES[(states.median_hh_income - 12 * states.median_housing_cost).idxmin()]}, {money((states.median_hh_income - 12 * states.median_housing_cost).min())}</small></div>
+  <div><b>{money(pr.median_housing_cost)}</b><span>typical monthly housing cost per household, all homes</span><small>US {money(us.median_housing_cost)}; renters pay {money(pr.median_gross_rent)} (US {money(us.median_gross_rent)})</small></div>
+  <div><b>{pr.owner_pct * pr.owned_free_clear_pct / 100:.0f}%</b><span>of households own their home with no mortgage, the highest share anywhere</span><small>US {us.owner_pct * us.owned_free_clear_pct / 100:.0f}%; renters pay {pr.median_rent_pct_income:.0f}% of income (US {us.median_rent_pct_income:.0f}%)</small></div>
 </div>
 <div class="toc">
   <div><b>Income</b>Every way of measuring income against the 50 states and DC, how income is spread, and the trend since 2021</div>
   <div><b>Safety net and work</b>Poverty, food and health assistance, and how many adults are in the labor force</div>
-  <div><b>Cost of living</b>Housing, electricity and transportation, and what is left after housing</div>
+  <div><b>Cost of living</b>Housing, rent, electricity, transportation, prices and taxes</div>
   <div><b>Context</b>College degrees, the 78 municipios, and countries around the world</div>
 </div>""", f"Sources: U.S. Census Bureau (ACS and Puerto Rico Community Survey, {YEAR}) and World Bank. Full list on the last page. All figures are medians, averages or shares, so places of any size compare fairly.", "cover")
 
@@ -586,20 +586,45 @@ page(f"""
 {takeaway(f"A gallon costs about the same on the island as in the states (fuel is priced on world markets), but Puerto Rico households have about a third of the income to pay for it. With {pr.commute_car_pct:.0f}% of commuters driving, that weighs on most working families. The 12-gallon tank is an illustration, not a measured spending figure.")}""",
      "Sources: DACO (PR Consumer Affairs) monthly retail prices; EIA US regular retail price. Week's income = median household income / 52.")
 
-# C5 what's left
-rows = state_rows("after_housing", list(states.after_housing.sort_values().index[:7]) + list(states.after_housing.sort_values().index[-2:]) + ["US", "PR"])
+# C5 housing by tenure
+st["own_free_pct"] = st.owner_pct * st.owned_free_clear_pct / 100
+st["own_mort_pct"] = st.owner_pct - st.own_free_pct
+st["renter_pct"] = 100 - st.owner_pct
+states = st.drop(index=["US", "PR"]); pr, us = st.loc["PR"], st.loc["US"]
+free_k = states.own_free_pct.idxmax()
+ms_ = st.loc[poor_k]
+
+
+pct_lab = lambda v: "under 10%" if v <= 9.05 else f"{v:.0f}%"   # Census bottom-codes this median at 9 (= under 10%)
+for _k in ("PR", "US"):
+    st.at[_k, "own_mort_pct"] = 100 - round(st.at[_k, "renter_pct"]) - round(st.at[_k, "own_free_pct"])   # display shares that add to 100
+pr, us = st.loc["PR"], st.loc["US"]
+
+
+def trow(label, share_col, cost_col, pct_col, cls=""):
+    return (f'<div class="tr {cls}"><span>{label}</span><em>{pr[share_col]:.0f}%</em><em>{us[share_col]:.0f}%</em>'
+            f'<em class="p">{money(pr[cost_col])}</em><em>{money(us[cost_col])}</em>'
+            f'<em class="p">{pct_lab(pr[pct_col])}</em><em>{pct_lab(us[pct_col])}</em></div>')
+
+
 page(f"""
-<div class="kicker">Cost of living · the bottom line</div>
-<h2>Even after its cheaper housing, the typical Puerto Rico household has about half as much left as in the poorest state</h2>
-<p class="dek">Median household income minus 12 months of median housing cost (which includes utilities such as electricity), {YEAR}. The seven lowest states, the two highest, Puerto Rico and the US.</p>
-{ranked(rows, money, states.after_housing.max() * 1.02, gap_after=1)}
-<div class="row3">
-  <div><b>{money(pr.after_housing)}</b>a year left in Puerto Rico, about {money(pr.after_housing / 12)} a month</div>
-  <div><b>{pr.after_housing / us.after_housing * 100:.0f}%</b>of what is left for the typical US household ({money(us.after_housing)})</div>
-  <div><b>{pr.after_housing / extreme('after_housing', False)[1] * 100:.0f}%</b>of what is left in {NAMES[extreme('after_housing', False)[0]]}, the lowest state ({money(extreme('after_housing', False)[1])})</div>
+<div class="kicker">Cost of living · housing, by who pays what</div>
+<h2>Housing costs less in every category, and {pr.own_free_pct:.0f}% owning outright pulls the typical figure lower; relative to income, the gap is much smaller</h2>
+<p class="dek">Monthly housing cost per household (not per person), {YEAR}, split by renters, owners with a mortgage and owners without one. Costs include utilities. Share of income is the median of each household's cost-to-income ratio.</p>
+<div class="tbl">
+  <div class="tr th"><span></span><em>Share of households<br>PR</em><em><br>US</em><em class="p">Monthly cost<br>PR</em><em><br>US</em><em class="p">Share of income<br>PR</em><em><br>US</em></div>
+  {trow("Renters (rent plus utilities)", "renter_pct", "median_gross_rent", "median_rent_pct_income")}
+  {trow("Owners with a mortgage", "own_mort_pct", "median_owner_cost_mortgage", "owner_cost_pct_mortgage")}
+  {trow("Owners without a mortgage", "own_free_pct", "median_owner_cost_no_mortgage", "owner_cost_pct_no_mortgage")}
+  <div class="tr tot"><span>All households (the {money(pr.median_housing_cost)} figure)</span><em>100%</em><em>100%</em><em class="p">{money(pr.median_housing_cost)}</em><em>{money(us.median_housing_cost)}</em><em></em><em></em></div>
 </div>
-{takeaway(f"Is Puerto Rico better or worse off than the poorest states? Housing is cheaper and fewer households are cost burdened, but it closes only a small part of the income gap: what is left for food, transportation, health and everything else is {pr.after_housing / us.after_housing * 100:.0f}% of the US level, well below every state. Whether other prices are lower enough to make up the rest cannot be checked with federal data.")}""",
-     f"{ACS_SRC}, tables B19013 and B25105. A median minus a median approximates what the typical household has left. Federal spending surveys (BLS Consumer Expenditure Survey, BEA spending by state) do not cover Puerto Rico.")
+<div class="row3">
+  <div><b>{pr.own_free_pct:.0f}%</b>of all households own their home with no mortgage, more than any state (highest, {NAMES[free_k]}, {states.own_free_pct.max():.0f}%; US {us.own_free_pct:.0f}%)</div>
+  <div><b>{money(pr.renter_median_income)}</b>median income of renter households, {pr.renter_median_income / us.renter_median_income * 100:.0f}% of US renters ({money(us.renter_median_income)}); their rent is {pr.median_gross_rent / us.median_gross_rent * 100:.0f}% of the US</div>
+  <div><b>{pr.rent_burdened_pct:.0f}%</b>of renters with a computable ratio pay 30%+ of income on rent (US {us.rent_burdened_pct:.0f}%). 45% of island renters pay no cash rent or report no income and are left out (US 7%)</div>
+</div>
+{takeaway(f"In dollars, every kind of household pays far less than in the US, and the high share of paid-off homes lowers the island-wide figure further. Relative to income the gap mostly closes: the typical renter pays {pr.median_rent_pct_income:.0f}% of income (US {us.median_rent_pct_income:.0f}%) and the typical owner with a mortgage {pr.owner_cost_pct_mortgage:.0f}% (US {us.owner_cost_pct_mortgage:.0f}%). Much cheaper in dollars, only a little cheaper relative to pay.")}""",
+     f"Source: Census ACS/PRCS {YEAR} 1-year, tables B25003, B25081, B25064, B25071, B25088, B25092, B25119, B25070. Shares of income are medians of household ratios.")
 
 # 8 education
 sim = states[(states.bachelors_pct - pr.bachelors_pct).abs() <= 2]
@@ -813,6 +838,79 @@ page(f"""
 {takeaway(f"Residents generally do not pay federal income tax on island income, but they pay Puerto Rico income tax, the IVU and federal Social Security and Medicare payroll taxes. About two thirds of General Fund revenue comes, in similar amounts, from individual income tax, corporate tax and the IVU.")}""",
      "Sources: Departamento de Hacienda, net General Fund revenue, FY2025 close (press release); Tax Foundation, state and local sales tax rates, July 1, 2026; PwC Worldwide Tax Summaries, Puerto Rico (IVU 10.5% + 1% municipal); World Bank GDP and GNI; ACS 2025 households.")
 
+# 11d taxes at the same salary (single filer, wages only, tax year 2025)
+def fed_tax(w):
+    t = max(w - 15750, 0)                       # 2025 standard deduction, single (One Big Beautiful Bill Act)
+    br = [(11925, .10), (48475, .12), (103350, .22)]
+    tax, lo = 0.0, 0
+    for hi, r in br:
+        tax += max(min(t, hi) - lo, 0) * r; lo = hi
+    return tax
+
+
+def ms_tax(w):
+    t = max(w - 6000 - 2300, 0)                 # personal exemption and standard deduction, single
+    return max(t - 10000, 0) * .044             # 2025: first $10,000 exempt, 4.4% above
+
+
+def pr_tax(w):
+    t = max(w - 3500, 0)                        # personal exemption, single; no itemized deductions assumed
+    if t <= 9000: x = 0
+    elif t <= 25000: x = (t - 9000) * .07
+    elif t <= 41500: x = 1120 + (t - 25000) * .14
+    elif t <= 61500: x = 3430 + (t - 41500) * .25
+    else: x = 8430 + (t - 61500) * .33
+    return x * (.92 if w <= 100000 else .95)    # line 17: 92% if gross income is $100,000 or less
+
+
+def pr_relief(w):
+    """2025 one-time relief (RC 6-2026): line 17 tax minus tax under the lower 2025 relief table."""
+    t = max(w - 3500, 0)
+    if t <= 12500: y = 0
+    elif t <= 25000: y = (t - 12500) * .06
+    elif t <= 50000: y = 750 + (t - 25000) * .12
+    elif t <= 100000: y = 3750 + (t - 50000) * .24
+    else: y = 15750 + (t - 100000) * .29
+    return max(pr_tax(w) - y, 0) if t <= 150000 else 0
+
+
+def pr_work_credit(w):
+    """Credito por trabajo 2025, no dependents (BI RI 26-01): 15% phase-in to $1,794, minus 15% above $19,130."""
+    return max(min(w * .15, 1794) - max(w - 19130, 0) * .15, 0)
+
+
+def pr_net(w):
+    return pr_tax(w) - pr_relief(w) - pr_work_credit(w)
+
+
+FICA = .0765
+salaries = [30000, 60000]
+places = [("Puerto Rico", lambda w: 0.0, pr_net, SALES["PR"], "PR"), ("Mississippi", fed_tax, ms_tax, 7.06, "o"), ("Texas", fed_tax, lambda w: 0.0, 8.20, "o")]
+
+
+def tax_rows(w):
+    out = ""
+    for nm, f, loc, sales, kind in places:
+        fi, li, pay = f(w), loc(w), w * FICA
+        tot = fi + li + pay
+        c = "p" if kind == "PR" else ""
+        out += (f'<div class="tr"><span>{nm}</span><em>{money(fi)}</em><em>{money(li)}</em><em>{money(pay)}</em>'
+                f'<em class="{c}">{money(tot)}</em><em class="{c}">{tot / w * 100:.1f}%</em><em>{sales:.1f}%</em></div>')
+    return out
+
+
+head = '<div class="tr th"><span></span><em>Federal<br>income tax</em><em>State or PR<br>income tax</em><em>Social Security<br>and Medicare</em><em>Total</em><em>Share of<br>salary</em><em>Sales tax<br>rate</em></div>'
+page(f"""
+<div class="kicker">Context · taxes on a paycheck</div>
+<h2>Puerto Rico's income tax takes the place of federal income tax: a worker pays less than in Mississippi, and about what a Texas worker pays at $60,000</h2>
+<p class="dek">Tax year 2025: single filer, wages only, no children, standard deductions. Puerto Rico is after its work credit and 2025 relief payment. Island residents generally pay no federal income tax on island income, but the same Social Security and Medicare tax.</p>
+<h3 class="sub">Salary of $30,000</h3>
+<div class="tbl tax">{head}{tax_rows(30000)}</div>
+<h3 class="sub">Salary of $60,000</h3>
+<div class="tbl tax">{head}{tax_rows(60000)}</div>
+{takeaway(f"No federal income tax does not mean no income tax: Puerto Rico's own tax rises to 25% on taxable income above $41,500. The 2025 relief was authorized for that year only; without it, the $60,000 worker would owe {money(pr_tax(60000) + 60000 * FICA)}, about the same as in Mississippi. The sales tax is also higher. One household type; children and deductions change the numbers.")}""",
+     "Sources: IRS 2025 brackets, $15,750 deduction; Hacienda 2025 return instructions (rates, $3,500 exemption, 92% factor), RC 6-2026 relief, BI RI 26-01 work credit; Mississippi DOR 2025; Tax Foundation, July 2026.")
+
 # 12 world labor force
 r_l, n_l, d_l = world_rank("SL.TLF.CACT.ZS")
 keep_l = ["USA", "DOM", "JAM", "CAN", "MEX", "DEU", "GBR", "ESP", "CRI", "CUB", "GRC", "ITA", "PRI"]
@@ -834,7 +932,7 @@ page(f"""
   <li><div><b>Income is far below every state.</b> The median household earned {money(pr.median_hh_income)} in {YEAR}, {pr.median_hh_income / us.median_hh_income * 100:.0f}% of the US median and {pr.median_hh_income / poor_v * 100:.0f}% of {NAMES[poor_k]}'s. Even the highest-income municipio is below the poorest state.</div></li>
   <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is {pr.per_capita_income / us.per_capita_income * 100:.0f}% of the US level and a full-time worker earns {pr.median_earnings_fulltime / us.median_earnings_fulltime * 100:.0f}% of US pay. The top 5% average {pr.mean_income_top5 / pr.mean_income_q1:.0f} times the bottom 20%, and about a third of what the island produces leaves as income to owners elsewhere.</div></li>
   <li><div><b>The safety net carries more weight, with less money per person.</b> {pr.poverty_rate:.0f}% of residents are in poverty and {pr.medicaid_pct:.0f}% have Medicaid-type coverage, yet Medicaid spends about a third as much per enrollee as in the states ({money(MCD['PR'])} vs {money(MCD['states'])}).</div></li>
-  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs {money(pr.median_housing_cost)} a month, about a quarter of the US, though up to {mh_hi.iloc[0] / mh_lo.iloc[0]:.0f} times more around San Juan than in the mountain towns. But after housing the typical household keeps {money(pr.after_housing)} a year, {pr.after_housing / st.at[poor_k, 'after_housing'] * 100:.0f}% of what is left in {NAMES[poor_k]}, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
+  <li><div><b>Housing is much cheaper in dollars, only a little cheaper relative to pay.</b> Typical housing costs {money(pr.median_housing_cost)} a month per household, and {pr.own_free_pct:.0f}% of households own outright. Renters pay {pr.median_rent_pct_income:.0f}% of income (US {us.median_rent_pct_income:.0f}%), electricity takes a bigger share of income than in any state, and gas costs about as much as in the US.</div></li>
   <li><div><b>Fewer than half of adults are in the labor force.</b> {pr.lfpr:.0f}% are working or looking, against {us.lfpr:.0f}% in the US. Puerto Rico is older than any state and keeps losing young adults to the states.</div></li>
   <li><div><b>Prices are close to the US; income is not.</b> Consumer prices were estimated at {pri.pl:.0f}% of the US level in 2021, on about a third of US national income per person, and the {SALES['PR']}% sales tax is above every state's average combined rate.</div></li>
   <li><div><b>Degrees do not close the gap, and progress is slow.</b> {pr.bachelors_pct:.0f}% of adults 25 and over have a bachelor's degree, more than in {n_below('bachelors_pct')} states. The median has grown faster than the US since 2021, from {ratio.iloc[0]:.0f}% to {ratio.iloc[-1]:.0f}% of the US level.</div></li>
@@ -938,6 +1036,7 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .panels .bar2{{grid-template-columns:150px 1fr 70px}}.panels .bar2 i{{height:30px}}
 .ladder .bar2{{grid-template-columns:430px 1fr 90px}}.ladder{{gap:8px}}.ladder .bar2 i{{height:24px}}.ladder .bar2{{font-size:18px}}.ladder .bar2 em{{font-size:20px}}
 .row1{{display:flex;flex-direction:column;gap:18px;border-top:2px solid {INK};padding-top:14px}}.row1 div{{font-size:19px;line-height:1.4;color:{INK2}}}.row1 b{{display:block;font-size:40px;color:{INK};font-weight:800;letter-spacing:-.02em}}
+.tbl{{border-top:2px solid {INK}}}.tr{{display:grid;grid-template-columns:1fr 96px 80px 104px 90px 100px 80px;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid {RULE};font-size:21px}}.tr span{{font-weight:600}}.tr em{{font-style:normal;text-align:right;color:{INK2}}}.tr em.p{{color:{PR};font-weight:800}}.tr.th{{font-size:15px;padding:8px 0}}.tr.th em,.tr.th em.p{{font-size:15px;font-weight:700;color:{INK2}}}.tax .tr{{grid-template-columns:150px 1fr 1fr 1fr 1fr 90px 90px;font-size:20px;padding:12px 0}}.tax .tr.th{{font-size:14px}}.tr.tot{{border-top:2px solid {INK};font-weight:700}}
 .axis{{font-size:18px;color:{INK2};text-align:right;margin-top:-14px}}
 """
 

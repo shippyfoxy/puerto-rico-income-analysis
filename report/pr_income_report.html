@@ -70,6 +70,7 @@ ol.sum li b{color:#1a1817;display:block;font-size:26px}
 .panels .bar2{grid-template-columns:150px 1fr 70px}.panels .bar2 i{height:30px}
 .ladder .bar2{grid-template-columns:430px 1fr 90px}.ladder{gap:8px}.ladder .bar2 i{height:24px}.ladder .bar2{font-size:18px}.ladder .bar2 em{font-size:20px}
 .row1{display:flex;flex-direction:column;gap:18px;border-top:2px solid #1a1817;padding-top:14px}.row1 div{font-size:19px;line-height:1.4;color:#5a4e4a}.row1 b{display:block;font-size:40px;color:#1a1817;font-weight:800;letter-spacing:-.02em}
+.tbl{border-top:2px solid #1a1817}.tr{display:grid;grid-template-columns:1fr 96px 80px 104px 90px 100px 80px;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid #e8c3b8;font-size:21px}.tr span{font-weight:600}.tr em{font-style:normal;text-align:right;color:#5a4e4a}.tr em.p{color:#990f3d;font-weight:800}.tr.th{font-size:15px;padding:8px 0}.tr.th em,.tr.th em.p{font-size:15px;font-weight:700;color:#5a4e4a}.tax .tr{grid-template-columns:150px 1fr 1fr 1fr 1fr 90px 90px;font-size:20px;padding:12px 0}.tax .tr.th{font-size:14px}.tr.tot{border-top:2px solid #1a1817;font-weight:700}
 .axis{font-size:18px;color:#5a4e4a;text-align:right;margin-top:-14px}
 </style></head><body><section class="page cover">
 <div class="kicker">Puerto Rico income: an executive summary from public data</div>
@@ -80,13 +81,13 @@ ol.sum li b{color:#1a1817;display:block;font-size:26px}
   <div><b>35%</b><span>of people live below the federal poverty line</span><small>US 12%; highest state, Louisiana, 18%</small></div>
   <div><b>45%</b><span>of households received food assistance (NAP)</span><small>US 11% (SNAP); highest state 19%</small></div>
   <div><b>47%</b><span>of adults 16 and over are working or looking for work</span><small>US 64%; lowest state, West Virginia, 54%</small></div>
-  <div><b>$389</b><span>typical monthly housing cost, the one big cost that is far lower</span><small>US $1,499; lowest state $778</small></div>
-  <div><b>$24,604</b><span>a year left after housing for the typical household</span><small>US $66,792; lowest state, Mississippi, $48,438</small></div>
+  <div><b>$389</b><span>typical monthly housing cost per household, all homes</span><small>US $1,499; renters pay $593 (US $1,557)</small></div>
+  <div><b>45%</b><span>of households own their home with no mortgage, the highest share anywhere</span><small>US 27%; renters pay 28% of income (US 31%)</small></div>
 </div>
 <div class="toc">
   <div><b>Income</b>Every way of measuring income against the 50 states and DC, how income is spread, and the trend since 2021</div>
   <div><b>Safety net and work</b>Poverty, food and health assistance, and how many adults are in the labor force</div>
-  <div><b>Cost of living</b>Housing, electricity and transportation, and what is left after housing</div>
+  <div><b>Cost of living</b>Housing, rent, electricity, transportation, prices and taxes</div>
   <div><b>Context</b>College degrees, the 78 municipios, and countries around the world</div>
 </div><footer><span>Sources: U.S. Census Bureau (ACS and Puerto Rico Community Survey, 2025) and World Bank. Full list on the last page. All figures are medians, averages or shares, so places of any size compare fairly.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
 <div class="kicker">Income · against the states</div>
@@ -261,16 +262,22 @@ ol.sum li b{color:#1a1817;display:block;font-size:26px}
   <div><b>$4.33</b>latest Puerto Rico price (September 2026); US $4.36</div>
 </div>
 <div class="take"><b>What this means</b>A gallon costs about the same on the island as in the states (fuel is priced on world markets), but Puerto Rico households have about a third of the income to pay for it. With 95% of commuters driving, that weighs on most working families. The 12-gallon tank is an illustration, not a measured spending figure.</div><footer><span>Sources: DACO (PR Consumer Affairs) monthly retail prices; EIA US regular retail price. Week's income = median household income / 52.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
-<div class="kicker">Cost of living · the bottom line</div>
-<h2>Even after its cheaper housing, the typical Puerto Rico household has about half as much left as in the poorest state</h2>
-<p class="dek">Median household income minus 12 months of median housing cost (which includes utilities such as electricity), 2025. The seven lowest states, the two highest, Puerto Rico and the US.</p>
-<div class="ranks"><div class="rk"><span>New Hampshire</span><i><b style="width:98.0%;background:#c9a59b"></b></i><em>$85,195</em></div><div class="rk"><span>Maryland</span><i><b style="width:97.4%;background:#c9a59b"></b></i><em>$84,660</em></div><div class="rk gap"><span>…</span><i></i><em></em></div><div class="rk hl"><span>US</span><i><b style="width:76.9%;background:#0d7680"></b></i><em>$66,792</em></div><div class="rk"><span>Oklahoma</span><i><b style="width:63.9%;background:#c9a59b"></b></i><em>$55,505</em></div><div class="rk"><span>Alabama</span><i><b style="width:63.7%;background:#c9a59b"></b></i><em>$55,351</em></div><div class="rk"><span>Kentucky</span><i><b style="width:62.4%;background:#c9a59b"></b></i><em>$54,207</em></div><div class="rk"><span>Arkansas</span><i><b style="width:62.0%;background:#c9a59b"></b></i><em>$53,888</em></div><div class="rk"><span>Louisiana</span><i><b style="width:60.3%;background:#c9a59b"></b></i><em>$52,443</em></div><div class="rk"><span>West Virginia</span><i><b style="width:59.8%;background:#c9a59b"></b></i><em>$52,004</em></div><div class="rk"><span>Mississippi</span><i><b style="width:55.7%;background:#c9a59b"></b></i><em>$48,438</em></div><div class="rk hl"><span>Puerto Rico</span><i><b style="width:28.3%;background:#990f3d"></b></i><em>$24,604</em></div></div>
-<div class="row3">
-  <div><b>$24,604</b>a year left in Puerto Rico, about $2,050 a month</div>
-  <div><b>37%</b>of what is left for the typical US household ($66,792)</div>
-  <div><b>51%</b>of what is left in Mississippi, the lowest state ($48,438)</div>
+<div class="kicker">Cost of living · housing, by who pays what</div>
+<h2>Housing costs less in every category, and 45% owning outright pulls the typical figure lower; relative to income, the gap is much smaller</h2>
+<p class="dek">Monthly housing cost per household (not per person), 2025, split by renters, owners with a mortgage and owners without one. Costs include utilities. Share of income is the median of each household's cost-to-income ratio.</p>
+<div class="tbl">
+  <div class="tr th"><span></span><em>Share of households<br>PR</em><em><br>US</em><em class="p">Monthly cost<br>PR</em><em><br>US</em><em class="p">Share of income<br>PR</em><em><br>US</em></div>
+  <div class="tr "><span>Renters (rent plus utilities)</span><em>30%</em><em>35%</em><em class="p">$593</em><em>$1,557</em><em class="p">28%</em><em>31%</em></div>
+  <div class="tr "><span>Owners with a mortgage</span><em>25%</em><em>38%</em><em class="p">$887</em><em>$2,163</em><em class="p">22%</em><em>22%</em></div>
+  <div class="tr "><span>Owners without a mortgage</span><em>45%</em><em>27%</em><em class="p">$176</em><em>$703</em><em class="p">under 10%</em><em>12%</em></div>
+  <div class="tr tot"><span>All households (the $389 figure)</span><em>100%</em><em>100%</em><em class="p">$389</em><em>$1,499</em><em></em><em></em></div>
 </div>
-<div class="take"><b>What this means</b>Is Puerto Rico better or worse off than the poorest states? Housing is cheaper and fewer households are cost burdened, but it closes only a small part of the income gap: what is left for food, transportation, health and everything else is 37% of the US level, well below every state. Whether other prices are lower enough to make up the rest cannot be checked with federal data.</div><footer><span>Source: U.S. Census Bureau, American Community Survey 2025 1-year estimates (Puerto Rico Community Survey for Puerto Rico), tables B19013 and B25105. A median minus a median approximates what the typical household has left. Federal spending surveys (BLS Consumer Expenditure Survey, BEA spending by state) do not cover Puerto Rico.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
+<div class="row3">
+  <div><b>45%</b>of all households own their home with no mortgage, more than any state (highest, West Virginia, 42%; US 27%)</div>
+  <div><b>$18,347</b>median income of renter households, 32% of US renters ($57,048); their rent is 38% of the US</div>
+  <div><b>46%</b>of renters with a computable ratio pay 30%+ of income on rent (US 52%). 45% of island renters pay no cash rent or report no income and are left out (US 7%)</div>
+</div>
+<div class="take"><b>What this means</b>In dollars, every kind of household pays far less than in the US, and the high share of paid-off homes lowers the island-wide figure further. Relative to income the gap mostly closes: the typical renter pays 28% of income (US 31%) and the typical owner with a mortgage 22% (US 22%). Much cheaper in dollars, only a little cheaper relative to pay.</div><footer><span>Source: Census ACS/PRCS 2025 1-year, tables B25003, B25081, B25064, B25071, B25088, B25092, B25119, B25070. Shares of income are medians of household ratios.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
 <div class="kicker">Context · college degrees</div>
 <h2>Puerto Rico has a larger share of college graduates than 8 states, yet the lowest income of all</h2>
 <p class="dek">Each dot is a state, 2025: share of adults 25+ with a bachelor's degree or higher (across) and median household income (up). More graduates goes with higher income; Puerto Rico sits far below that pattern.</p>
@@ -351,6 +358,14 @@ ol.sum li b{color:#1a1817;display:block;font-size:26px}
   <div><b>32%</b>of General Fund revenue comes from corporate income tax, withholding on payments to nonresidents and the Act 154 excise</div>
 </div>
 <div class="take"><b>What this means</b>Residents generally do not pay federal income tax on island income, but they pay Puerto Rico income tax, the IVU and federal Social Security and Medicare payroll taxes. About two thirds of General Fund revenue comes, in similar amounts, from individual income tax, corporate tax and the IVU.</div><footer><span>Sources: Departamento de Hacienda, net General Fund revenue, FY2025 close (press release); Tax Foundation, state and local sales tax rates, July 1, 2026; PwC Worldwide Tax Summaries, Puerto Rico (IVU 10.5% + 1% municipal); World Bank GDP and GNI; ACS 2025 households.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
+<div class="kicker">Context · taxes on a paycheck</div>
+<h2>Puerto Rico's income tax takes the place of federal income tax: a worker pays less than in Mississippi, and about what a Texas worker pays at $60,000</h2>
+<p class="dek">Tax year 2025: single filer, wages only, no children, standard deductions. Puerto Rico is after its work credit and 2025 relief payment. Island residents generally pay no federal income tax on island income, but the same Social Security and Medicare tax.</p>
+<h3 class="sub">Salary of $30,000</h3>
+<div class="tbl tax"><div class="tr th"><span></span><em>Federal<br>income tax</em><em>State or PR<br>income tax</em><em>Social Security<br>and Medicare</em><em>Total</em><em>Share of<br>salary</em><em>Sales tax<br>rate</em></div><div class="tr"><span>Puerto Rico</span><em>$0</em><em>$766</em><em>$2,295</em><em class="p">$3,062</em><em class="p">10.2%</em><em>11.5%</em></div><div class="tr"><span>Mississippi</span><em>$1,472</em><em>$515</em><em>$2,295</em><em class="">$4,281</em><em class="">14.3%</em><em>7.1%</em></div><div class="tr"><span>Texas</span><em>$1,472</em><em>$0</em><em>$2,295</em><em class="">$3,766</em><em class="">12.6%</em><em>8.2%</em></div></div>
+<h3 class="sub">Salary of $60,000</h3>
+<div class="tbl tax"><div class="tr th"><span></span><em>Federal<br>income tax</em><em>State or PR<br>income tax</em><em>Social Security<br>and Medicare</em><em>Total</em><em>Share of<br>salary</em><em>Sales tax<br>rate</em></div><div class="tr"><span>Puerto Rico</span><em>$0</em><em>$5,310</em><em>$4,590</em><em class="p">$9,900</em><em class="p">16.5%</em><em>11.5%</em></div><div class="tr"><span>Mississippi</span><em>$5,072</em><em>$1,835</em><em>$4,590</em><em class="">$11,496</em><em class="">19.2%</em><em>7.1%</em></div><div class="tr"><span>Texas</span><em>$5,072</em><em>$0</em><em>$4,590</em><em class="">$9,662</em><em class="">16.1%</em><em>8.2%</em></div></div>
+<div class="take"><b>What this means</b>No federal income tax does not mean no income tax: Puerto Rico's own tax rises to 25% on taxable income above $41,500. The 2025 relief was authorized for that year only; without it, the $60,000 worker would owe $11,196, about the same as in Mississippi. The sales tax is also higher. One household type; children and deductions change the numbers.</div><footer><span>Sources: IRS 2025 brackets, $15,750 deduction; Hacienda 2025 return instructions (rates, $3,500 exemption, 92% factor), RC 6-2026 relief, BI RI 26-01 work credit; Mississippi DOR 2025; Tax Foundation, July 2026.</span><span>© 2026 Eduardo Bonilla · Puerto Rico income, 2025 data</span></footer></section><section class="page ">
 <div class="kicker">Context · the world</div>
 <h2>Puerto Rico's labor force participation is among the lowest in the world: 169 of 184</h2>
 <p class="dek">Share of people 15 and over working or looking for work, 2025, International Labour Organization modeled estimates. Selected countries and the three lowest.</p>
@@ -362,7 +377,7 @@ ol.sum li b{color:#1a1817;display:block;font-size:26px}
   <li><div><b>Income is far below every state.</b> The median household earned $29,272 in 2025, 35% of the US median and 49% of Mississippi's. Even the highest-income municipio is below the poorest state.</div></li>
   <li><div><b>Per person, the gap narrows but stays large.</b> Income per person is 43% of the US level and a full-time worker earns 48% of US pay. The top 5% average 47 times the bottom 20%, and about a third of what the island produces leaves as income to owners elsewhere.</div></li>
   <li><div><b>The safety net carries more weight, with less money per person.</b> 35% of residents are in poverty and 43% have Medicaid-type coverage, yet Medicaid spends about a third as much per enrollee as in the states ($3,293 vs $10,426).</div></li>
-  <li><div><b>Cheaper housing does not make up the difference.</b> Typical housing costs $389 a month, about a quarter of the US, though up to 6 times more around San Juan than in the mountain towns. But after housing the typical household keeps $24,604 a year, 51% of what is left in Mississippi, electricity takes a bigger share of income than in any state, and gas costs as much as in the US.</div></li>
+  <li><div><b>Housing is much cheaper in dollars, only a little cheaper relative to pay.</b> Typical housing costs $389 a month per household, and 45% of households own outright. Renters pay 28% of income (US 31%), electricity takes a bigger share of income than in any state, and gas costs about as much as in the US.</div></li>
   <li><div><b>Fewer than half of adults are in the labor force.</b> 47% are working or looking, against 64% in the US. Puerto Rico is older than any state and keeps losing young adults to the states.</div></li>
   <li><div><b>Prices are close to the US; income is not.</b> Consumer prices were estimated at 90% of the US level in 2021, on about a third of US national income per person, and the 11.5% sales tax is above every state's average combined rate.</div></li>
   <li><div><b>Degrees do not close the gap, and progress is slow.</b> 31% of adults 25 and over have a bachelor's degree, more than in 8 states. The median has grown faster than the US since 2021, from 32% to 35% of the US level.</div></li>

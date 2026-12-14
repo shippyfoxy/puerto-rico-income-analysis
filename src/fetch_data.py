@@ -55,6 +55,8 @@ TABLES = {
     "B25070": "Gross rent as a share of household income, brackets",
     "B25091": "Owner costs as a share of household income, brackets",
     "B25088": "Median monthly owner costs, with and without a mortgage",
+    "B25092": "Median owner costs as a share of household income, with and without a mortgage",
+    "B25119": "Median household income by tenure (owners vs renters)",
     "B25105": "Median monthly housing costs, all households",
     "B25077": "Median home value",
     "B25081": "Mortgage status",

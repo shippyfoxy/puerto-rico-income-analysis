@@ -93,6 +93,12 @@ def metrics(prefix: str, keep) -> pd.DataFrame:
     m["median_owner_cost_mortgage"] = oc[2]
     m["median_owner_cost_no_mortgage"] = oc[3]
     m["median_home_value"] = T("B25077")[1]
+    oc_pct = T("B25092")
+    m["owner_cost_pct_mortgage"] = oc_pct[2].where(lambda v: v > 0)
+    m["owner_cost_pct_no_mortgage"] = oc_pct[3].where(lambda v: v > 0)
+    ti = T("B25119")
+    m["owner_median_income"] = ti[2]
+    m["renter_median_income"] = ti[3]
     r = T("B25070")
     m["rent_burdened_pct"] = r[[7, 8, 9, 10]].sum(axis=1) / (r[1] - r[11]) * 100   # paying 30%+ of income on rent
     m["rent_severe_pct"] = r[10] / (r[1] - r[11]) * 100                             # paying 50%+
